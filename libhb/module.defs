@@ -136,6 +136,14 @@ endif
 
 ifeq (1,$(FEATURE.libdovi))
 LIBHB.dll.libs += $(CONTRIB.build/)lib/libdovi.a
+ifeq (x86_64,$(HOST.arch))
+    # Rust std for x86_64-pc-windows-gnu imports the WaitOnAddress/WakeByAddress*
+    # futex API from the api-ms-win-core-synch api set (plus dbghelp for stack
+    # walking). cargo-c records these in contrib/lib/pkgconfig/dovi.pc, but the
+    # DLL link below links libdovi.a directly instead of consuming pkg-config,
+    # so mirror the needed import libs here.
+    LIBHB.GCC.l += synchronization dbghelp
+endif
 endif
 
 ifeq (1,$(FEATURE.vaapi))
