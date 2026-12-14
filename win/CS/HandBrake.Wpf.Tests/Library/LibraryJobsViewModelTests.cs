@@ -90,6 +90,7 @@ namespace HandBrake.Wpf.Tests.Library
             jobs[5].TempOutputPath = @"Z:\L\f.mkv.hbpart";
             jobs[5].Transition(JobState.Review, "Verification failed: subtitle count differs", DateTime.UtcNow);
             jobs[6].TempOutputPath = @"Z:\L\g.mkv.hbpart";
+            jobs[2].TempOutputPath = @"Z:\L\c.mkv.hbpart";                            // a completed job keeps the path its output was renamed from
             LibraryJobsViewModel vm = new LibraryJobsViewModel(monitor, library, null);
 
             LibraryJobRow completed = vm.Jobs.Single(r => r.DisplayPath == "c.mkv");
@@ -97,7 +98,7 @@ namespace HandBrake.Wpf.Tests.Library
             Assert.Equal("5.3", completed.SizeMb);
             Assert.False(completed.CanRetry);
             Assert.False(completed.CanReplaceAnyway);
-            Assert.False(completed.CanDiscard);
+            Assert.False(completed.CanDiscard);                                       // the converted file is in place: nothing to discard
 
             LibraryJobRow review = vm.Jobs.Single(r => r.DisplayPath == "f.mkv");
             Assert.Equal("Needs review", review.State);

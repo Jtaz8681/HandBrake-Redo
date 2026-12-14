@@ -1423,8 +1423,10 @@ namespace HandBrakeWPF.Services.Library
         }
 
         /// <summary>
-        /// User action: delete the output and close the job. Allowed for every non-active job and for a job parked in
-        /// AwaitingBackupSpace, so a verified output held for backup space has a manual discard path too.
+        /// User action: delete the output and close the job. Only for a job that holds a discarable output (Needs review,
+        /// Failed with the output kept, or parked in AwaitingBackupSpace): QueueHandoffRules.CanDiscardOutput is the one
+        /// precondition and the jobs window's button uses the same rule. A Completed or Skipped job is a no-op even when
+        /// its journal still records a temp path: a Completed job's output was renamed into place from that path.
         /// </summary>
         public void DiscardOutput(Guid libraryId, string jobId)
         {
@@ -1434,7 +1436,7 @@ namespace HandBrakeWPF.Services.Library
             }
 
             LibraryJob job = journal.FindById(jobId);
-            if (job == null || (JournalIndex.IsActive(job.State) && job.State != JobState.AwaitingBackupSpace))
+            if (job == null || !QueueHandoffRules.CanDiscardOutput(job))
             {
                 return;
             }

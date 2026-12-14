@@ -17,6 +17,7 @@ namespace HandBrakeWPF.ViewModels
     using System.Linq;
     using System.Windows;
 
+    using HandBrake.App.Core.Library;
     using HandBrake.App.Core.Library.Journal;
     using HandBrake.App.Core.Library.Model;
 
@@ -89,8 +90,8 @@ namespace HandBrakeWPF.ViewModels
         /// <summary>The service's own precondition: a reviewed job with a verified output still on disk.</summary>
         public bool CanReplaceAnyway => this.Job.State == JobState.Review && this.Job.OutputSize > 0 && this.HasTemp;
 
-        /// <summary>Discard deletes our temporary output and closes the job: only where there is one to discard.</summary>
-        public bool CanDiscard => this.HasTemp && (this.Job.State == JobState.Review || this.Job.State == JobState.Failed || this.Job.State == JobState.AwaitingBackupSpace);
+        /// <summary>Discard deletes our temporary output and closes the job: the service's own rule, so the button and the service agree.</summary>
+        public bool CanDiscard => QueueHandoffRules.CanDiscardOutput(this.Job);
 
         public string HistoryText => string.Join(Environment.NewLine, this.Job.History.Select(h => h.TimestampUtc.ToLocalTime().ToString("g") + "  " + StateName(h.State) + "  " + h.Message));
 

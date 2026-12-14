@@ -51,6 +51,25 @@ namespace HandBrake.App.Core.Library
         }
 
         /// <summary>
+        /// True when the job holds an output the user may discard: a job that is not running and still owns a temporary
+        /// output (Needs review, Failed with the output kept for inspection, or parked waiting for backup space). Every
+        /// other job has nothing to discard, whatever its TempOutputPath says: a Completed job still records the temp
+        /// path its output was renamed from, and "discarding" it would journal a false 'output discarded' over a
+        /// successful replace. The jobs window's button and the service's own precondition are this one rule.
+        /// </summary>
+        public static bool CanDiscardOutput(LibraryJob job)
+        {
+            if (job == null || string.IsNullOrWhiteSpace(job.TempOutputPath))
+            {
+                return false;
+            }
+
+            return job.State == JobState.Review
+                   || job.State == JobState.Failed
+                   || job.State == JobState.AwaitingBackupSpace;
+        }
+
+        /// <summary>
         /// True when a library OTHER than <paramref name="self"/> has an active job (discovered, queued, verifying,
         /// replacing or waiting for backup space) for the same source file (case-insensitive path). One source is never
         /// encoded by two libraries at once: the second encode is wasted, the replacer aborts it, and with a

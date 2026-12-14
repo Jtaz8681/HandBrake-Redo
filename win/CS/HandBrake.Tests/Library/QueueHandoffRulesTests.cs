@@ -181,5 +181,75 @@ namespace HandBrake.Tests.Library
             Assert.Equal(0, oldJob.ProbeFailures);
             Assert.False(QueueHandoffRules.ProbeFailuresExhausted(oldJob));
         }
+
+        // ---------------------------------------------------------------- discard output (wave 6 review finding 2)
+
+        private static LibraryJob Temp(LibraryJob job, string path)
+        {
+            job.TempOutputPath = path;
+            return job;
+        }
+
+        [Fact]
+        public void Output_Is_Discardable_For_Review_Failed_And_Backup_Space_Wait_Only_With_A_Temp()
+        {
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            const string temp = @"Z:\L\M.mkv.hbpart";
+
+            // The three states that can hold a temporary output, with one recorded.
+            Assert.True(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "A.mkv", JobState.Review), temp)));
+            Assert.True(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "B.mkv", JobState.Failed), temp)));
+            Assert.True(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "C.mkv", JobState.AwaitingBackupSpace), temp)));
+
+            // A failed encode deletes its output: nothing recorded, nothing to discard.
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Job(journal, "D.mkv", JobState.Review)));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Job(journal, "E.mkv", JobState.Failed)));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "F.mkv", JobState.Review), "   ")));
+
+            // Provenance fields that look like an output are not one.
+            LibraryJob noTemp = Job(journal, "G.mkv", JobState.Review, "task-1");
+            noTemp.OutputSize = 10;
+            noTemp.UserApprovedReplace = true;
+            Assert.False(QueueHandoffRules.CanDiscardOutput(noTemp));
+        }
+
+        [Fact]
+        public void Completed_And_Skipped_Jobs_Have_Nothing_To_Discard_Even_With_A_Recorded_Temp()
+        {
+            // A Completed job still records the temp path its output was renamed from. Discarding it used to wipe the
+            // record and journal Completed -> Skipped 'Output discarded by user; original untouched.' over a successful
+            // replace (the converted file is in place, the original in the backup folder).
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob completed = Temp(Job(journal, "A.mkv", JobState.Completed, "task-1"), @"Z:\L\A.mkv.hbpart");
+            LibraryJob skipped = Temp(Job(journal, "B.mkv", JobState.Skipped), @"Z:\L\B.mkv.hbpart");
+            LibraryJob discovered = Temp(Job(journal, "C.mkv", JobState.Discovered), @"Z:\L\C.mkv.hbpart");
+
+            Assert.False(QueueHandoffRules.CanDiscardOutput(completed));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(skipped));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(discovered));
+
+            // Active jobs: the encode is writing that file. It is never a discard target.
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "D.mkv", JobState.Queued, "task-2"), @"Z:\L\D.mkv.hbpart")));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "E.mkv", JobState.Verifying, "task-3"), @"Z:\L\E.mkv.hbpart")));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Temp(Job(journal, "F.mkv", JobState.Replacing, "task-4"), @"Z:\L\F.mkv.hbpart")));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(null));
+        }
+
+        [Fact]
+        public void Discard_Rule_Survives_The_Journal_Round_Trip()
+        {
+            // The service decides from the loaded journal: the recorded temp path must still count as discarable after a restart.
+            string dir = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"));
+            LibraryJournalStore store = new LibraryJournalStore(dir);
+            Guid lib = Guid.NewGuid();
+            LibraryJournal journal = new LibraryJournal(lib);
+            Temp(Job(journal, "M.mkv", JobState.Review), Path.Combine(dir, "M.mkv.hbpart"));
+            Temp(Job(journal, "N.mkv", JobState.Completed), Path.Combine(dir, "N.mkv.hbpart"));
+            store.Save(journal);
+
+            LibraryJournal loaded = store.Load(lib);
+            Assert.True(QueueHandoffRules.CanDiscardOutput(Assert.Single(loaded.Jobs, j => j.RelativePath == "M.mkv")));
+            Assert.False(QueueHandoffRules.CanDiscardOutput(Assert.Single(loaded.Jobs, j => j.RelativePath == "N.mkv")));
+        }
     }
 }
