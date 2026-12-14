@@ -128,3 +128,7 @@ The journal is plain JSON and is saved before every side effect. A journal that 
 - Files are not renamed: the monitor keeps the original file name and only swaps the extension when the preset's container differs (`Movie.avi` → `Movie.mkv`).
 - Unknown source codec names are never treated as compliant; exotic codecs can be excluded by pattern.
 - Dry run lists every file it would convert. Switch dry run off and those files are probed and converted at the next scan.
+- Changing a library's preset never re-converts files that are already the recorded output of a *Completed* job — that rule is what prevents re-encode loops. To convert such files again, add a new library (a fresh journal) — and switch **Skip already compliant files** off if the files already match the preset.
+- Freeing backup space or raising the limit does not resume conversions instantly: the paused jobs continue at the library's next scan, not immediately. *Scan now* starts one at once.
+- *Delete all backups* removes only the backups recorded in the **selected library's** journal. Backups left behind by a library you removed still count toward the limit but must be deleted in Explorer (as the *PAUSED* banner says); the command's report tells you when that is the case.
+- The journal files of removed libraries are intentionally kept under `library-monitor\` so their history survives; delete them by hand if you no longer need them.
