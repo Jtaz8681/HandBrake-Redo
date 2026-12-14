@@ -242,6 +242,12 @@ namespace HandBrake.App.Core.Library.Safety
             {
                 return false;
             }
+            catch (ArgumentException)
+            {
+                // FIX(wave-3 re-review): a corrupt journal path (e.g. a NUL character) makes FileInfo throw before it can answer;
+                // it describes nothing on disk, which is "false", never an exception out of startup recovery.
+                return false;
+            }
         }
     }
 }

@@ -159,6 +159,12 @@ namespace HandBrake.App.Core.Library.Safety
             {
                 return false;
             }
+            catch (ArgumentException)
+            {
+                // FIX(wave-3 re-review): a corrupt journal path (e.g. a NUL character) makes FileInfo throw before it can answer;
+                // it describes nothing on disk, which is "false", never an exception out of Replace.
+                return false;
+            }
         }
     }
 
@@ -171,7 +177,17 @@ namespace HandBrake.App.Core.Library.Safety
         public static ReplaceResult Replace(ReplaceRequest r)
         {
             // 1. The output must exist and be exactly the size we recorded after the encode.
-            FileInfo temp = new FileInfo(r.TempOutputPath);
+            FileInfo temp;
+            try
+            {
+                temp = new FileInfo(r.TempOutputPath);
+            }
+            catch (Exception e) when (IsIoError(e) || e is ArgumentException)
+            {
+                // FIX(wave-3 re-review): a corrupt journal path (NUL character) comes back as an Aborted result, not an exception.
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, r.TempOutputPath + " cannot be inspected: " + e.Message, r);
+            }
+
             if (!temp.Exists)
             {
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "Temporary output is missing.", r);
@@ -229,7 +245,17 @@ namespace HandBrake.App.Core.Library.Safety
             }
 
             // 2. Identity check: the source must be the exact file the job was created for.
-            FileInfo source = new FileInfo(r.SourcePath);
+            FileInfo source;
+            try
+            {
+                source = new FileInfo(r.SourcePath);
+            }
+            catch (Exception e) when (IsIoError(e) || e is ArgumentException)
+            {
+                // FIX(wave-3 re-review): a corrupt journal path (NUL character) comes back as an Aborted result, not an exception.
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, r.SourcePath + " cannot be inspected: " + e.Message, r);
+            }
+
             if (!source.Exists)
             {
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "Source file no longer exists.", r);
@@ -279,7 +305,17 @@ namespace HandBrake.App.Core.Library.Safety
             }
 
             // 3. Conflicts must be detected BEFORE anything moves.
-            bool finalIsSource = SamePath(r.FinalOutputPath, r.SourcePath);
+            bool finalIsSource;
+            try
+            {
+                finalIsSource = SamePath(r.FinalOutputPath, r.SourcePath);
+            }
+            catch (Exception e) when (IsIoError(e) || e is ArgumentException)
+            {
+                // FIX(wave-3 re-review): a corrupt journal path (NUL character) comes back as an Aborted result, not an exception.
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, r.FinalOutputPath + " cannot be inspected: " + e.Message, r);
+            }
+
             if (!finalIsSource && File.Exists(r.FinalOutputPath))
             {
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "A different file already exists at the destination path.", r);
@@ -290,14 +326,23 @@ namespace HandBrake.App.Core.Library.Safety
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "Backup path already exists; refusing to overwrite it.", r);
             }
 
-            string backupDirectory = Path.GetDirectoryName(r.BackupPath);
+            string backupDirectory;
             try
             {
+                // FIX(wave-3 re-review): the backup path is normalised here, while nothing has moved, so that a corrupt journal
+                // path (NUL character) is refused as Aborted instead of throwing out of File.Move at step 4 (File.Exists answers
+                // false for it, so step 3 alone did not stop it).
+                _ = Path.GetFullPath(r.BackupPath);
+                backupDirectory = Path.GetDirectoryName(r.BackupPath);
                 Directory.CreateDirectory(backupDirectory);
             }
             catch (Exception e) when (IsIoError(e))
             {
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "Could not create the backup folder: " + e.Message, r);
+            }
+            catch (Exception e) when (e is ArgumentException)
+            {
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, "The backup path is not valid; refusing to replace: " + e.Message, r);
             }
 
             // 4. Move the original to backup. Same volume = atomic rename; otherwise copy -> verify -> delete.

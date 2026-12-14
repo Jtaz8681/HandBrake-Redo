@@ -737,20 +737,19 @@ namespace HandBrake.Tests.Library.Attack
         // ================================================================== 7. Journal strings that cannot be normalised, reaching the OTHER consumers
 
         /// <summary>
-        /// OBSERVED (minor): Wave 3 made JournalIndex.SamePath tolerate a journal path with a NUL character (hand-edited file, or
-        /// \u0000 in JSON). The same journal strings flow into RecoveryService.Recover (startup), BackupRetention.Clean and
-        /// SafeReplacer.Replace, whose FileInfo / Path.GetFullPath call sites were not given the same guard: a NUL in BackupPath or
-        /// FinalOutputPath of a Replacing job throws ArgumentException out of Recover (the Wave 2 "Store.Load throws out of
-        /// Start()" bug class), a NUL in FinalOutputPath of a Completed job throws out of Clean, and the replacer throws at
-        /// step 1 / 2 / 3 before anything moves (no loss, but as an exception rather than a ReplaceResult). The scan itself
-        /// never throws (Wave 3 fix confirmed on every row). Pinned per field; invert to "none" when the guards are added.
+        /// Wave 3 re-review fix (was OBSERVED): Wave 3 made JournalIndex.SamePath tolerate a journal path with a NUL character,
+        /// but the same journal strings flow into RecoveryService.Recover (startup), BackupRetention.Clean and SafeReplacer.Replace,
+        /// whose FileInfo / Path.GetFullPath call sites were not given the same guard, so a NUL in a journal path threw
+        /// ArgumentException out of Recover / Clean / Replace. Every consumer now treats an uninspectable path as "not there"
+        /// (recovery, retention) or as an Aborted result (the replacer, before anything moves). The scan itself never threw.
+        /// Pinned per field.
         /// </summary>
         [Theory]
-        [InlineData("TempOutputPath", "none", "none", "none", "ArgumentException")]      // replacer step 1: new FileInfo(temp)
-        [InlineData("SourcePath", "none", "none", "none", "ArgumentException")]         // replacer step 2: new FileInfo(source)
-        [InlineData("BackupPath", "ArgumentException", "none", "none", "none")]         // recovery: ExistsWithSize(backup) on a Replacing job
-        [InlineData("FinalOutputPath", "ArgumentException", "ArgumentException", "none", "ArgumentException")]   // recovery, retention, replacer step 3
-        public void Journal_Path_With_A_Nul_Character_Still_Escapes_Recovery_Retention_And_The_Replacer_Observed(
+        [InlineData("TempOutputPath", "none", "none", "none", "none")]            // replacer step 1: new FileInfo(temp)
+        [InlineData("SourcePath", "none", "none", "none", "none")]               // replacer step 2: new FileInfo(source)
+        [InlineData("BackupPath", "none", "none", "none", "none")]               // recovery: ExistsWithSize(backup) on a Replacing job
+        [InlineData("FinalOutputPath", "none", "none", "none", "none")]          // recovery, retention, replacer step 3
+        public void Journal_Path_With_A_Nul_Character_Never_Escapes_Recovery_Retention_Or_The_Replacer(
             string field, string expectRecovery, string expectRetention, string expectIsProcessed, string expectReplacer)
         {
             using TempLibrary lib = new TempLibrary();
@@ -794,6 +793,38 @@ namespace HandBrake.Tests.Library.Attack
             AssertExpected(expectReplacer, fromReplacer, "Replace");
             Assert.Equal(Original, File.ReadAllText(source));                        // whatever the outcome, nothing was lost
             Assert.Equal(Converted, File.ReadAllText(temp));
+        }
+
+        /// <summary>
+        /// Wave 3 re-review fix (found while applying the per-field guard above): with a VALID final path that does not exist yet
+        /// and a BackupPath carrying a NUL, the replacer used to get past step 3 (File.Exists answers false, the folder name is
+        /// cut off before the NUL) and throw ArgumentException out of File.Move at step 4. Refused at step 3 now: Aborted, nothing moves.
+        /// </summary>
+        [Fact]
+        public void Replacer_Backup_Path_With_A_Nul_Character_Aborts_At_Step_3_Instead_Of_Throwing_At_Step_4()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
+            string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
+            string final = Path.Combine(lib.Root, "orig.mkv.out");                  // does not exist: step 3 lets a valid request through
+            Assert.False(File.Exists(final));
+
+            ReplaceResult result = null;
+            Exception thrown = Record.Exception(() => result = SafeReplacer.Replace(new ReplaceRequest
+            {
+                SourcePath = source, SourceSize = Original.Length, SourceLastWriteUtc = Stamp,
+                TempOutputPath = temp, ExpectedOutputSize = Converted.Length,
+                FinalOutputPath = final, BackupPath = "/lib/\0.mkv", RenameRetryDelayMs = 1,
+            }));
+
+            this.output.WriteLine("replacer=" + Describe(thrown) + " outcome=" + result?.Outcome + " msg=" + result?.Message);
+            Assert.True(thrown == null, "Replace threw " + Describe(thrown));
+            Assert.Equal(ReplaceOutcome.Aborted, result.Outcome);
+            Assert.Contains("backup path is not valid", result.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(Original, File.ReadAllText(source));                        // the original is untouched
+            Assert.Equal(Converted, File.ReadAllText(temp));                         // so is the temp
+            Assert.False(File.Exists(final));
+            Assert.Empty(Directory.GetFiles(lib.Root, "*", SearchOption.AllDirectories).Where(f => f != source && f != temp));   // no backup was created anywhere
         }
 
         private static void AssertExpected(string expected, Exception actual, string site)
