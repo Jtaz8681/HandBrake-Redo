@@ -30,13 +30,21 @@ namespace HandBrakeWPF.Services.Encode
     /// <see cref="ViewModels.AudioViewModel"/> and <see cref="ViewModels.SubtitlesViewModel"/>, which now delegate
     /// to this service; the Library Monitor calls it to reproduce the GUI's "open file, apply preset" selection.
     /// </summary>
+    /// <remarks>
+    /// Track naming is decided through the optional <c>passthruCheck</c> / <c>namingCheck</c> / <c>trackNamePassthru</c>
+    /// delegates the ViewModels pass (they read the ViewModel's live behaviours); the Library Monitor passes none, in which
+    /// case the delegates read the <c>behaviours</c> argument.
+    /// </remarks>
     public class TrackSelectionService : ITrackSelectionService
     {
         /// <summary>
         /// Attempt to automatically select the correct audio tracks based on the users settings.
         /// </summary>
-        public void SetupAudioTracks(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container)
+        public void SetupAudioTracks(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Func<bool> passthruCheck = null, Func<AudioTrackNamingBehaviour> namingCheck = null)
         {
+            Func<bool> passthru = passthruCheck ?? PassthruTrackCheck(behaviours);
+            Func<AudioTrackNamingBehaviour> naming = namingCheck ?? NamingBehaviourCheck(behaviours);
+
             // Step 1, Cleanup Previous Tracks
             task.AudioTracks.Clear();
 
@@ -52,7 +60,7 @@ namespace HandBrakeWPF.Services.Encode
                 Audio sourceTrack = GetPreferredAudioTrack(sourceTracks, behaviours);
                 if (CanAddTrack(track, sourceTrack, behaviours.AudioFallbackEncoder))
                 {
-                    task.AudioTracks.Add(new AudioTrack(track, sourceTrack, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, PassthruTrackCheck(behaviours), NamingBehaviourCheck(behaviours)));
+                    task.AudioTracks.Add(new AudioTrack(track, sourceTrack, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, passthru, naming));
                 }
             }
 
@@ -63,10 +71,10 @@ namespace HandBrakeWPF.Services.Encode
                     task.AudioTracks.Clear();
                     break;
                 case AudioBehaviourModes.FirstMatch: // Adding all remaining audio tracks
-                    AddFirstForSelectedLanguages(task, sourceTracks, behaviours, container);
+                    AddFirstForSelectedLanguages(task, sourceTracks, behaviours, container, passthru, naming);
                     break;
                 case AudioBehaviourModes.AllMatching: // Add Languages tracks for the additional languages selected, in-order.
-                    this.AddAllRemainingAudioTracksForSelectedLanguages(task, sourceTracks, behaviours, container);
+                    this.AddAllRemainingAudioTracksForSelectedLanguages(task, sourceTracks, behaviours, container, passthru, naming);
                     break;
             }
 
@@ -80,24 +88,24 @@ namespace HandBrakeWPF.Services.Encode
         /// <summary>
         /// Automatic Subtitle Selection based on user preferences.
         /// </summary>
-        public void SetupSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container)
+        public void SetupSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Func<bool> trackNamePassthru = null)
         {
             task.SubtitleTracks.Clear();
 
             // Add Foreign Audio Scan
             if (behaviours.AddForeignAudioScanTrack)
             {
-                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, ForeignAudioSearchTrack(sourceTracks));
+                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, ForeignAudioSearchTrack(sourceTracks), trackNamePassthru);
             }
 
             // Add Track Behaviours
             switch (behaviours.SelectedBehaviour)
             {
                 case SubtitleBehaviourModes.FirstMatch: // Adding all remaining tracks
-                    this.AddFirstSubtitleTrackForSelectedLanguages(task, sourceTracks, behaviours, container);
+                    this.AddFirstSubtitleTrackForSelectedLanguages(task, sourceTracks, behaviours, container, trackNamePassthru);
                     break;
                 case SubtitleBehaviourModes.AllMatching: // Add Languages tracks for the additional languages selected, in-order.
-                    this.AddAllRemainingSubtitleTracksForSelectedLanguages(task, sourceTracks, behaviours, container);
+                    this.AddAllRemainingSubtitleTracksForSelectedLanguages(task, sourceTracks, behaviours, container, trackNamePassthru);
                     break;
             }
 
@@ -179,23 +187,26 @@ namespace HandBrakeWPF.Services.Encode
             // Add all closed captions if enabled.
             if (behaviours.AddClosedCaptions)
             {
-                this.AddAllClosedCaptionSubtitleTracks(task, sourceTracks, behaviours, container);
+                this.AddAllClosedCaptionSubtitleTracks(task, sourceTracks, behaviours, container, trackNamePassthru);
             }
         }
 
         /// <summary>
         /// Add the specified source track, or the first track in the SourceTracks collection if available.
         /// </summary>
-        public void AddAudioTrack(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Audio sourceTrack)
+        public void AddAudioTrack(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Audio sourceTrack, Func<bool> passthruCheck = null, Func<AudioTrackNamingBehaviour> namingCheck = null)
         {
-            Add(task, sourceTracks, behaviours, container, sourceTrack, false);
+            Add(task, sourceTracks, behaviours, container, sourceTrack, false, passthruCheck ?? PassthruTrackCheck(behaviours), namingCheck ?? NamingBehaviourCheck(behaviours));
         }
 
         /// <summary>
         /// Add all source tracks that don't currently exist on the list.
         /// </summary>
-        public void AddAllRemainingAudioTracks(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container)
+        public void AddAllRemainingAudioTracks(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Func<bool> passthruCheck = null, Func<AudioTrackNamingBehaviour> namingCheck = null)
         {
+            Func<bool> passthru = passthruCheck ?? PassthruTrackCheck(behaviours);
+            Func<AudioTrackNamingBehaviour> naming = namingCheck ?? NamingBehaviourCheck(behaviours);
+
             // For all the source audio tracks
             foreach (Audio sourceTrack in sourceTracks ?? new List<Audio>())
             {
@@ -204,7 +215,7 @@ namespace HandBrakeWPF.Services.Encode
                 if (!found)
                 {
                     // If it doesn't, add it.
-                    Add(task, sourceTracks, behaviours, container, sourceTrack, true);
+                    Add(task, sourceTracks, behaviours, container, sourceTrack, true, passthru, naming);
                 }
             }
         }
@@ -212,8 +223,11 @@ namespace HandBrakeWPF.Services.Encode
         /// <summary>
         /// Add all remaining for selected languages.
         /// </summary>
-        public void AddAllRemainingAudioTracksForSelectedLanguages(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container)
+        public void AddAllRemainingAudioTracksForSelectedLanguages(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Func<bool> passthruCheck = null, Func<AudioTrackNamingBehaviour> namingCheck = null)
         {
+            Func<bool> passthru = passthruCheck ?? PassthruTrackCheck(behaviours);
+            Func<AudioTrackNamingBehaviour> naming = namingCheck ?? NamingBehaviourCheck(behaviours);
+
             // Add them if they are not already added.
             foreach (Audio sourceTrack in GetSelectedLanguagesTracks(sourceTracks, behaviours))
             {
@@ -222,7 +236,7 @@ namespace HandBrakeWPF.Services.Encode
                 if (!found)
                 {
                     // If it doesn't, add it.
-                    Add(task, sourceTracks, behaviours, container, sourceTrack, true);
+                    Add(task, sourceTracks, behaviours, container, sourceTrack, true, passthru, naming);
                 }
             }
         }
@@ -238,8 +252,9 @@ namespace HandBrakeWPF.Services.Encode
         /// <param name="subtitle">
         /// The subtitle. Use null to add preferred, or first from source (based on user preference)
         /// </param>
-        public void AddSubtitleTrack(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Subtitle subtitle)
+        public void AddSubtitleTrack(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Subtitle subtitle, Func<bool> trackNamePassthru = null)
         {
+            Func<bool> namePassthru = trackNamePassthru ?? TrackNamePassthruCheck(behaviours);
             Subtitle source = subtitle
                               ?? ((sourceTracks != null)
                                       ? (sourceTracks.FirstOrDefault(l => l.Language == GetPreferredSubtitleTrackLanguage(behaviours))
@@ -259,7 +274,7 @@ namespace HandBrakeWPF.Services.Encode
 
             SubtitleTrack track = new SubtitleTrack
             {
-                TrackNamingCallback = TrackNamePassthruCheck(behaviours),
+                TrackNamingCallback = namePassthru,
                 SubtitleType = source.SubtitleType,
                 SourceTrack = source,
             };
@@ -299,7 +314,7 @@ namespace HandBrakeWPF.Services.Encode
             }
 
             // Default the track name to the source track name, if it exists.
-            if (behaviours.SubtitleTrackNamePassthru)
+            if (namePassthru())
             {
                 track.SetTrackNamePassthru();
             }
@@ -310,7 +325,7 @@ namespace HandBrakeWPF.Services.Encode
         /// <summary>
         /// Add all the remaining subtitle tracks.
         /// </summary>
-        public void AddAllRemainingSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container)
+        public void AddAllRemainingSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Func<bool> trackNamePassthru = null)
         {
             foreach (Subtitle subtitle in SourceTitlesSubset(task, sourceTracks, null))
             {
@@ -319,38 +334,38 @@ namespace HandBrakeWPF.Services.Encode
                     continue;
                 }
 
-                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle);
+                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle, trackNamePassthru);
             }
         }
 
         /// <summary>
         /// Add all closed captions not already on the list.
         /// </summary>
-        public void AddAllClosedCaptionSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container)
+        public void AddAllClosedCaptionSubtitleTracks(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Func<bool> trackNamePassthru = null)
         {
             foreach (Subtitle subtitle in SourceTitlesSubset(task, sourceTracks, null).Where(s => s.SubtitleType == SubtitleType.CC608 || s.SubtitleType == SubtitleType.CC708))
             {
-                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle);
+                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle, trackNamePassthru);
             }
         }
 
         /// <summary>
         /// Add all remaining tracks for the users preferred and selected languages
         /// </summary>
-        public void AddAllRemainingSubtitleTracksForSelectedLanguages(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container)
+        public void AddAllRemainingSubtitleTracksForSelectedLanguages(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Func<bool> trackNamePassthru = null)
         {
             List<Subtitle> availableTracks = GetSelectedLanguagesTracks(sourceTracks, behaviours);
 
             foreach (Subtitle subtitle in SourceTitlesSubset(task, sourceTracks, availableTracks))
             {
-                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle);
+                this.AddSubtitleTrack(task, sourceTracks, behaviours, container, subtitle, trackNamePassthru);
             }
         }
 
         /// <summary>
         /// The add first for selected languages.
         /// </summary>
-        public void AddFirstSubtitleTrackForSelectedLanguages(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container)
+        public void AddFirstSubtitleTrackForSelectedLanguages(EncodeTask task, IList<Subtitle> sourceTracks, SubtitleBehaviours behaviours, OutputFormat container, Func<bool> trackNamePassthru = null)
         {
             bool anyLanguageSelected = behaviours.SelectedLanguages.Any(s => s.EnglishName == Constants.Any);
             foreach (Subtitle sourceTrack in GetSelectedLanguagesTracks(sourceTracks, behaviours))
@@ -377,7 +392,7 @@ namespace HandBrakeWPF.Services.Encode
                     }
 
                     // If it doesn't, add it.
-                    this.AddSubtitleTrack(task, sourceTracks, behaviours, container, sourceTrack);
+                    this.AddSubtitleTrack(task, sourceTracks, behaviours, container, sourceTrack, trackNamePassthru);
 
                     // If we are using "(Any)" then break here. We only add the first track in this instance.
                     if (anyLanguageSelected)
@@ -399,7 +414,13 @@ namespace HandBrakeWPF.Services.Encode
         /// <param name="useBehaviourTemplateMode">
         /// The use Behaviour Template Mode.
         /// </param>
-        private static void Add(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Audio sourceTrack, bool useBehaviourTemplateMode)
+        /// <param name="passthruCheck">
+        /// Decides whether a track name is passed through from the source (see <see cref="PassthruTrackCheck"/>).
+        /// </param>
+        /// <param name="namingCheck">
+        /// The automatic track naming behaviour (see <see cref="NamingBehaviourCheck"/>).
+        /// </param>
+        private static void Add(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Audio sourceTrack, bool useBehaviourTemplateMode, Func<bool> passthruCheck, Func<AudioTrackNamingBehaviour> namingCheck)
         {
             if (sourceTracks != null)
             {
@@ -410,8 +431,8 @@ namespace HandBrakeWPF.Services.Encode
                     {
                         task.AudioTracks.Add(new AudioTrack
                         {
-                            PassthruTracks = PassthruTrackCheck(behaviours),
-                            TrackNamingBehaviour = NamingBehaviourCheck(behaviours),
+                            PassthruTracks = passthruCheck,
+                            TrackNamingBehaviour = namingCheck,
                             ScannedTrack = track
                         });
                         return;
@@ -423,10 +444,10 @@ namespace HandBrakeWPF.Services.Encode
                             AudioBehaviourTrack template = behaviours.BehaviourTracks.FirstOrDefault();
                             if (CanAddTrack(template, track, behaviours.AudioFallbackEncoder))
                             {
-                                task.AudioTracks.Add(template != null ? new AudioTrack(template, track, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, PassthruTrackCheck(behaviours), NamingBehaviourCheck(behaviours)) : new AudioTrack
+                                task.AudioTracks.Add(template != null ? new AudioTrack(template, track, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, passthruCheck, namingCheck) : new AudioTrack
                                 {
-                                    PassthruTracks = PassthruTrackCheck(behaviours),
-                                    TrackNamingBehaviour = NamingBehaviourCheck(behaviours),
+                                    PassthruTracks = passthruCheck,
+                                    TrackNamingBehaviour = namingCheck,
                                     ScannedTrack = track
                                 });
                             }
@@ -437,10 +458,10 @@ namespace HandBrakeWPF.Services.Encode
                             {
                                 if (CanAddTrack(tmpl, track, behaviours.AudioFallbackEncoder))
                                 {
-                                    task.AudioTracks.Add(tmpl != null ? new AudioTrack(tmpl, track, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, PassthruTrackCheck(behaviours), NamingBehaviourCheck(behaviours)) : new AudioTrack
+                                    task.AudioTracks.Add(tmpl != null ? new AudioTrack(tmpl, track, behaviours.AllowedPassthruOptions, behaviours.AudioFallbackEncoder, container, passthruCheck, namingCheck) : new AudioTrack
                                     {
-                                        PassthruTracks = PassthruTrackCheck(behaviours),
-                                        TrackNamingBehaviour = NamingBehaviourCheck(behaviours),
+                                        PassthruTracks = passthruCheck,
+                                        TrackNamingBehaviour = namingCheck,
                                         ScannedTrack = track
                                     });
                                 }
@@ -468,7 +489,7 @@ namespace HandBrakeWPF.Services.Encode
         /// <summary>
         /// The add first for selected languages.
         /// </summary>
-        private static void AddFirstForSelectedLanguages(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container)
+        private static void AddFirstForSelectedLanguages(EncodeTask task, IList<Audio> sourceTracks, AudioBehaviours behaviours, OutputFormat container, Func<bool> passthruCheck, Func<AudioTrackNamingBehaviour> namingCheck)
         {
             bool anyLanguageSelected = behaviours.SelectedLanguages.Any(s => s == HandBrakeLanguagesHelper.AnyLanguage);
 
@@ -496,7 +517,7 @@ namespace HandBrakeWPF.Services.Encode
                     }
 
                     // If it doesn't, add it.
-                    Add(task, sourceTracks, behaviours, container, sourceTrack, true);
+                    Add(task, sourceTracks, behaviours, container, sourceTrack, true, passthruCheck, namingCheck);
 
                     // If we are using "(Any)" then break here. We only add the first track in this instance.
                     if (anyLanguageSelected)
@@ -560,7 +581,8 @@ namespace HandBrakeWPF.Services.Encode
         }
 
         /// <summary>
-        /// Whether a track name may be passed through from the source (AudioBehaviours.AudioTrackNamePassthru).
+        /// The default delegate used when a caller passes no <c>passthruCheck</c>: reads
+        /// <see cref="AudioBehaviours.AudioTrackNamePassthru"/> off the given behaviours.
         /// </summary>
         private static Func<bool> PassthruTrackCheck(AudioBehaviours behaviours)
         {
@@ -568,7 +590,8 @@ namespace HandBrakeWPF.Services.Encode
         }
 
         /// <summary>
-        /// The automatic track naming behaviour (AudioBehaviours.AudioAutomaticNamingBehavior).
+        /// The default delegate used when a caller passes no <c>namingCheck</c>: reads
+        /// <see cref="AudioBehaviours.AudioAutomaticNamingBehavior"/> off the given behaviours.
         /// </summary>
         private static Func<AudioTrackNamingBehaviour> NamingBehaviourCheck(AudioBehaviours behaviours)
         {
@@ -673,7 +696,8 @@ namespace HandBrakeWPF.Services.Encode
         }
 
         /// <summary>
-        /// Whether a track name may be passed through from the source (SubtitleBehaviours.SubtitleTrackNamePassthru).
+        /// The default delegate used when a caller passes no <c>trackNamePassthru</c>: reads
+        /// <see cref="SubtitleBehaviours.SubtitleTrackNamePassthru"/> off the given behaviours.
         /// </summary>
         private static Func<bool> TrackNamePassthruCheck(SubtitleBehaviours behaviours)
         {

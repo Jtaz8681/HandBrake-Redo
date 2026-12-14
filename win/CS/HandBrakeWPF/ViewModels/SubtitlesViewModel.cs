@@ -171,7 +171,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void Add()
         {
-            this.trackSelection.AddSubtitleTrack(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, null);
+            this.trackSelection.AddSubtitleTrack(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, null, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllClosedCaptions()
         {
-            this.trackSelection.AddAllClosedCaptionSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddAllClosedCaptionSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemaining()
         {
-            this.trackSelection.AddAllRemainingSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddAllRemainingSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemainingForSelectedLanguages()
         {
-            this.trackSelection.AddAllRemainingSubtitleTracksForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddAllRemainingSubtitleTracksForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -203,7 +203,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddFirstForSelectedLanguages()
         {
-            this.trackSelection.AddFirstSubtitleTrackForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddFirstSubtitleTrackForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -310,7 +310,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AutomaticSubtitleSelection()
         {
-            this.trackSelection.SetupSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
+            this.trackSelection.SetupSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, this.IsTrackNamePassthruEnabled);
         }
 
         /// <summary>
@@ -532,6 +532,11 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
+        /// <summary>
+        /// Whether a subtitle track name may be passed through from the source. Handed to the track selection service as a
+        /// delegate so the tracks already on the task keep following the live <see cref="SubtitleBehaviours"/>, which the
+        /// defaults panel replaces.
+        /// </summary>
         public bool IsTrackNamePassthruEnabled()
         {
             return this.SubtitleBehaviours.SubtitleTrackNamePassthru;

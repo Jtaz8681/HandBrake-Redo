@@ -136,7 +136,7 @@ namespace HandBrakeWPF.ViewModels
         public void Add()
         {
             // Add the first track if available.
-            this.trackSelection.AddAudioTrack(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, null);
+            this.trackSelection.AddAudioTrack(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, null, this.CheckPassthruTrack, this.CheckNamingBehaviour);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemaining()
         {
-            this.trackSelection.AddAllRemainingAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddAllRemainingAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour);
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemainingForSelectedLanguages()
         {
-            this.trackSelection.AddAllRemainingAudioTracksForSelectedLanguages(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
+            this.trackSelection.AddAllRemainingAudioTracksForSelectedLanguages(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour);
         }
 
         /// <summary>
@@ -411,7 +411,36 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         private void SetupTracks()
         {
-            this.trackSelection.SetupAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
+            this.trackSelection.SetupAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour);
+        }
+
+        /// <summary>
+        /// Whether a track name may be passed through from the source. Handed to the track selection service as a delegate,
+        /// so the tracks already on the task keep following the live <see cref="AudioBehaviours"/> (the defaults panel
+        /// replaces that object) instead of the behaviours captured when the track was added.
+        /// </summary>
+        private bool CheckPassthruTrack()
+        {
+            if (this.AudioBehaviours != null)
+            {
+                return this.AudioBehaviours.AudioTrackNamePassthru;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The automatic track naming behaviour. Handed to the track selection service as a delegate for the same reason as
+        /// <see cref="CheckPassthruTrack"/>.
+        /// </summary>
+        private AudioTrackNamingBehaviour CheckNamingBehaviour()
+        {
+            if (this.AudioBehaviours != null)
+            {
+                return this.AudioBehaviours.AudioAutomaticNamingBehavior;
+            }
+
+            return AudioTrackNamingBehaviour.None;
         }
 
         #endregion
