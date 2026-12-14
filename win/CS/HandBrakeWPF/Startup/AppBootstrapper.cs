@@ -13,11 +13,15 @@ namespace HandBrakeWPF.Startup
 
     using Autofac;
 
+    using HandBrake.App.Core.Library;
+
     using HandBrakeWPF.Helpers;
     using HandBrakeWPF.Services;
     using HandBrakeWPF.Services.Encode;
     using HandBrakeWPF.Services.Encode.Interfaces;
     using HandBrakeWPF.Services.Interfaces;
+    using HandBrakeWPF.Services.Library;
+    using HandBrakeWPF.Services.Library.Interfaces;
     using HandBrakeWPF.Services.Logging;
     using HandBrakeWPF.Services.Logging.Interfaces;
     using HandBrakeWPF.Services.Presets;
@@ -52,6 +56,13 @@ namespace HandBrakeWPF.Startup
             builder.RegisterType<UserSettingService>().As<IUserSettingService>().SingleInstance();
             builder.RegisterType<PresetService>().As<IPresetService>().SingleInstance();
             builder.RegisterType<TrackSelectionService>().As<ITrackSelectionService>().SingleInstance();
+
+            // Library Monitor
+            builder.RegisterType<SystemLibraryClock>().As<ILibraryClock>().SingleInstance();
+            builder.RegisterType<MediaProber>().As<IMediaProber>().SingleInstance();
+            builder.RegisterType<LibraryEncodeTaskBuilder>().AsSelf().SingleInstance();
+            builder.RegisterType<LibraryMonitorService>().As<ILibraryMonitorService>().SingleInstance();
+
             builder.RegisterType<QueueService>().As<IQueueService>().SingleInstance();
             builder.RegisterType<LogService>().As<ILog>().SingleInstance();
             builder.RegisterType<WindowManager>().As<IWindowManager>().SingleInstance();

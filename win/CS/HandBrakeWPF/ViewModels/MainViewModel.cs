@@ -41,6 +41,7 @@ namespace HandBrakeWPF.ViewModels
     using HandBrakeWPF.Services.Encode.Model;
     using HandBrakeWPF.Services.Encode.Model.Models;
     using HandBrakeWPF.Services.Interfaces;
+    using HandBrakeWPF.Services.Library.Interfaces;
     using HandBrakeWPF.Services.Presets.Interfaces;
     using HandBrakeWPF.Services.Presets.Model;
     using HandBrakeWPF.Services.Queue.Interfaces;
@@ -119,7 +120,8 @@ namespace HandBrakeWPF.ViewModels
             INotifyIconService notifyIconService,
             ISystemService systemService,
             ILog logService,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            ILibraryMonitorService libraryMonitor)
             : base(userSettingService)
         {
             this.scanService = scanService;
@@ -133,6 +135,7 @@ namespace HandBrakeWPF.ViewModels
             this.QueueViewModel = queueViewModel;
             this.userSettingService = userSettingService;
             this.queueProcessor = IoCHelper.Get<IQueueService>();
+            this.LibraryMonitor = libraryMonitor;
 
             this.SummaryViewModel = summaryViewModel;
             this.PictureSettingsViewModel = pictureSettingsViewModel;
@@ -229,6 +232,9 @@ namespace HandBrakeWPF.ViewModels
         public IMetaDataViewModel MetaDataViewModel { get; set; }
 
         public ISummaryViewModel SummaryViewModel { get; set; }
+
+        /// <summary>The Library Monitor service, exposed for the monitor window and other UI.</summary>
+        public ILibraryMonitorService LibraryMonitor { get; }
 
         public int SelectedTab { get; set; }
 
@@ -895,6 +901,9 @@ namespace HandBrakeWPF.ViewModels
                 this.queueProcessor.Start();
             }
 
+            // Library Monitor: load its settings and journals, run crash recovery, then follow the queue. Off by default.
+            this.LibraryMonitor.Start();
+
             // Preset Selection
             this.SelectDefaultPreset();
 
@@ -942,6 +951,9 @@ namespace HandBrakeWPF.ViewModels
         {
             // Notification Service
             this.notificationService.Shutdown();
+
+            // Library Monitor: stop following the queue and flush its journals before the queue is stopped and backed up.
+            this.LibraryMonitor.Stop();
 
             // Shutdown Service
             this.queueProcessor.Stop(true);
