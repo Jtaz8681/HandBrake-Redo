@@ -1,9 +1,11 @@
 namespace HandBrake.Wpf.Tests.Library
 {
+    using System.Collections.Generic;
     using System.Linq;
 
     using HandBrake.App.Core.Library.Model;
 
+    using HandBrakeWPF.Services.Presets.Model;
     using HandBrakeWPF.ViewModels;
 
     using Xunit;
@@ -131,6 +133,38 @@ namespace HandBrake.Wpf.Tests.Library
             vm.Save();
 
             Assert.Contains("Backup folder must not be inside the watched folder", vm.ValidationText);
+        }
+
+        // ---------------------------------------------------------------- preset picker (wave 6 review finding 1)
+
+        [Fact]
+        public void Preset_Names_Come_From_The_Categories_The_Preset_Service_Nests_Them_In()
+        {
+            // The real PresetService keeps every categorised preset (all of them) inside a PresetDisplayCategory in Presets.
+            // Reading Presets.OfType<Preset>() alone found nothing, so the dialog's preset box was EMPTY and no library
+            // could be saved ('A preset must be selected.').
+            FakePresetService presets = new FakePresetService();
+            presets.AddCategory("General", true, "Fast 1080p30", "HQ 720p30Surround");
+            presets.AddCategory("My Presets", false, "Nightly");
+            presets.Presets.Add(new Preset { Name = "Loose", Category = string.Empty });       // no category: top level
+
+            List<string> names = LibraryEditViewModel.PresetNamesOf(presets);
+
+            Assert.Equal(new[] { "Fast 1080p30", "HQ 720p30Surround", "Loose", "Nightly" }, names);   // every preset, alphabetical
+            Assert.Equal(names, new LibraryEditViewModel(presets, null).PresetNames);
+        }
+
+        [Fact]
+        public void Preset_Names_Are_Unique_Ignoring_Case_And_Skip_Nameless_Entries()
+        {
+            FakePresetService presets = new FakePresetService();
+            presets.AddCategory("General", true, "Fast 1080p30");
+            presets.AddCategory("Broken", false, null, string.Empty);
+            presets.Presets.Add(new Preset { Name = "fast 1080p30" });                            // listed twice, once uncategorised
+
+            Assert.Equal(new[] { "Fast 1080p30" }, LibraryEditViewModel.PresetNamesOf(presets));
+            Assert.Empty(LibraryEditViewModel.PresetNamesOf(null));                                 // no preset service: nothing to choose
+            Assert.Empty(LibraryEditViewModel.PresetNamesOf(new FakePresetService()));             // no presets loaded
         }
     }
 }

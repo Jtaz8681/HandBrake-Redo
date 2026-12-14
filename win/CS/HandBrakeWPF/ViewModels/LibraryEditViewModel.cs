@@ -170,8 +170,20 @@ namespace HandBrakeWPF.ViewModels
         /// <summary>Every preset the preset service lists (built-in and user), by name, alphabetical.</summary>
         public static List<string> PresetNamesOf(IPresetService presets)
         {
-            IEnumerable<string> names = presets?.Presets?.OfType<Preset>().Select(p => p.Name) ?? Enumerable.Empty<string>();
-            return names.Where(n => !string.IsNullOrEmpty(n)).Distinct(StringComparer.CurrentCulture).OrderBy(n => n, StringComparer.CurrentCulture).ToList();
+            // IPresetService.Presets is a tree, not a list: its top level holds PresetDisplayCategory objects and the presets
+            // live inside them (PresetService.Add nests every preset that has a category, which is all of them). Reading
+            // Presets.OfType<Preset>() alone listed nothing, which left the preset box empty and made every library
+            // unsaveable ('A preset must be selected.'). Flatten the categories; a top-level Preset (no category) is the fallback.
+            IEnumerable<string> categorised = (presets?.GetPresetCategories(false) ?? new List<PresetDisplayCategory>())
+                .SelectMany(c => c.Presets ?? Enumerable.Empty<Preset>())
+                .Select(p => p?.Name);
+            IEnumerable<string> topLevel = presets?.Presets?.OfType<Preset>().Select(p => p?.Name) ?? Enumerable.Empty<string>();
+
+            return categorised.Concat(topLevel)
+                .Where(n => !string.IsNullOrEmpty(n))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(n => n, StringComparer.CurrentCulture)
+                .ToList();
         }
 
         private static LibraryDefinition CopyOf(LibraryDefinition existing)
