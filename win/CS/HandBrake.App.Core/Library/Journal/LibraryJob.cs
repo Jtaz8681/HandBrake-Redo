@@ -91,6 +91,9 @@ namespace HandBrake.App.Core.Library.Journal
 
         public int ExpectedSubtitleTracks { get; set; }
 
+        /// <summary>True when the preset neither crops/rescales nor rotates, so the verified output must keep the source resolution (set at queue time from the built task).</summary>
+        public bool ExpectSameResolution { get; set; }
+
         public int Attempt { get; set; }
 
         public bool DryRun { get; set; }

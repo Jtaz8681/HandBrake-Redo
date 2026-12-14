@@ -1,0 +1,1052 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="LibraryMonitorService.cs" company="HandBrake Project (https://handbrake.fr)">
+//   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
+// </copyright>
+// <summary>
+//   The Library Monitor orchestration loop: scan -> stability -> probe -> decision -> queue -> verify -> replace -> retention,
+//   with the backup space budget enforced before queueing and again before replace.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace HandBrakeWPF.Services.Library
+{
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using System.Text.Json;
+    using System.Threading;
+    using System.Threading.Tasks;
+
+    using HandBrake.App.Core.Utilities;
+    using HandBrake.App.Core.Library;
+    using HandBrake.App.Core.Library.Decisions;
+    using HandBrake.App.Core.Library.Journal;
+    using HandBrake.App.Core.Library.Model;
+    using HandBrake.App.Core.Library.Safety;
+    using HandBrake.App.Core.Library.Scanning;
+    using HandBrake.App.Core.Library.Verification;
+
+    using HandBrake.Interop.Interop;
+
+    using HandBrakeWPF.Services.Encode.EventArgs;
+    using HandBrakeWPF.Services.Encode.Model;
+    using HandBrakeWPF.Services.Interfaces;
+    using HandBrakeWPF.Services.Library.Interfaces;
+    using HandBrakeWPF.Services.Logging.Interfaces;
+    using HandBrakeWPF.Services.Presets.Interfaces;
+    using HandBrakeWPF.Services.Presets.Model;
+    using HandBrakeWPF.Services.Queue.Interfaces;
+    using HandBrakeWPF.Services.Queue.Model;
+    using HandBrakeWPF.Services.Scan.Model;
+
+    public sealed class LibraryMonitorService : ILibraryMonitorService
+    {
+        private const int ProbeBudgetPerCycle = 200;
+
+        private readonly IQueueService queue;
+
+        private readonly IPresetService presets;
+
+        private readonly IMediaProber prober;
+
+        private readonly LibraryEncodeTaskBuilder taskBuilder;
+
+        private readonly ILibraryClock clock;
+
+        private readonly ILog log;
+
+        private readonly INotificationService notifications;
+
+        private readonly LibrarySettingsStore settingsStore;
+
+        private readonly LibraryJournalStore journalStore;
+
+        private readonly object stateLock = new object();
+
+        private readonly SemaphoreSlim cycleGate = new SemaphoreSlim(1, 1);
+
+        private readonly Dictionary<Guid, LibraryJournal> journals = new Dictionary<Guid, LibraryJournal>();
+
+        private readonly Dictionary<Guid, DateTime> nextScanUtc = new Dictionary<Guid, DateTime>();
+
+        private readonly Dictionary<Guid, DateTime> lastRetentionUtc = new Dictionary<Guid, DateTime>();
+
+        private Timer timer;
+
+        private bool started;
+
+        private bool backupSpaceBlocked;
+
+        private long cachedBackupUsedBytes;
+
+        private DateTime backupMeasuredUtc = DateTime.MinValue;
+
+        public LibraryMonitorService(IQueueService queue, IPresetService presets, IMediaProber prober, LibraryEncodeTaskBuilder taskBuilder, ILibraryClock clock, ILog log, INotificationService notifications)
+        {
+            this.queue = queue;
+            this.presets = presets;
+            this.prober = prober;
+            this.taskBuilder = taskBuilder;
+            this.clock = clock;
+            this.log = log;
+            this.notifications = notifications;
+            string monitorDirectory = Path.Combine(DirectoryUtilities.GetUserStoragePath(HandBrakeVersionHelper.IsNightly()), "library-monitor");
+            this.settingsStore = new LibrarySettingsStore(monitorDirectory);
+            this.journalStore = new LibraryJournalStore(monitorDirectory);
+            MonitorSettings settings = this.settingsStore.Load();
+            this.settingsEnabled = settings.Enabled;
+            this.settingsDryRun = settings.DryRun;
+            this.StartWithWindows = settings.StartWithWindows;
+            this.backupLimitGb = settings.BackupLimitGb;
+            this.defaultBackupRootPath = settings.DefaultBackupRootPath ?? string.Empty;
+            this.Libraries = settings.Libraries;
+        }
+
+        private long backupLimitGb;
+
+        private string defaultBackupRootPath;
+
+        public bool BackupSpaceBlocked => this.backupSpaceBlocked;
+
+        public long BackupLimitGb
+        {
+            get => this.backupLimitGb;
+            set { this.backupLimitGb = Math.Max(0, value); this.backupMeasuredUtc = DateTime.MinValue; this.PersistSettings(); this.NotifyOfBackupState(); }
+        }
+
+        public string DefaultBackupRootPath
+        {
+            get => this.defaultBackupRootPath;
+            set { this.defaultBackupRootPath = value ?? string.Empty; this.PersistSettings(); this.NotifyOfBackupState(); }
+        }
+
+        public string BackupUsageText
+        {
+            get
+            {
+                BackupSpaceBudget budget = this.CurrentBudget(0);
+                return this.backupSpaceBlocked ? budget.DescribeBlocked() : budget.DescribeUsed();
+            }
+        }
+
+        // ---------------------------------------------------------------- backup space budget (invariant 12)
+
+        private BackupSpaceBudget CurrentBudget(long incomingBytes)
+        {
+            if (this.backupLimitGb > 0 && (this.backupMeasuredUtc == DateTime.MinValue || this.clock.UtcNow - this.backupMeasuredUtc > TimeSpan.FromMinutes(2)))
+            {
+                this.cachedBackupUsedBytes = BackupSpaceMeter.MeasureUsedBytes(this.Libraries.Select(l => l.BackupRootPath));
+                this.backupMeasuredUtc = this.clock.UtcNow;
+            }
+
+            return new BackupSpaceBudget { UsedBytes = this.cachedBackupUsedBytes, LimitBytes = this.backupLimitGb * 1024L * 1024L * 1024L, IncomingBytes = incomingBytes };
+        }
+
+        private void SetBackupSpaceBlocked(bool blocked, BackupSpaceBudget budget)
+        {
+            if (blocked == this.backupSpaceBlocked)
+            {
+                return;
+            }
+
+            this.backupSpaceBlocked = blocked;
+            if (blocked)
+            {
+                // One toast when the limit is reached (the banner stays red until the user frees space).
+                string message = budget.DescribeBlocked();
+                this.log.LogMessage("Library Monitor: " + message);
+                try { this.notifications.SendNotification("HandBrake Library Monitor", message); } catch (Exception e) { this.log.LogMessage("Library Monitor: notification failed: " + e.Message); }
+            }
+
+            this.NotifyOfBackupState();
+        }
+
+        private void NotifyOfBackupState() => this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = "Backup: " + this.BackupUsageText });
+
+        /// <summary>A symbolic link is never our verified output: File.Exists is true for a dangling link on .NET 10 Linux, LinkTarget is the reliable test.</summary>
+        private static bool IsSymbolicLink(string path)
+        {
+            try
+            {
+                return new FileInfo(path).LinkTarget != null;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>Re-attempts the replace for jobs held back by the backup limit once space is available.</summary>
+        private void RetryAwaitingBackupSpace(LibraryDefinition library)
+        {
+            if (this.IsDryRun)
+            {
+                return; // a replace writes to the library: dry run keeps waiting, the verified temp stays parked
+            }
+
+            LibraryJournal journal = this.journals[library.Id];
+            foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.AwaitingBackupSpace).ToList())
+            {
+                if (!File.Exists(job.TempOutputPath) || IsSymbolicLink(job.TempOutputPath))   // a dangling symlink passes File.Exists on .NET 10 Linux
+                {
+                    job.Transition(JobState.Review, "The verified output disappeared while waiting for backup space.", this.clock.UtcNow);
+                    continue;
+                }
+
+                BackupSpaceBudget budget = this.CurrentBudget(job.SourceSize);
+                if (!budget.CanAccept)
+                {
+                    this.SetBackupSpaceBlocked(true, budget);
+                    job.StatusMessage = "Waiting for backup space: " + budget.DescribeUsed();
+                    continue;
+                }
+
+                this.SetBackupSpaceBlocked(false, budget);
+                this.Replace(library, journal, job);
+            }
+
+            this.journalStore.Save(journal);
+        }
+
+        private bool settingsEnabled;
+
+        private bool settingsDryRun;
+
+        public bool IsEnabled
+        {
+            get => this.settingsEnabled;
+            set { this.settingsEnabled = value; this.PersistSettings(); this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = value ? "Monitoring enabled" : "Monitoring disabled" }); }
+        }
+
+        public bool IsDryRun
+        {
+            get => this.settingsDryRun;
+            set { this.settingsDryRun = value; this.PersistSettings(); this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = value ? "Dry run on" : "Dry run off" }); }
+        }
+
+        public bool IsRunning => this.started;
+
+        public bool StartWithWindows { get; set; }
+
+        public string StatusText => !this.started ? "Stopped" : !this.IsEnabled ? "Monitoring is off" : this.backupSpaceBlocked ? "PAUSED — " + this.BackupUsageText : this.IsDryRun ? "Dry run (no files are changed)" : "Monitoring";
+
+        public IReadOnlyList<LibraryDefinition> Libraries { get; private set; }
+
+        public event EventHandler<LibraryChangedEventArgs> Changed;
+
+        public DateTime? NextScanUtc(Guid libraryId) => this.nextScanUtc.TryGetValue(libraryId, out DateTime t) ? t : null;
+
+        // ---------------------------------------------------------------- lifecycle
+
+        public void Start()
+        {
+            lock (this.stateLock)
+            {
+                if (this.started)
+                {
+                    return;
+                }
+
+                this.started = true;
+            }
+
+            this.log.LogMessage("Library Monitor: starting (monitoring " + (this.IsEnabled ? "ON" : "off") + ", dry run " + (this.IsDryRun ? "ON" : "off") + ")");
+            foreach (LibraryDefinition library in this.Libraries)
+            {
+                // A journal that cannot be read is fail-stop by design (LibraryJournalStore.Load): that library is not run
+                // this session, instead of crashing the application or re-processing every file from an empty journal.
+                try
+                {
+                    LibraryJournal journal = this.journalStore.Load(library.Id);
+                    this.journals[library.Id] = journal;
+                    RecoveryReport report = RecoveryService.Recover(journal, this.clock.UtcNow, m => this.log.LogMessage("Library Monitor: " + m));
+                    if (report.Resolved + report.Requeued > 0)
+                    {
+                        this.journalStore.Save(journal);
+                        this.log.LogMessage(string.Format("Library Monitor: {0} - recovered {1}, restored {2}, requeued {3}", library.Name, report.Resolved, report.OriginalsRestored, report.Requeued));
+                    }
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
+                {
+                    this.journals.Remove(library.Id);
+                    this.log.LogMessage("Library Monitor: library '" + library.Name + "' is skipped this session; its journal could not be loaded or recovered: " + e.Message);
+                    continue;
+                }
+
+                this.nextScanUtc[library.Id] = this.clock.UtcNow;
+            }
+
+            this.queue.EncodeCompleted += this.OnEncodeCompleted;
+            this.timer = new Timer(_ => this.OnTimer(), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(30));
+        }
+
+        public void Stop()
+        {
+            lock (this.stateLock)
+            {
+                if (!this.started)
+                {
+                    return;
+                }
+
+                this.started = false;
+            }
+
+            this.queue.EncodeCompleted -= this.OnEncodeCompleted;
+            this.timer?.Dispose();
+            this.timer = null;
+
+            // Let a running cycle finish (it re-checks `started` between probes); never hang a shutdown on a probe.
+            if (this.cycleGate.Wait(TimeSpan.FromSeconds(10)))
+            {
+                this.cycleGate.Release();
+            }
+
+            this.FlushAll();
+            this.log.LogMessage("Library Monitor: stopped");
+        }
+
+        public void Dispose() => this.Stop();
+
+        // ---------------------------------------------------------------- scan cycle
+
+        private void OnTimer()
+        {
+            if (!this.started || !this.IsEnabled)
+            {
+                return;
+            }
+
+            DateTime now = this.clock.UtcNow;
+            LibraryDefinition[] due = this.Libraries.Where(l => l.Enabled && (!this.nextScanUtc.TryGetValue(l.Id, out DateTime t) || t <= now)).ToArray();
+            foreach (LibraryDefinition library in due)
+            {
+                this.nextScanUtc[library.Id] = now.AddMinutes(library.ScanIntervalMinutes);
+                Guid id = library.Id;
+                _ = Task.Run(() => this.RunCycleSafe(id));
+            }
+        }
+
+        private void RunCycleSafe(Guid libraryId)
+        {
+            if (!this.cycleGate.Wait(0))
+            {
+                return; // a cycle is already running; the next tick will pick this library up
+            }
+
+            try
+            {
+                if (!this.journals.TryGetValue(libraryId, out LibraryJournal _))
+                {
+                    return; // the library was removed, or its journal could not be loaded at Start()
+                }
+
+                LibraryDefinition library = this.Libraries.FirstOrDefault(l => l.Id == libraryId);
+                if (library == null || !library.Enabled || !this.started || !this.IsEnabled)
+                {
+                    return;
+                }
+
+                this.RunCycle(library);
+                this.ReconcileQueue(library);
+                this.RetryAwaitingBackupSpace(library);
+                this.TryQueueNext(library);
+                this.RunRetentionIfNeeded(library);
+            }
+            catch (Exception e)
+            {
+                this.log.LogMessage("Library Monitor: cycle failed for " + libraryId + ": " + e);
+            }
+            finally
+            {
+                this.cycleGate.Release();
+                this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = "scan complete" });
+            }
+        }
+
+        private void RunCycle(LibraryDefinition library)
+        {
+            LibraryJournal journal = this.journals[library.Id];
+            List<string> accessErrors = new List<string>();
+            IReadOnlyList<ScannedFile> candidates = LibraryScanner.Enumerate(library, d => accessErrors.Add(d));
+            foreach (string dir in accessErrors.Take(5))
+            {
+                this.log.LogMessage("Library Monitor: could not read folder " + dir);
+            }
+
+            // Stability: a file must look identical to the previous scan and be old enough.
+            // An unreadable snapshot only makes this cycle stricter (every file is deferred once): never a stall.
+            Dictionary<string, FileSnapshot> previous = new Dictionary<string, FileSnapshot>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                previous = StabilityTracker.Load(this.journalStore.GetSnapshotPath(library.Id));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is JsonException)
+            {
+                this.log.LogMessage("Library Monitor: ignoring the previous scan snapshot of '" + library.Name + "': " + e.Message);
+            }
+
+            StabilityResult stability = new StabilityTracker(previous).Evaluate(candidates, library.StabilityMinutes, this.clock.UtcNow);
+            StabilityTracker.Save(this.journalStore.GetSnapshotPath(library.Id), stability.NextSnapshot);
+
+            int probed = 0;
+            foreach (ScannedFile file in stability.Stable)
+            {
+                if (probed >= ProbeBudgetPerCycle || !this.started || !this.IsEnabled || this.queue.IsProcessing)
+                {
+                    break; // probes share the singleton scanner: never on top of an encode, and only a bounded number per cycle
+                }
+
+                if (JournalIndex.IsProcessed(journal, file, library.PresetName))
+                {
+                    continue;
+                }
+
+                // Skip files inside any library's backup folder (misconfiguration guard; the validator forbids overlap too).
+                if (this.Libraries.Any(l => !string.IsNullOrEmpty(l.BackupRootPath) && LibraryDefinitionValidator.IsInside(file.Path, l.BackupRootPath)))
+                {
+                    continue;
+                }
+
+                // Don't touch a file the user is already encoding by hand.
+                if (this.queue.Queue.Any(t => string.Equals(t.ScannedSourcePath, file.Path, StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
+
+                // One dry-run entry per file identity: later dry-run cycles reuse it instead of appending (no probe needed).
+                if (this.IsDryRun && journal.FindDryRunSkip(file) != null)
+                {
+                    continue;
+                }
+
+                ProbedMedia probe = this.prober.Probe(file.Path, TimeSpan.FromMinutes(10));
+                probed++;
+
+                LibraryJob job = journal.Add(file, library.PresetName, this.clock.UtcNow);
+                job.RelativePath = file.RelativePath;
+                job.SourceProbe = probe;
+                job.SourceFingerprint = ReplaceRequest.DefaultSourceFingerprint(file.Path);   // content identity, re-checked before replace
+
+                Preset preset = this.presets.GetPreset(library.PresetName);
+                if (preset?.Task?.VideoEncoder == null)
+                {
+                    job.Transition(JobState.Review, "Preset '" + library.PresetName + "' is missing or has no video encoder.", this.clock.UtcNow);
+                    continue;
+                }
+
+                string extension = ContainerExtension(preset.Task);
+                Decision decision = DecisionEngine.Evaluate(library, file, probe, preset.Task.VideoEncoder.ShortName, extension);
+                if (decision.Kind == DecisionKind.Skip)
+                {
+                    job.Transition(JobState.Skipped, decision.Reason, this.clock.UtcNow);
+                    job.CompletedUtc = this.clock.UtcNow;
+                }
+                else if (decision.Kind == DecisionKind.Review)
+                {
+                    job.Transition(JobState.Review, decision.Reason, this.clock.UtcNow);
+                }
+                else if (this.IsDryRun)
+                {
+                    job.DryRun = true;
+                    job.Transition(JobState.Skipped, "Dry run: would convert (" + decision.Reason + ")", this.clock.UtcNow);
+                    job.CompletedUtc = this.clock.UtcNow;
+                }
+                else
+                {
+                    job.Transition(JobState.Discovered, "Will convert: " + decision.Reason, this.clock.UtcNow);
+                }
+            }
+
+            journal.Prune(this.clock.UtcNow, TimeSpan.FromDays(30));
+            this.journalStore.Save(journal);
+        }
+
+        /// <summary>
+        /// The file extension of the preset's container. Same rule as the GUI's browse-file extension
+        /// (SummaryViewModel.SetExtension) and <see cref="LibraryEncodeTaskBuilder"/>: the enum name in lower case.
+        /// (EnumHelper.GetShortName returns libhb's muxer name "av_mkv", which is not a file extension.)
+        /// </summary>
+        private static string ContainerExtension(EncodeTask task) => task.OutputFormat.ToString().ToLowerInvariant();
+
+        // ---------------------------------------------------------------- queue handoff
+
+        private void ReconcileQueue(LibraryDefinition library)
+        {
+            // A Queued job whose QueueTask vanished (user cleared the queue, crash) goes back to the pool.
+            LibraryJournal journal = this.journals[library.Id];
+            foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.Queued && !string.IsNullOrEmpty(j.QueueTaskId)).ToList())
+            {
+                bool present = this.queue.Queue.Any(t => string.Equals(t.TaskId, job.QueueTaskId, StringComparison.OrdinalIgnoreCase));
+                if (!present && job.QueuedUtc.HasValue && this.clock.UtcNow - job.QueuedUtc.Value > TimeSpan.FromMinutes(1))
+                {
+                    this.DeleteOurTemp(job);
+                    job.QueueTaskId = null;
+                    job.TempOutputPath = null;
+                    job.Attempt++;
+                    job.Transition(job.Attempt >= RecoveryService.MaxAttempts ? JobState.Review : JobState.Queued,
+                        job.Attempt >= RecoveryService.MaxAttempts ? "Removed from the queue repeatedly; manual attention needed." : "Re-queued (attempt " + job.Attempt + ").", this.clock.UtcNow);
+                }
+            }
+
+            this.journalStore.Save(journal);
+        }
+
+        private void TryQueueNext(LibraryDefinition library)
+        {
+            if (this.IsDryRun || !this.IsEnabled || !library.Enabled)
+            {
+                return;
+            }
+
+            LibraryJournal journal = this.journals[library.Id];
+            int inFlight = journal.Jobs.Count(j => j.State == JobState.Queued || j.State == JobState.Verifying || j.State == JobState.Replacing);
+            if (inFlight >= library.MaxQueuedJobs)
+            {
+                return;
+            }
+
+            LibraryJob next = journal.Jobs.Where(j => j.State == JobState.Discovered || (j.State == JobState.Queued && string.IsNullOrEmpty(j.QueueTaskId)))
+                                         .OrderBy(j => j.CreatedUtc).FirstOrDefault();
+            if (next == null)
+            {
+                return;
+            }
+
+            // Invariant 12: never start an encode whose original will not fit in the backup budget (no wasted encodes).
+            BackupSpaceBudget queueBudget = this.CurrentBudget(next.SourceSize);
+            if (!queueBudget.CanAccept)
+            {
+                this.SetBackupSpaceBlocked(true, queueBudget);
+                next.StatusMessage = "Waiting for backup space: " + queueBudget.DescribeUsed();
+                return;
+            }
+
+            this.SetBackupSpaceBlocked(false, queueBudget);
+
+            Preset preset = this.presets.GetPreset(library.PresetName);
+            if (preset?.Task?.VideoEncoder == null)
+            {
+                next.Transition(JobState.Review, "Preset '" + library.PresetName + "' is missing or has no video encoder.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            if (!this.HasFreeSpace(next.SourcePath, next.SourceSize, library.MinimumFreeSpaceGb))
+            {
+                this.log.LogMessage("Library Monitor: not enough free space to encode " + next.SourcePath + "; waiting.");
+                return;
+            }
+
+            // Re-scan the single file so the title (and its tracks) are what the encode really uses.
+            Title title = this.ScanSingleTitle(next.SourcePath);
+            if (title == null)
+            {
+                next.Transition(JobState.Review, "Could not scan the file for encoding.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            // The decision step's probe is what the verification compares against; only re-probe when it is missing.
+            if (next.SourceProbe == null)
+            {
+                next.SourceProbe = this.prober.Probe(next.SourcePath, TimeSpan.FromMinutes(10));
+            }
+
+            string temp = LibraryPaths.TempOutputPath(next.SourcePath, ContainerExtension(preset.Task), File.Exists);
+            BuiltEncodeTask built;
+            try
+            {
+                built = this.taskBuilder.Build(library, preset, title, temp);
+            }
+            catch (Exception e)
+            {
+                next.Transition(JobState.Review, "Could not build the encode job: " + e.Message, this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            QueueTask task = new QueueTask(new EncodeTask(built.Task), next.SourcePath, preset, false, title);
+            next.TempOutputPath = temp;
+            next.FinalOutputPath = LibraryPaths.FinalOutputPath(next.SourcePath, built.ContainerExtension);
+            next.BackupPath = LibraryPaths.UniqueBackupPath(library.BackupRootPath, library.RootPath, next.SourcePath, File.Exists, this.clock.UtcNow);
+            next.QueueTaskId = task.TaskId;
+            next.QueuedUtc = this.clock.UtcNow;
+            next.PresetTaskJson = Snapshot(built.Task);   // provenance only
+            next.ExpectedAudioTracks = built.ExpectedAudioTracks;
+            next.ExpectedSubtitleTracks = built.ExpectedSubtitleTracks;
+            next.ExpectSameResolution = built.ExpectSameResolution;
+
+            bool queueWasEmptyAndIdle = this.queue.Count == 0 && !this.queue.IsProcessing && !this.queue.IsPaused;
+            this.queue.Add(task);
+            next.Transition(JobState.Queued, "Added to the encode queue.", this.clock.UtcNow);
+            this.journalStore.Save(journal);
+            this.log.LogMessage("Library Monitor: queued " + next.SourcePath);
+
+            // Only start the queue when it was idle and empty: never override a user's pause or run ahead of their jobs.
+            if (queueWasEmptyAndIdle)
+            {
+                this.queue.Start();
+            }
+        }
+
+        /// <summary>Provenance snapshot of the preset task; an unserialisable task must never stop the queue handoff.</summary>
+        private string Snapshot(EncodeTask task)
+        {
+            try
+            {
+                return JsonSerializer.Serialize(task);
+            }
+            catch (Exception e) when (e is JsonException || e is InvalidOperationException || e is NotSupportedException || e is IOException)
+            {
+                this.log.LogMessage("Library Monitor: could not snapshot the preset task: " + e.Message);
+                return null;
+            }
+        }
+
+        private bool HasFreeSpace(string sourcePath, long sourceSize, long minimumFreeGb)
+        {
+            try
+            {
+                DriveInfo drive = new DriveInfo(Path.GetPathRoot(sourcePath));
+                long required = Math.Max(minimumFreeGb * 1024L * 1024L * 1024L, (long)(sourceSize * 1.2));
+                return drive.AvailableFreeSpace > required;
+            }
+            catch (Exception)
+            {
+                return true; // UNC roots etc. where DriveInfo is unavailable: do not block on an unknown
+            }
+        }
+
+        private Title ScanSingleTitle(string path)
+        {
+            return this.prober.ProbeTitle(path, TimeSpan.FromMinutes(10));
+        }
+
+        // ---------------------------------------------------------------- encode completion -> verify -> replace
+
+        private void OnEncodeCompleted(object sender, EncodeCompletedEventArgs e)
+        {
+            try
+            {
+                foreach (KeyValuePair<Guid, LibraryJournal> pair in this.journals.ToArray())
+                {
+                    LibraryJob job = pair.Value.FindByTempOutputPath(e.FileName);
+                    if (job != null)
+                    {
+                        this.HandleEncodeCompleted(pair.Key, pair.Value, job, e);
+                        return;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                this.log.LogMessage("Library Monitor: handling encode completion failed: " + ex);
+            }
+        }
+
+        private void HandleEncodeCompleted(Guid libraryId, LibraryJournal journal, LibraryJob job, EncodeCompletedEventArgs e)
+        {
+            LibraryDefinition library = this.Libraries.FirstOrDefault(l => l.Id == libraryId);
+            if (library == null)
+            {
+                return;
+            }
+
+            if (!e.Successful || e.FinalFilesizeInBytes <= 0)
+            {
+                this.DeleteOurTemp(job);
+                job.QueueTaskId = null;
+                job.TempOutputPath = null;
+                job.Transition(JobState.Failed, "Encode failed: " + (e.ErrorInformation ?? "unknown error"), this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            if (!File.Exists(job.TempOutputPath) || new FileInfo(job.TempOutputPath).Length != e.FinalFilesizeInBytes)
+            {
+                this.DeleteOurTemp(job);
+                job.QueueTaskId = null;
+                job.TempOutputPath = null;
+                job.Transition(JobState.Failed, "Encoded output is missing or its size does not match the encoder's report.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            job.OutputSize = e.FinalFilesizeInBytes;
+            job.OutputLastWriteUtc = File.GetLastWriteTimeUtc(job.TempOutputPath);   // identity of the verified temp: SafeReplacer re-checks it
+            try
+            {
+                job.OutputFingerprint = ReplaceRequest.DefaultSourceFingerprint(job.TempOutputPath);   // content identity (closes the coarse-mtime gap)
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Without a fingerprint the replace protocol loses its content check: keep the output for inspection instead.
+                job.QueueTaskId = null;
+                job.Transition(JobState.Review, "The encoded output could not be read back for its identity check (" + ex.Message + "). The original is untouched; inspect the output before retrying.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            // The master switch or dry run may have been changed while the encode ran: the library is not touched any more
+            // (invariant 6). The finished output is kept for inspection; the user can still replace or discard it.
+            if (!this.IsEnabled || this.IsDryRun)
+            {
+                job.QueueTaskId = null;
+                job.Transition(JobState.Review, (this.IsDryRun ? "Dry run was switched on" : "Monitoring was switched off") + " while this file was encoding; the finished output was kept as the temporary file and the original is untouched.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                this.log.LogMessage("Library Monitor: " + job.StatusMessage + " (" + job.SourcePath + ")");
+                return;
+            }
+
+            job.Transition(JobState.Verifying, "Verifying output.", this.clock.UtcNow);
+            this.journalStore.Save(journal);
+
+            ProbedMedia output = this.prober.Probe(job.TempOutputPath, TimeSpan.FromMinutes(10));
+            ProbedMedia source = job.SourceProbe ?? this.prober.Probe(job.SourcePath, TimeSpan.FromMinutes(10));
+            VerificationExpectation expectation = new VerificationExpectation
+            {
+                TargetEncoderShortName = this.presets.GetPreset(job.PresetName)?.Task?.VideoEncoder?.ShortName,
+                ExpectedAudioTracks = job.ExpectedAudioTracks,
+                ExpectedSubtitleTracks = job.ExpectedSubtitleTracks,
+                ExpectSameResolution = job.ExpectSameResolution,
+                SourceWidth = source?.Width ?? 0,
+                SourceHeight = source?.Height ?? 0,
+                SourceDurationSeconds = source?.DurationSeconds ?? 0,
+                DurationToleranceSeconds = library.DurationToleranceSeconds,
+                DurationTolerancePercent = library.DurationTolerancePercent,
+            };
+
+            job.Verification = OutputVerifier.Compare(source, output, expectation, this.clock.UtcNow);
+            if (!job.Verification.Passed)
+            {
+                job.Transition(JobState.Review, "Verification failed: " + string.Join(" | ", job.Verification.Issues.Select(i => i.Message)), this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                this.log.LogMessage("Library Monitor: verification failed for " + job.SourcePath);
+                return;
+            }
+
+            // Invariant 12: the replace moves the original into the backup folder; hold it if that would exceed the limit.
+            BackupSpaceBudget replaceBudget = this.CurrentBudget(job.SourceSize);
+            if (!replaceBudget.CanAccept)
+            {
+                this.SetBackupSpaceBlocked(true, replaceBudget);
+                job.Transition(JobState.AwaitingBackupSpace, "Verified. " + replaceBudget.DescribeBlocked(), this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            this.Replace(library, journal, job);
+        }
+
+        private void Replace(LibraryDefinition library, LibraryJournal journal, LibraryJob job)
+        {
+            job.BackupPath = LibraryPaths.UniqueBackupPath(library.BackupRootPath, library.RootPath, job.SourcePath, File.Exists, this.clock.UtcNow);
+            // Journal the intent BEFORE anything moves so a crash here is recoverable.
+            job.Transition(JobState.Replacing, "Moving the original to backup and putting the new file in place.", this.clock.UtcNow);
+            this.journalStore.Save(journal);
+
+            ReplaceRequest request = new ReplaceRequest
+            {
+                SourcePath = job.SourcePath,
+                SourceSize = job.SourceSize,
+                SourceLastWriteUtc = job.SourceLastWriteUtc,
+                TempOutputPath = job.TempOutputPath,
+                ExpectedOutputSize = job.OutputSize,
+                ExpectedOutputLastWriteUtc = job.OutputLastWriteUtc,
+                ExpectedOutputFingerprint = job.OutputFingerprint,
+                FinalOutputPath = job.FinalOutputPath,
+                BackupPath = job.BackupPath,
+                ExpectedSourceFingerprint = job.SourceFingerprint,
+                SourceFingerprint = ReplaceRequest.DefaultSourceFingerprint,
+                Log = m => this.log.LogMessage("Library Monitor: " + m),
+            };
+
+            ReplaceResult result;
+            try
+            {
+                result = SafeReplacer.Replace(request);
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is IOException || e is UnauthorizedAccessException)
+            {
+                // The replace escaped its protocol and the original could not be restored: the exception names where the
+                // original is. Nothing is deleted; a human must look. The journal already says Replacing with every path.
+                job.QueueTaskId = null;
+                job.Transition(JobState.Review, "Replace failed: " + e.Message, this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = library.Id, Message = job.SourcePath + ": " + job.StatusMessage });
+                return;
+            }
+
+            switch (result.Outcome)
+            {
+                case ReplaceOutcome.Replaced:
+                    job.OutputLastWriteUtc = File.GetLastWriteTimeUtc(job.FinalOutputPath);
+                    job.Transition(JobState.Completed, "Replaced. Original kept in backup until " + this.clock.UtcNow.AddDays(library.BackupRetentionDays).ToShortDateString() + ".", this.clock.UtcNow);
+                    job.CompletedUtc = this.clock.UtcNow;
+                    break;
+                case ReplaceOutcome.Aborted:
+                    job.QueueTaskId = null;
+                    job.Transition(JobState.Failed, result.Message + " The output was kept as the temporary file for inspection.", this.clock.UtcNow);
+                    break;
+                case ReplaceOutcome.RolledBack:
+                    job.BackupPath = null;
+                    job.QueueTaskId = null;
+                    job.Transition(JobState.Failed, result.Message, this.clock.UtcNow);
+                    break;
+                default:
+                    job.Transition(JobState.Review, result.Message, this.clock.UtcNow);
+                    break;
+            }
+
+            this.journalStore.Save(journal);
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = library.Id, Message = job.SourcePath + ": " + job.StatusMessage });
+        }
+
+        // ---------------------------------------------------------------- user actions
+
+        public void ScanNow(Guid libraryId)
+        {
+            this.nextScanUtc[libraryId] = this.clock.UtcNow;
+            _ = Task.Run(() => this.RunCycleSafe(libraryId));
+        }
+
+        public IReadOnlyList<string> SaveLibrary(LibraryDefinition definition)
+        {
+            IReadOnlyList<string> errors = LibraryDefinitionValidator.Validate(definition);
+            if (errors.Count > 0)
+            {
+                return errors;
+            }
+
+            MonitorSettings settings = this.settingsStore.Load();
+            int index = settings.Libraries.FindIndex(l => l.Id == definition.Id);
+            if (index >= 0)
+            {
+                settings.Libraries[index] = definition;
+            }
+            else
+            {
+                settings.Libraries.Add(definition);
+            }
+
+            settings.Enabled = this.IsEnabled;
+            settings.DryRun = this.IsDryRun;
+            settings.StartWithWindows = this.StartWithWindows;
+            settings.BackupLimitGb = this.backupLimitGb;
+            settings.DefaultBackupRootPath = this.defaultBackupRootPath;
+            this.settingsStore.Save(settings);
+            this.Libraries = settings.Libraries;
+            if (!this.journals.ContainsKey(definition.Id))
+            {
+                this.journals[definition.Id] = this.journalStore.Load(definition.Id);
+                this.nextScanUtc[definition.Id] = this.clock.UtcNow;
+            }
+
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = definition.Id, Message = "Saved " + definition.Name });
+            return null;
+        }
+
+        public bool RemoveLibrary(Guid libraryId)
+        {
+            MonitorSettings settings = this.settingsStore.Load();
+            bool removed = settings.Libraries.RemoveAll(l => l.Id == libraryId) > 0;
+            if (removed)
+            {
+                settings.Enabled = this.IsEnabled;
+                settings.DryRun = this.IsDryRun;
+                settings.StartWithWindows = this.StartWithWindows;
+                settings.BackupLimitGb = this.backupLimitGb;
+                settings.DefaultBackupRootPath = this.defaultBackupRootPath;
+                this.settingsStore.Save(settings);
+                this.Libraries = settings.Libraries;
+                this.journals.Remove(libraryId);
+                this.nextScanUtc.Remove(libraryId);
+                // Journal files are kept on disk: backups created by this library are NOT deleted; the user can still find them.
+            }
+
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = removed ? "Removed library" : "Library not found" });
+            return removed;
+        }
+
+        public IReadOnlyList<LibraryJob> GetJobs(Guid libraryId) =>
+            this.journals.TryGetValue(libraryId, out LibraryJournal journal) ? journal.Jobs.OrderByDescending(j => j.CreatedUtc).ToList() : new List<LibraryJob>();
+
+        public int CountByState(Guid libraryId, JobState state) =>
+            this.journals.TryGetValue(libraryId, out LibraryJournal journal) ? journal.Jobs.Count(j => j.State == state) : 0;
+
+        public void RetryJob(Guid libraryId, string jobId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal))
+            {
+                return;
+            }
+
+            LibraryJob job = journal.FindById(jobId);
+            if (job == null || JournalIndex.IsActive(job.State))
+            {
+                return;
+            }
+
+            this.DeleteOurTemp(job);
+            job.QueueTaskId = null;
+            job.TempOutputPath = null;
+            job.Verification = new VerificationResult();
+            if (!File.Exists(job.SourcePath) || !JournalIndex.IsProcessed(journal, new ScannedFile(job.SourcePath, job.RelativePath, job.SourceSize, job.SourceLastWriteUtc)))
+            {
+                job.Transition(JobState.Discovered, "Retry requested; waiting for the next scan.", this.clock.UtcNow);
+            }
+            else
+            {
+                job.Transition(JobState.Discovered, "Retry requested.", this.clock.UtcNow);
+            }
+
+            this.journalStore.Save(journal);
+            this.ScanNow(libraryId);
+        }
+
+        public void ReplaceAnyway(Guid libraryId, string jobId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal) || !this.Libraries.Any(l => l.Id == libraryId))
+            {
+                return;
+            }
+
+            LibraryJob job = journal.FindById(jobId);
+            if (job == null || job.State != JobState.Review || job.OutputSize <= 0 || !File.Exists(job.TempOutputPath))
+            {
+                return;
+            }
+
+            LibraryDefinition library = this.Libraries.First(l => l.Id == libraryId);
+            if (new FileInfo(job.TempOutputPath).Length != job.OutputSize)
+            {
+                job.Transition(JobState.Review, "Output size changed since verification; refusing to replace.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            // Invariant 12 applies to the user-approved path too: at the limit nothing is replaced; the approval is kept and
+            // the job waits with its output for space, exactly like an automatically verified job.
+            BackupSpaceBudget budget = this.CurrentBudget(job.SourceSize);
+            if (!budget.CanAccept)
+            {
+                this.SetBackupSpaceBlocked(true, budget);
+                job.UserApprovedReplace = true;
+                job.History.Add(new JobEvent { TimestampUtc = this.clock.UtcNow, State = job.State, Message = "User approved replacing despite: " + job.StatusMessage });
+                job.Transition(JobState.AwaitingBackupSpace, "Approved by the user, but " + budget.DescribeBlocked(), this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
+            job.UserApprovedReplace = true;
+            job.History.Add(new JobEvent { TimestampUtc = this.clock.UtcNow, State = job.State, Message = "User approved replacing despite: " + job.StatusMessage });
+            this.Replace(library, journal, job);
+        }
+
+        public void DiscardOutput(Guid libraryId, string jobId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal))
+            {
+                return;
+            }
+
+            LibraryJob job = journal.FindById(jobId);
+            if (job == null || JournalIndex.IsActive(job.State))
+            {
+                return;
+            }
+
+            this.DeleteOurTemp(job);
+            job.QueueTaskId = null;
+            job.TempOutputPath = null;
+            job.Transition(JobState.Skipped, "Output discarded by user; original untouched.", this.clock.UtcNow);
+            job.CompletedUtc = this.clock.UtcNow;
+            this.journalStore.Save(journal);
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = job.SourcePath + ": output discarded" });
+        }
+
+        public void CleanBackupsNow(Guid libraryId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal) || !this.Libraries.Any(l => l.Id == libraryId))
+            {
+                return;
+            }
+
+            RetentionReport report = BackupRetention.Clean(journal, this.Libraries.First(l => l.Id == libraryId), this.clock.UtcNow, this.IsDryRun, m => this.log.LogMessage("Library Monitor: " + m));
+            this.journalStore.Save(journal);
+            this.lastRetentionUtc[libraryId] = this.clock.UtcNow;
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = string.Format("Backups: deleted {0}, would delete {1} (dry run), suspicious {2}", report.Deleted, report.WouldDelete, report.Suspicious) });
+        }
+
+        public void DeleteAllBackups(Guid libraryId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal) || !this.Libraries.Any(l => l.Id == libraryId))
+            {
+                return;
+            }
+
+            RetentionReport report = BackupRetention.DeleteAll(journal, this.clock.UtcNow, this.IsDryRun, m => this.log.LogMessage("Library Monitor: " + m));
+            this.journalStore.Save(journal);
+            this.backupMeasuredUtc = DateTime.MinValue;   // force a fresh measurement on the next budget check
+            this.backupSpaceBlocked = false;
+            this.NotifyOfBackupState();
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = string.Format("Backups deleted: {0} (dry run: {1}); kept as last copy, unverified or suspicious: {2}", report.Deleted, report.WouldDelete, report.Suspicious) });
+            this.ScanNow(libraryId);
+        }
+
+        private void RunRetentionIfNeeded(LibraryDefinition library)
+        {
+            if (this.lastRetentionUtc.TryGetValue(library.Id, out DateTime last) && this.clock.UtcNow - last < TimeSpan.FromHours(24))
+            {
+                return;
+            }
+
+            this.CleanBackupsNow(library.Id);
+        }
+
+        private void DeleteOurTemp(LibraryJob job)
+        {
+            // Invariant: we only ever delete files we created, identified by our suffix and recorded in the journal.
+            if (!string.IsNullOrEmpty(job.TempOutputPath) && job.TempOutputPath.EndsWith(".hbpart", StringComparison.OrdinalIgnoreCase) && File.Exists(job.TempOutputPath))
+            {
+                try
+                {
+                    File.Delete(job.TempOutputPath);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    this.log.LogMessage("Library Monitor: could not remove temporary output " + job.TempOutputPath + ": " + e.Message);
+                }
+            }
+        }
+
+        private void PersistSettings()
+        {
+            MonitorSettings settings = this.settingsStore.Load();
+            settings.Enabled = this.IsEnabled;
+            settings.DryRun = this.IsDryRun;
+            settings.StartWithWindows = this.StartWithWindows;
+            settings.BackupLimitGb = this.backupLimitGb;
+            settings.DefaultBackupRootPath = this.defaultBackupRootPath;
+            this.settingsStore.Save(settings);
+        }
+
+        private void FlushAll()
+        {
+            foreach (LibraryJournal journal in this.journals.Values.ToList())
+            {
+                try
+                {
+                    this.journalStore.Save(journal);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException || e is InvalidOperationException || e is ArgumentException)
+                {
+                    // The last journal on disk (saved before every side effect) stays authoritative; shutdown must not fail.
+                    this.log.LogMessage("Library Monitor: could not flush the journal of library " + journal.LibraryId + ": " + e.Message);
+                }
+            }
+        }
+    }
+}

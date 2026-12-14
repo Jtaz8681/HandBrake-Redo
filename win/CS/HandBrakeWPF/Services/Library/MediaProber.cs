@@ -39,8 +39,34 @@ namespace HandBrakeWPF.Services.Library
 
         public ProbedMedia Probe(string path, TimeSpan timeout)
         {
+            Source source = this.ScanSource(path, timeout);
+
+            // A mapping failure must become "unknown", never an exception out of a scan cycle.
+            try
+            {
+                return this.Map(source != null, source);
+            }
+            catch (Exception e)
+            {
+                this.log.LogMessage("Probe map failed: " + e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// The main title of a file (same title rule as <see cref="Map"/>), or null when it cannot be scanned within
+        /// the timeout. Used right before an encode so the job is built from the title the encoder will really use.
+        /// </summary>
+        public Title ProbeTitle(string path, TimeSpan timeout)
+        {
+            return MainTitleOf(this.ScanSource(path, timeout));
+        }
+
+        /// <summary>Scans one path through the shared <see cref="IScan"/> behind the process-wide gate. Never throws.</summary>
+        private Source ScanSource(string path, TimeSpan timeout)
+        {
             CancellationTokenSource cts = new CancellationTokenSource();
-            Task<ProbedMedia> work = Task.Run(
+            Task<Source> work = Task.Run(
                 async () =>
                 {
                     await Gate.WaitAsync(cts.Token).ConfigureAwait(false);
@@ -58,7 +84,7 @@ namespace HandBrakeWPF.Services.Library
                             return null;
                         }
 
-                        TaskCompletionSource<ProbedMedia> tcs = new TaskCompletionSource<ProbedMedia>(TaskCreationOptions.RunContinuationsAsynchronously);
+                        TaskCompletionSource<Source> tcs = new TaskCompletionSource<Source>(TaskCreationOptions.RunContinuationsAsynchronously);
                         // The callback runs on the scan thread: a mapping failure must become "unknown", never an unhandled
                         // exception that would take the whole GUI down.
                         this.scan.Scan(
@@ -68,11 +94,11 @@ namespace HandBrakeWPF.Services.Library
                             {
                                 try
                                 {
-                                    tcs.TrySetResult(this.Map(ok, source));
+                                    tcs.TrySetResult(ok ? source : null);
                                 }
                                 catch (Exception e)
                                 {
-                                    this.log.LogMessage("Probe map failed: " + e.Message);
+                                    this.log.LogMessage("Probe callback failed: " + e.Message);
                                     tcs.TrySetResult(null);
                                 }
                             });
@@ -112,12 +138,12 @@ namespace HandBrakeWPF.Services.Library
         /// <summary>Public so the mapping can be unit tested without a scan.</summary>
         public ProbedMedia Map(bool ok, Source source)
         {
-            if (!ok || source == null || source.Titles == null || source.Titles.Count == 0)
+            Title main = ok ? MainTitleOf(source) : null;
+            if (main == null)
             {
                 return null;
             }
 
-            Title main = source.Titles.FirstOrDefault(t => t.MainTitle) ?? source.Titles.OrderByDescending(t => t.Duration).First();
             ProbedMedia media = new ProbedMedia
             {
                 VideoCodec = main.VideoCodec,
@@ -138,6 +164,17 @@ namespace HandBrakeWPF.Services.Library
             }
 
             return media;
+        }
+
+        /// <summary>The main title: the one flagged MainTitle, else the longest. Null when the source has no titles.</summary>
+        public static Title MainTitleOf(Source source)
+        {
+            if (source == null || source.Titles == null || source.Titles.Count == 0)
+            {
+                return null;
+            }
+
+            return source.Titles.FirstOrDefault(t => t.MainTitle) ?? source.Titles.OrderByDescending(t => t.Duration).First();
         }
     }
 }
