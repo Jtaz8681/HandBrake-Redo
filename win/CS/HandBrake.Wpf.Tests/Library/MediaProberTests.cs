@@ -99,6 +99,28 @@ namespace HandBrake.Wpf.Tests.Library
             Assert.False(scan.LastIsBackground); // the 3-argument overload stays a user (GUI) scan
         }
 
+        /// <summary>
+        /// Round 2 blocker: with hardware decoding on (the default) libhb's scan names the DECODER (hevc_amf, h264_qsv),
+        /// not the stream. The probe stores the stream name so the journal and the decision text read "hevc".
+        /// </summary>
+        [Theory]
+        [InlineData("hevc_amf", "hevc")]
+        [InlineData("h264_qsv", "h264")]
+        [InlineData("hevc", "hevc")]
+        [InlineData("H.265", "h265")]
+        public void Map_Stores_The_Stream_Codec_Not_The_Hardware_Decoder_Name(string scannedAs, string expected)
+        {
+            FakeScan scan = new FakeScan();
+            scan.ReplyWith = (ok, source) => { source.Titles.Add(Title(scannedAs, 5400)); };
+            MediaProber prober = new MediaProber(scan, new NullLog());
+
+            ProbedMedia media = prober.Probe(@"Z:\L\M.mkv", TimeSpan.FromSeconds(10));
+
+            Assert.NotNull(media);
+            Assert.Equal(expected, media.VideoCodec);
+            Assert.True(media.HasVideo);
+        }
+
         [Fact]
         public void Timeout_Returns_Null_And_Cancels_Scan()
         {

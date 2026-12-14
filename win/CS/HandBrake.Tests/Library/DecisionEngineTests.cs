@@ -85,6 +85,40 @@ namespace HandBrake.Tests.Library
             Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(def, file, Media("hevc"), "x265", "mkv").Kind);
         }
 
+        /// <summary>
+        /// Round 2 blocker (anomaly 1): with hardware decoding on, the probe carries the decoder's name (hevc_amf from the
+        /// AMD decoder, h264_qsv from Intel's). The decision must see the stream codec: a hevc file with an x264 target
+        /// converts, an h264 file with an x264 target is skipped when skip-compliant is on.
+        /// </summary>
+        [Theory]
+        [InlineData("hevc_amf")]
+        [InlineData("hevc_qsv")]
+        [InlineData("hevc_nvdec")]
+        public void Hardware_Decoder_Named_Source_Is_Decided_By_Its_Stream_Codec(string probeCodec)
+        {
+            ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
+            Decision convert = DecisionEngine.Evaluate(Target("x264", "mkv"), file, Media(probeCodec), "x264", "mkv");
+            Assert.Equal(DecisionKind.Convert, convert.Kind);
+            Assert.Equal("video hevc -> h264", convert.Reason);     // the stream name, never the decoder's
+            Assert.DoesNotContain("_amf", convert.Reason, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("_qsv", convert.Reason, StringComparison.OrdinalIgnoreCase);
+
+            Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(Target("x265", "mkv"), file, Media("h264_amf"), "x265", "mkv").Kind);
+        }
+
+        [Theory]
+        [InlineData("h264_amf")]
+        [InlineData("h264_qsv")]
+        public void Hardware_Decoder_Named_Compliant_Source_Is_Skipped(string probeCodec)
+        {
+            ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
+            Decision d = DecisionEngine.Evaluate(Target("x264", "mkv"), file, Media(probeCodec), "x264", "mkv");
+            Assert.Equal(DecisionKind.Skip, d.Kind);
+            Assert.Equal("Already mkv/h264", d.Reason);
+
+            Assert.Equal(DecisionKind.Skip, DecisionEngine.Evaluate(Target("nvenc_h265", "mkv"), file, Media("hevc_amf"), "nvenc_h265", "mkv").Kind);
+        }
+
         [Fact]
         public void Unreadable_Or_MultiTitle_Sources_Go_To_Review()
         {
@@ -110,6 +144,26 @@ namespace HandBrake.Tests.Library
         public void Codec_Family_Mapping(string encoder, string sourceCodec, bool compliant)
         {
             Assert.Equal(compliant, VideoCodecFamily.IsCompliant(sourceCodec, encoder));
+        }
+
+        /// <summary>
+        /// A hardware-decoded scan reports the DECODER's codec name ("hevc_cuvid"); the decision must treat it as
+        /// the stream codec family (hevc) — end-to-end round 2 blocker: with hardware decoding on, every compliant
+        /// file was "would convert" instead of *Skipped*.
+        /// </summary>
+        [Fact]
+        public void Hardware_Decoder_Codec_Name_Decides_Like_The_Stream_Codec()
+        {
+            ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
+            Decision skipped = DecisionEngine.Evaluate(Target("x265", "mkv"), file, Media("hevc_cuvid", audio: "aac"), "x265", "mkv");
+            Assert.Equal(DecisionKind.Skip, skipped.Kind);                    // same decision as Media("hevc")
+            Assert.Contains("Already", skipped.Reason);
+
+            // hevc_amf is still hevc, so it converts against an x264 target; the reason names the stream codec (the same
+            // normaliser as MediaProber.Map), never the decoder.
+            Decision convert = DecisionEngine.Evaluate(Target("x264", "mkv"), file, Media("hevc_amf"), "x264", "mkv");
+            Assert.Equal(DecisionKind.Convert, convert.Kind);
+            Assert.Contains("video hevc -> h264", convert.Reason);
         }
     }
 }

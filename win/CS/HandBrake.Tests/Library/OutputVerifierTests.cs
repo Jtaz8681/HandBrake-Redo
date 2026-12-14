@@ -19,9 +19,9 @@ namespace HandBrake.Tests.Library
             Subtitles = Enumerable.Range(0, subs).Select(_ => new ProbedTrack { Codec = "srt" }).ToList(),
         };
 
-        private static VerificationExpectation Expectation(double sourceSeconds) => new VerificationExpectation
+        private static VerificationExpectation Expectation(double sourceSeconds, string encoder = "x265") => new VerificationExpectation
         {
-            TargetEncoderShortName = "x265", ExpectedAudioTracks = 2, ExpectedSubtitleTracks = 1, ExpectSameResolution = true,
+            TargetEncoderShortName = encoder, ExpectedAudioTracks = 2, ExpectedSubtitleTracks = 1, ExpectSameResolution = true,
             SourceWidth = 1920, SourceHeight = 1080, DurationToleranceSeconds = 2, DurationTolerancePercent = 1, SourceDurationSeconds = sourceSeconds,
         };
 
@@ -47,6 +47,33 @@ namespace HandBrake.Tests.Library
             VerificationResult r = OutputVerifier.Compare(Media("h264", 5400, 2, 1), Media("h264", 5400, 2, 1), Expectation(5400), DateTime.UtcNow);
             Assert.False(r.Passed);
             Assert.Contains(r.Issues, i => !i.IsWarning && i.Message.Contains("codec", StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// Round 2 blocker (anomaly 1): the output probe runs with hardware decoding on, so libhb names the decoder
+        /// (h264_amf, hevc_qsv), not the stream. A faithful output must still pass, and a real mismatch must still fail.
+        /// </summary>
+        [Theory]
+        [InlineData("h264_amf")]
+        [InlineData("h264_qsv")]
+        [InlineData("h264_nvdec")]
+        public void Output_Probed_With_A_Hardware_Decoder_Name_Passes(string probedAs)
+        {
+            VerificationExpectation e = Expectation(5400);
+            e.TargetEncoderShortName = "x264";
+            VerificationResult r = OutputVerifier.Compare(Media("hevc_amf", 5400, 2, 1), Media(probedAs, 5400, 2, 1), e, DateTime.UtcNow);
+            Assert.True(r.Passed);
+            Assert.Empty(r.Issues.Where(i => !i.IsWarning));
+        }
+
+        [Fact]
+        public void Output_Probed_With_A_Hardware_Decoder_Name_Still_Fails_A_Real_Mismatch()
+        {
+            VerificationExpectation e = Expectation(5400);
+            e.TargetEncoderShortName = "x264";
+            VerificationResult r = OutputVerifier.Compare(Media("hevc_amf", 5400, 2, 1), Media("hevc_amf", 5400, 2, 1), e, DateTime.UtcNow);
+            Assert.False(r.Passed);
+            Assert.Contains(r.Issues, i => !i.IsWarning && i.Message == "Video codec is 'hevc' but the preset targets 'x264'.");   // the stream name, never the decoder's
         }
 
         [Fact]
@@ -116,6 +143,33 @@ namespace HandBrake.Tests.Library
             VerificationResult empty = OutputVerifier.Compare(Media("h264", 5400, 0, 0), new ProbedMedia { VideoCodec = "hevc", DurationSeconds = 5400, Width = 1920, Height = 1080, Audio = null, Subtitles = null }, none, DateTime.UtcNow);
             Assert.True(empty.Passed);
             Assert.Empty(empty.Issues);
+        }
+
+        /// <summary>
+        /// With hardware decoding enabled the GUI scan decodes previews through the hardware decoder, so the probed
+        /// codec name is the DECODER's ("h264_amf" for an x264 encode, "hevc_amf" for an x265 one) — end-to-end
+        /// round 2 blocker: every encode failed verification with "Video codec is 'h264_amf' but the preset targets
+        /// 'x264'". Verification must pass those names against the matching preset.
+        /// </summary>
+        [Fact]
+        public void Hardware_Decoder_Codec_Names_Pass_Against_The_Matching_Preset()
+        {
+            VerificationResult h264 = OutputVerifier.Compare(Media("h264", 5400, 2, 1), Media("h264_amf", 5399, 2, 1), Expectation(5400, "x264"), DateTime.UtcNow);
+            Assert.True(h264.Passed);
+            Assert.Empty(h264.Issues.Where(i => !i.IsWarning));
+
+            VerificationResult hevc = OutputVerifier.Compare(Media("hevc", 5400, 2, 1), Media("hevc_amf", 5399, 2, 1), Expectation(5400, "x265"), DateTime.UtcNow);
+            Assert.True(hevc.Passed);
+            Assert.Empty(hevc.Issues.Where(i => !i.IsWarning));
+        }
+
+        /// <summary>A hardware-decoder name of the WRONG family must still fail verification (the fix is not a blanket pass).</summary>
+        [Fact]
+        public void Hardware_Decoder_Codec_Name_Of_The_Wrong_Family_Still_Fails()
+        {
+            VerificationResult r = OutputVerifier.Compare(Media("hevc", 5400, 2, 1), Media("hevc_amf", 5399, 2, 1), Expectation(5400, "x264"), DateTime.UtcNow);
+            Assert.False(r.Passed);
+            Assert.Contains(r.Issues, i => !i.IsWarning && i.Message.Contains("codec", StringComparison.OrdinalIgnoreCase));
         }
     }
 }

@@ -60,7 +60,7 @@ namespace HandBrake.App.Core.Library.Decisions
             List<string> why = new List<string>();
             if (!videoOk)
             {
-                why.Add(string.Format("video {0} -> {1}", probe.VideoCodec, targetFamily));
+                why.Add(string.Format("video {0} -> {1}", VideoCodecFamily.NormalizeSourceCodec(probe.VideoCodec) ?? "unknown", targetFamily));
             }
 
             if (!containerOk)

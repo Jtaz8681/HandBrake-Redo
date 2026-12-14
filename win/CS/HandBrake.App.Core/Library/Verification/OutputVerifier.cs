@@ -51,7 +51,7 @@ namespace HandBrake.App.Core.Library.Verification
             {
                 result.Issues.Add(new VerificationIssue
                 {
-                    Message = string.Format("Video codec is '{0}' but the preset targets '{1}'.", output.VideoCodec, expected.TargetEncoderShortName),
+                    Message = string.Format("Video codec is '{0}' but the preset targets '{1}'.", VideoCodecFamily.NormalizeSourceCodec(output.VideoCodec) ?? "unknown", expected.TargetEncoderShortName),
                 });
             }
 
