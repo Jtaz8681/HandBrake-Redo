@@ -26,6 +26,7 @@ namespace HandBrake.Tests.Library.Attack
     /// privilege check self-skip (early return) when the host cannot create the precondition (symlink privilege, non-root
     /// POSIX user, second volume via HB_TEST_OTHER_VOLUME).
     /// </summary>
+    [Collection("Attack")]
     public class Wave2AttackTests
     {
         private const long Kb = 1024;
@@ -771,6 +772,7 @@ namespace HandBrake.Tests.Library.Attack
             });
 
             Assert.True(result.Outcome == ReplaceOutcome.Aborted, "outcome=" + result.Outcome + " msg=" + result.Message);
+            Assert.Contains("symbolic link", result.Message);
             Assert.Equal(Original, File.ReadAllText(target));
             Assert.Equal(Converted, File.ReadAllText(temp));
             Assert.False(File.Exists(Path.Combine(lib.Root, "_b", "M.mkv")));

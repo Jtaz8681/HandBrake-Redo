@@ -16,12 +16,13 @@ namespace HandBrake.Tests.Library.Attack
     using Xunit;
 
     /// <summary>
-    /// Adversarial re-review of the Wave 2 FIX pass (c9346f238..3e77b8427): every fix is attacked at its new seams.
-    /// Tests whose name ends in <c>_Observed</c> pin a gap that is still open after the fix (assert the CURRENT behaviour so
-    /// they can be inverted when the gap is closed); tests with <c>_Documented_Limit</c> pin a consciously accepted
-    /// limitation. Tests guarded by an environment / privilege check self-skip (early return) when the host cannot create
-    /// the precondition (symlink privilege, non-root POSIX user).
+    /// Adversarial re-review of the Wave 2 FIX pass (c9346f238..3e77b8427): every fix is attacked at its new seams. Tests whose
+    /// name ended in "_Observed" pinned a gap that was still open after that fix; the gaps were closed in Wave 3 and those
+    /// tests were inverted to assert the FIXED behaviour. Tests with "_Documented_Limit" pin a consciously accepted limitation.
+    /// Tests guarded by an environment / privilege check self-skip (early return) when the host cannot create the precondition
+    /// (symlink privilege, non-root POSIX user).
     /// </summary>
+    [Collection("Attack")]
     public class Wave2FixAttackTests
     {
         private const long Kb = 1024;
