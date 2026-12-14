@@ -106,7 +106,13 @@ namespace HandBrake.Wpf.Tests.Library
 
         public void CleanBackupsNow(Guid libraryId) => this.Calls.Add("CleanBackupsNow:" + libraryId);
 
-        public void DeleteAllBackups(Guid libraryId) => this.Calls.Add("DeleteAllBackups:" + libraryId);
+        public string DeleteAllOutcome { get; set; } = "Deleted 0 backups (0.0 GB).";
+
+        public string DeleteAllBackups(Guid libraryId)
+        {
+            this.Calls.Add("DeleteAllBackups:" + libraryId);
+            return this.DeleteAllOutcome;
+        }
 
         public int CountByState(Guid libraryId, JobState state) => this.GetJobs(libraryId).Count(j => j.State == state);
 

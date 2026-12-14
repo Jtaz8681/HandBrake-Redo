@@ -136,5 +136,44 @@ namespace HandBrake.Wpf.Tests.Library
             monitor.BackupSpaceBlocked = true;                              // the service raised Changed; the view model re-reads
             Assert.True(vm.BackupSpaceBlocked);
         }
+
+        /// <summary>
+        /// Round 2 anomaly 3: "Delete all backups" gave no feedback when nothing could be deleted (the backups belonged to a
+        /// removed library). The service's outcome text is shown in a message box after the confirmation.
+        /// </summary>
+        [Fact]
+        public void Delete_All_Backups_Shows_The_Outcome_The_Service_Reports()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            FakeErrorService errors = new FakeErrorService();
+            LibraryDefinition library = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies" };
+            monitor.Libraries.Add(library);
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, errors);
+            vm.SelectedLibrary = vm.Libraries.Single();
+            monitor.DeleteAllOutcome = "Deleted 0 backups (0.0 GB). 4 other files (3.1 GB) in the backup folder are not recorded in this library's journal; remove them in Explorer to free that space (this command never deletes them).";
+
+            vm.DeleteAllBackups();
+
+            Assert.Contains("DeleteAllBackups:" + library.Id, monitor.Calls);
+            Assert.Equal(2, errors.Messages.Count);                           // the confirmation, then the outcome
+            Assert.StartsWith("Delete all backups: Delete every backup", errors.Messages[0]);
+            Assert.Equal("Delete all backups: " + monitor.DeleteAllOutcome, errors.LastMessage);
+        }
+
+        [Fact]
+        public void Delete_All_Backups_Cancelled_Neither_Deletes_Nor_Reports()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            FakeErrorService errors = new FakeErrorService { Answer = System.Windows.MessageBoxResult.No };
+            LibraryDefinition library = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies" };
+            monitor.Libraries.Add(library);
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, errors);
+            vm.SelectedLibrary = vm.Libraries.Single();
+
+            vm.DeleteAllBackups();
+
+            Assert.DoesNotContain(monitor.Calls, c => c.StartsWith("DeleteAllBackups:"));
+            Assert.Single(errors.Messages);
+        }
     }
 }

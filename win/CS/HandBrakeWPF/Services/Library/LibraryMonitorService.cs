@@ -85,6 +85,9 @@ namespace HandBrakeWPF.Services.Library
 
         private bool backupSpaceBlocked;
 
+        /// <summary>True from the toast of a pause until the budget accepts again (SetBackupSpaceBlocked(false)): one toast per pause episode.</summary>
+        private bool backupLimitToastSent;
+
         private long cachedBackupUsedBytes;
 
         private DateTime backupMeasuredUtc = DateTime.MinValue;
@@ -176,16 +179,18 @@ namespace HandBrakeWPF.Services.Library
         /// <see cref="BackupUsageText"/> is current without the UI thread ever walking the backup folders. The window
         /// re-reads it on every Changed event, and with a 15-minute scan interval and nothing to queue the UI thread was
         /// the only measurer. Refreshes at one minute, half the staleness the decisions accept, so they hit the cache too.
-        /// A changed figure is announced.
+        /// A changed figure is announced. <paramref name="force"/> re-measures now whatever the cache's age or the limit
+        /// (a replace, a retention pass, a delete-all or a library added/removed changed what the folders hold); the
+        /// timer-driven refresh keeps its limit so a user without a limit never pays for the walk.
         /// </summary>
-        private void RefreshBackupBudgetCache()
+        private void RefreshBackupBudgetCache(bool force = false)
         {
-            if (!this.started || this.backupLimitGb <= 0)
+            if (!this.started || (this.backupLimitGb <= 0 && !force))
             {
                 return;
             }
 
-            if (this.backupMeasuredUtc != DateTime.MinValue && this.clock.UtcNow - this.backupMeasuredUtc <= TimeSpan.FromSeconds(60))
+            if (!force && this.backupMeasuredUtc != DateTime.MinValue && this.clock.UtcNow - this.backupMeasuredUtc <= TimeSpan.FromSeconds(60))
             {
                 return;   // still fresh
             }
@@ -208,6 +213,27 @@ namespace HandBrakeWPF.Services.Library
             });
         }
 
+        /// <summary>
+        /// Applies a known change to the cached usage at once (the original just moved into the backup folder, a backup
+        /// was just deleted) and announces it, so "x GB of y GB used" is right when the user looks, not a minute later.
+        /// <see cref="RefreshBackupBudgetCache(bool)"/> then re-measures to stay exact.
+        /// </summary>
+        private void AdjustCachedBackupUsage(long deltaBytes)
+        {
+            if (deltaBytes != 0)
+            {
+                Interlocked.Add(ref this.cachedBackupUsedBytes, deltaBytes);
+            }
+
+            this.NotifyOfBackupState();
+            this.RefreshBackupBudgetCache(force: true);
+        }
+
+        /// <summary>
+        /// Raises or clears the paused state. The banner and the log line follow every change; the toast is sent once per
+        /// pause episode: it is re-armed only when the budget accepted again and a job was actually placed (<see cref="SetBackupSpaceBlocked(bool, BackupSpaceBudget)"/>
+        /// with false), so a delete-all that frees nothing (the backups belong to a removed library) does not toast again.
+        /// </summary>
         private void SetBackupSpaceBlocked(bool blocked, BackupSpaceBudget budget)
         {
             if (blocked == this.backupSpaceBlocked)
@@ -218,10 +244,17 @@ namespace HandBrakeWPF.Services.Library
             this.backupSpaceBlocked = blocked;
             if (blocked)
             {
-                // One toast when the limit is reached (the banner stays red until the user frees space).
                 string message = budget.DescribeBlocked();
                 this.log.LogMessage("Library Monitor: " + message);
-                try { this.notifications.SendNotification("HandBrake Library Monitor", message); } catch (Exception e) { this.log.LogMessage("Library Monitor: notification failed: " + e.Message); }
+                if (!this.backupLimitToastSent)
+                {
+                    this.backupLimitToastSent = true;
+                    try { this.notifications.SendNotification("HandBrake Library Monitor", message); } catch (Exception e) { this.log.LogMessage("Library Monitor: notification failed: " + e.Message); }
+                }
+            }
+            else
+            {
+                this.backupLimitToastSent = false;
             }
 
             this.NotifyOfBackupState();
@@ -1279,6 +1312,7 @@ namespace HandBrakeWPF.Services.Library
                     job.OutputLastWriteUtc = File.GetLastWriteTimeUtc(job.FinalOutputPath);
                     job.Transition(JobState.Completed, "Replaced. Original kept in backup until " + this.clock.UtcNow.AddDays(library.BackupRetentionDays).ToShortDateString() + ".", this.clock.UtcNow);
                     job.CompletedUtc = this.clock.UtcNow;
+                    this.AdjustCachedBackupUsage(job.SourceSize);   // the original is in the backup folder now: show it at once, re-measure off the UI thread
                     break;
                 case ReplaceOutcome.Aborted:
                     job.QueueTaskId = null;
@@ -1346,6 +1380,7 @@ namespace HandBrakeWPF.Services.Library
                 this.nextScanUtc[definition.Id] = this.clock.UtcNow;
             }
 
+            this.RefreshBackupBudgetCache(force: true);   // a new backup folder is measured now, not a minute after the user looks at the usage
             this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = definition.Id, Message = "Saved " + definition.Name });
             return null;
         }
@@ -1366,6 +1401,7 @@ namespace HandBrakeWPF.Services.Library
                 this.journals.TryRemove(libraryId, out LibraryJournal _);
                 this.nextScanUtc.TryRemove(libraryId, out DateTime _);
                 // Journal files are kept on disk: backups created by this library are NOT deleted; the user can still find them.
+                this.RefreshBackupBudgetCache(force: true);   // its folder may no longer be measured
             }
 
             this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = removed ? "Removed library" : "Library not found" });
@@ -1520,23 +1556,37 @@ namespace HandBrakeWPF.Services.Library
             RetentionReport report = BackupRetention.Clean(journal, this.Libraries.First(l => l.Id == libraryId), this.clock.UtcNow, this.IsDryRun, m => this.log.LogMessage("Library Monitor: " + m));
             this.journalStore.Save(journal);
             this.lastRetentionUtc[libraryId] = this.clock.UtcNow;
+            this.AdjustCachedBackupUsage(-report.DeletedBytes);   // freed space shows at once; re-measured off this thread
             this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = string.Format("Backups: deleted {0}, would delete {1} (dry run), suspicious {2}", report.Deleted, report.WouldDelete, report.Suspicious) });
         }
 
-        public void DeleteAllBackups(Guid libraryId)
+        /// <summary>
+        /// User action: delete every backup of verified, completed jobs now (last-copy guards still apply). Returns what
+        /// happened for the window to show: how many backups went and how much that freed, what stayed and why, and how
+        /// much of the backup folder is not recorded in this library's journal (backups of a library that was since
+        /// removed, files the user put there). Those count toward the limit but are never deleted here: the message says
+        /// so instead of leaving the user with a paused monitor and no explanation (round 2, anomaly 3).
+        /// </summary>
+        public string DeleteAllBackups(Guid libraryId)
         {
             if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal) || !this.Libraries.Any(l => l.Id == libraryId))
             {
-                return;
+                return null;
             }
 
             RetentionReport report = BackupRetention.DeleteAll(journal, this.clock.UtcNow, this.IsDryRun, m => this.log.LogMessage("Library Monitor: " + m));
             this.journalStore.Save(journal);
-            this.backupMeasuredUtc = DateTime.MinValue;   // force a fresh measurement on the next budget check
+            (int untrackedCount, long untrackedBytes) = BackupRetention.DescribeUntrackedFiles(this.Libraries.First(l => l.Id == libraryId).BackupRootPath, journal);
+            string outcome = BackupRetention.DescribeDeleteAllOutcome(report, untrackedCount, untrackedBytes, this.IsDryRun);
+            this.log.LogMessage("Library Monitor: " + outcome);
+
+            // The banner clears at once when the deletion freed enough; the cycle below re-raises it if it did not (the
+            // toast is not repeated within the same pause episode).
             this.backupSpaceBlocked = false;
-            this.NotifyOfBackupState();
-            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = string.Format("Backups deleted: {0} (dry run: {1}); kept as last copy, unverified or suspicious: {2}", report.Deleted, report.WouldDelete, report.Suspicious) });
+            this.AdjustCachedBackupUsage(-report.DeletedBytes);
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = libraryId, Message = outcome });
             this.ScanNow(libraryId);
+            return outcome;
         }
 
         private void RunRetentionIfNeeded(LibraryDefinition library)

@@ -444,7 +444,14 @@ namespace HandBrakeWPF.ViewModels
                 MessageBoxImage.Warning);
             if (answer == MessageBoxResult.Yes)
             {
-                this.monitor.DeleteAllBackups(definition.Id);
+                // The service names what it deleted, what it kept and why, and what else fills the backup folder (the
+                // backups of a removed library are not this library's to delete): the user must not be left guessing
+                // why the limit is still reached after "Delete all backups".
+                string outcome = this.monitor.DeleteAllBackups(definition.Id);
+                if (!string.IsNullOrEmpty(outcome))
+                {
+                    this.errorService.ShowMessageBox(outcome, "Delete all backups", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
             }
         }
     }

@@ -77,7 +77,7 @@
         <Border Grid.Row="3" Background="#c62828" Padding="10,6" Margin="0,0,0,8"
                 Visibility="{Binding BackupSpaceBlocked, Converter={StaticResource boolToVisConverter}}">
             <TextBlock Foreground="White" FontWeight="Bold" TextWrapping="Wrap"
-                       Text="PAUSED - the backup folder is at its size limit. No encode starts and nothing is replaced until backups are freed (delete backups in Explorer, or use 'Delete all backups' below)." />
+                       Text="PAUSED - the backup folder is at its size limit. No encode starts and nothing is replaced until space is freed. 'Delete all backups' below removes the selected library's backups and reports what else fills the folder; other files there (backups of a removed library) must be deleted in Explorer." />
         </Border>
 
         <!--  Libraries  -->

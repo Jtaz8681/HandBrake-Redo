@@ -1,6 +1,7 @@
 namespace HandBrake.App.Core.Library.Safety
 {
     using System;
+    using System.Collections.Generic;
     using System.IO;
 
     using HandBrake.App.Core.Library.Journal;
@@ -20,6 +21,12 @@ namespace HandBrake.App.Core.Library.Safety
         public int AlreadyGone { get; set; }
 
         public int Failed { get; set; }
+
+        /// <summary>Bytes of the backups actually deleted (0 in a dry run).</summary>
+        public long DeletedBytes { get; set; }
+
+        /// <summary>Bytes of the backups a dry run would delete.</summary>
+        public long WouldDeleteBytes { get; set; }
     }
 
     public static class BackupRetention
@@ -74,6 +81,124 @@ namespace HandBrake.App.Core.Library.Safety
             }
 
             return report;
+        }
+
+        /// <summary>
+        /// The files under <paramref name="backupRootPath"/> that no job of the journal records as a backup: backups of a
+        /// library that was since removed, files the user put there. They count toward the backup space limit (the meter
+        /// measures the folder) but <see cref="DeleteAll"/> never touches them, so "Delete all backups" must say so.
+        /// Read-only and never throwing: an unreadable or missing folder reports what could be listed (nothing).
+        /// </summary>
+        public static (int Count, long Bytes) DescribeUntrackedFiles(string backupRootPath, LibraryJournal journal)
+        {
+            if (string.IsNullOrWhiteSpace(backupRootPath))
+            {
+                return (0, 0);
+            }
+
+            HashSet<string> recorded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            lock (journal)
+            {
+                foreach (LibraryJob job in journal.Jobs)
+                {
+                    if (!string.IsNullOrEmpty(job.BackupPath))
+                    {
+                        recorded.Add(FullPath(job.BackupPath));
+                    }
+                }
+            }
+
+            int count = 0;
+            long bytes = 0;
+            try
+            {
+                string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(backupRootPath));
+                if (!Directory.Exists(root))
+                {
+                    return (0, 0);
+                }
+
+                foreach (string file in Directory.EnumerateFiles(root, "*", new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint }))
+                {
+                    string full = FullPath(file);
+                    if (recorded.Contains(full))
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        count++;
+                        bytes += new FileInfo(file).Length;
+                    }
+                    catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                    {
+                        count--;   // vanished between enumeration and stat: nothing to report
+                    }
+                }
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                // Unreadable or malformed folder: report what was listed so far, never an exception out of a user action.
+            }
+
+            return (count, bytes);
+        }
+
+        /// <summary>
+        /// What "Delete all backups" did, for the status line and the message box: how many backups went, how much that
+        /// freed, what stayed and why, and how much of the backup folder is not this library's to delete.
+        /// </summary>
+        public static string DescribeDeleteAllOutcome(RetentionReport report, int untrackedCount, long untrackedBytes, bool dryRun)
+        {
+            System.Text.StringBuilder text = new System.Text.StringBuilder();
+            if (dryRun)
+            {
+                text.Append("Dry run: ").Append(Plural(report.WouldDelete, "backup")).Append(" (").Append(Gigabytes(report.WouldDeleteBytes)).Append(") would be deleted; nothing was deleted.");
+            }
+            else
+            {
+                text.Append("Deleted ").Append(Plural(report.Deleted, "backup")).Append(" (").Append(Gigabytes(report.DeletedBytes)).Append(").");
+            }
+
+            if (report.Failed > 0)
+            {
+                text.Append(' ').Append(Plural(report.Failed, "backup")).Append(" could not be deleted (see the activity log).");
+            }
+
+            if (report.Suspicious > 0)
+            {
+                text.Append(' ').Append(Plural(report.Suspicious, "backup")).Append(" kept: the converted output is not in place, or the file differs from the recorded original.");
+            }
+
+            if (untrackedCount > 0)
+            {
+                text.Append(' ').Append(Plural(untrackedCount, "other file")).Append(" (").Append(Gigabytes(untrackedBytes)).Append(") in the backup folder are not recorded in this library's journal; remove them in Explorer to free that space (this command never deletes them).");
+            }
+
+            return text.ToString();
+        }
+
+        private static string Plural(int count, string noun)
+        {
+            return count + " " + noun + (count == 1 ? string.Empty : "s");
+        }
+
+        private static string Gigabytes(long bytes)
+        {
+            return (Math.Max(0, bytes) / 1073741824.0).ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + " GB";
+        }
+
+        private static string FullPath(string path)
+        {
+            try
+            {
+                return Path.GetFullPath(path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                return path;   // a corrupt journal path describes nothing on disk: compared verbatim, so it matches nothing
+            }
         }
 
         /// <summary>A backup may only ever be considered for deletion for a Completed, verified, tracked and dated job.</summary>
@@ -144,15 +269,18 @@ namespace HandBrake.App.Core.Library.Safety
             if (dryRun)
             {
                 report.WouldDelete++;
+                report.WouldDeleteBytes += backup.Length;
                 return false;
             }
 
             try
             {
+                long bytes = backup.Length;
                 backup.Delete();
                 job.BackupDeletedUtc = nowUtc;
                 job.History.Add(new JobEvent { TimestampUtc = nowUtc, State = job.State, Message = reason });
                 report.Deleted++;
+                report.DeletedBytes += bytes;
                 log?.Invoke("Deleted backup " + job.BackupPath + ": " + reason);
                 return true;
             }

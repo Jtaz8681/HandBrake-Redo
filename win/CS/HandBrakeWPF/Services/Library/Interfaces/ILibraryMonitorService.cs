@@ -63,8 +63,12 @@ namespace HandBrakeWPF.Services.Library.Interfaces
 
         void CleanBackupsNow(Guid libraryId);
 
-        /// <summary>User action: delete every backup of verified, completed jobs now (last-copy guards still apply).</summary>
-        void DeleteAllBackups(Guid libraryId);
+        /// <summary>
+        /// User action: delete every backup of verified, completed jobs now (last-copy guards still apply). Returns the
+        /// outcome for the window to show (what was deleted, what stayed, what else fills the backup folder), or null
+        /// when the library is unknown.
+        /// </summary>
+        string DeleteAllBackups(Guid libraryId);
 
         int CountByState(Guid libraryId, JobState state);
     }

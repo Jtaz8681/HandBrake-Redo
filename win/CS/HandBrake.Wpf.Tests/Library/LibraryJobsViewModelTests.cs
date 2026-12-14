@@ -163,5 +163,22 @@ namespace HandBrake.Wpf.Tests.Library
             Assert.Single(monitor.Changes);
             vm.Deactivate();
         }
+
+        /// <summary>Round 2 anomaly 3: the jobs window's "Delete all backups" reports the service's outcome (what it could not delete).</summary>
+        [Fact]
+        public void Delete_All_Backups_Shows_The_Outcome_The_Service_Reports()
+        {
+            LibraryDefinition library = new LibraryDefinition { Name = "Movies" };
+            FakeLibraryMonitorService monitor = MonitorWith(library, out _, out _);
+            FakeErrorService errors = new FakeErrorService();
+            LibraryJobsViewModel vm = new LibraryJobsViewModel(monitor, library, errors);
+            monitor.DeleteAllOutcome = "Deleted 1 backup (0.2 GB). 4 other files (3.1 GB) in the backup folder are not recorded in this library's journal; remove them in Explorer to free that space (this command never deletes them).";
+
+            vm.DeleteAllBackups();
+
+            Assert.Contains("DeleteAllBackups:" + library.Id, monitor.Calls);
+            Assert.Equal(2, errors.Messages.Count);
+            Assert.Equal("Delete all backups: " + monitor.DeleteAllOutcome, errors.LastMessage);
+        }
     }
 }
