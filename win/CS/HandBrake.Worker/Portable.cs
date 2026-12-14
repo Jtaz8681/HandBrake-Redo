@@ -15,8 +15,35 @@ namespace HandBrake.Worker
 
     public class Portable
     {
-        private static readonly string PortableFile = Path.Combine(Environment.CurrentDirectory, "portable.ini");
+        /// <summary>
+        /// The directory portable.ini was found in: the working directory, or the executable's directory when the working
+        /// directory has none (the GUI starts this worker without a working directory, e.g. from the Run-key autostart).
+        /// Both processes must read the same portable.ini. Null when there is none: not portable.
+        /// </summary>
+        private static readonly string PortableFile = LocatePortableFile(Environment.CurrentDirectory, AppDomain.CurrentDomain.BaseDirectory);
+
         private static Dictionary<string, string> keyPairs = new Dictionary<string, string>();
+
+        /// <summary>The path of portable.ini: in the working directory (HandBrake's usual behaviour) or next to the executable.</summary>
+        private static string LocatePortableFile(string currentDirectory, string baseDirectory)
+        {
+            string workingDirectoryFile = Path.Combine(currentDirectory, "portable.ini");
+            if (File.Exists(workingDirectoryFile))
+            {
+                return workingDirectoryFile;
+            }
+
+            if (!string.IsNullOrEmpty(baseDirectory))
+            {
+                string executableDirectoryFile = Path.Combine(baseDirectory, "portable.ini");
+                if (File.Exists(executableDirectoryFile))
+                {
+                    return executableDirectoryFile;
+                }
+            }
+
+            return null;
+        }
 
         public static bool Initialise()
         {
@@ -25,7 +52,7 @@ namespace HandBrake.Worker
                 return true;
             }
 
-            // Read the INI file     
+            // Read the INI file
             if (File.Exists(PortableFile))
             {
                 try
@@ -61,12 +88,7 @@ namespace HandBrake.Worker
 
         public static bool IsPortable()
         {
-            if (!File.Exists(PortableFile))
-            {
-                return false;
-            }
-
-            return true;
+            return !string.IsNullOrEmpty(PortableFile);
         }
 
         public static bool IsProcessIsolationEnabled()

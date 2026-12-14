@@ -18,8 +18,40 @@ namespace HandBrake.App.Core.Utilities
     /// </summary>
     public class Portable
     {
-        private static readonly string portableFile = Path.Combine(Environment.CurrentDirectory, "portable.ini");
+        /// <summary>
+        /// The directory portable.ini was found in: the current working directory (HandBrake's usual behaviour) or, when that
+        /// has none, the executable's directory. The Run-key entry HandBrake writes for "Start with Windows"
+        /// ("HandBrake.exe --start-minimized") and any shortcut launched from another folder carry no working directory;
+        /// without the fallback such a launch silently runs against the user's %APPDATA% profile instead of the portable one.
+        /// Null when neither directory holds a portable.ini: not portable.
+        /// </summary>
+        private static readonly string portableDirectory = ResolvePortableDirectory(Environment.CurrentDirectory, AppDomain.CurrentDomain.BaseDirectory);
+
+        private static string PortableFile => portableDirectory != null ? Path.Combine(portableDirectory, "portable.ini") : null;
+
         private static Dictionary<string, string> keyPairs = new Dictionary<string, string>();
+
+        /// <summary>
+        /// Locates the portable directory, the one holding portable.ini. The current working directory wins (a portable.ini
+        /// there is honoured even when the executable lives elsewhere, as before); otherwise the executable's directory.
+        /// </summary>
+        /// <param name="currentDirectory">The process working directory.</param>
+        /// <param name="baseDirectory">The executable's directory (AppDomain.CurrentDomain.BaseDirectory).</param>
+        /// <returns>The directory holding portable.ini, or null when there is none.</returns>
+        public static string ResolvePortableDirectory(string currentDirectory, string baseDirectory)
+        {
+            if (File.Exists(Path.Combine(currentDirectory, "portable.ini")))
+            {
+                return currentDirectory;
+            }
+
+            if (!string.IsNullOrEmpty(baseDirectory) && File.Exists(Path.Combine(baseDirectory, "portable.ini")))
+            {
+                return baseDirectory;
+            }
+
+            return null;
+        }
 
         public static int Initialise()
         {
@@ -28,12 +60,12 @@ namespace HandBrake.App.Core.Utilities
                 return 0;
             }
 
-            // Read the INI file     
-            if (File.Exists(portableFile))
+            // Read the INI file
+            if (File.Exists(PortableFile))
             {
                 try
                 {
-                    using (StreamReader fileReader = new StreamReader(portableFile))
+                    using (StreamReader fileReader = new StreamReader(PortableFile))
                     {
                         string line;
                         while ((line = fileReader.ReadLine()) != null)
@@ -97,12 +129,7 @@ namespace HandBrake.App.Core.Utilities
 
         public static bool IsPortable()
         {
-            if (!File.Exists(portableFile))
-            {
-                return false;
-            }
-
-            return true;
+            return portableDirectory != null;
         }
 
         public static string GetStorageDirectory()
@@ -113,10 +140,11 @@ namespace HandBrake.App.Core.Utilities
             {
                 string directory = keyPairs["storage.dir"];
 
-                // If "cwd", then treat that as Current Working Directory.
+                // If "cwd", then treat that as the portable directory (the working directory, or the executable's directory
+                // when the portable.ini was found there).
                 if (!string.IsNullOrEmpty(directory) && directory == "cwd")
                 {
-                    storagePath = Path.Combine(Environment.CurrentDirectory, "storage");
+                    storagePath = Path.Combine(portableDirectory, "storage");
                 }
 
                 // Otherwise, the users set directory.
@@ -173,7 +201,7 @@ namespace HandBrake.App.Core.Utilities
                 string directory = keyPairs["tmp.dir"];
                 if (directory == "cwd")
                 {
-                    return Path.Combine(Environment.CurrentDirectory, "tmp");
+                    return Path.Combine(portableDirectory, "tmp");
                 }
 
                 if (!string.IsNullOrEmpty(directory) && directory != "cwd")
