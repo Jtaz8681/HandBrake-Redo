@@ -172,7 +172,7 @@ namespace HandBrakeWPF.Services.Library
         private void NotifyOfBackupState() => this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = "Backup: " + this.BackupUsageText });
 
         /// <summary>A symbolic link is never our verified output: File.Exists is true for a dangling link on .NET 10 Linux, LinkTarget is the reliable test.</summary>
-        private static bool IsSymbolicLink(string path)
+        private bool IsSymbolicLink(string path)
         {
             try
             {
@@ -180,6 +180,7 @@ namespace HandBrakeWPF.Services.Library
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             {
+                this.log.LogMessage("Library Monitor: could not inspect " + path + " for a symbolic link; treating it as a regular file: " + e.Message);
                 return false;
             }
         }
@@ -602,7 +603,13 @@ namespace HandBrakeWPF.Services.Library
                     continue;
                 }
 
-                LibraryJob job = journal.Add(file, library.PresetName, this.clock.UtcNow);
+                LibraryJob job;
+                lock (journal)
+                {
+                    // The UI thread snapshots the job list (GetJobs) while this cycle adds to it.
+                    job = journal.Add(file, library.PresetName, this.clock.UtcNow);
+                }
+
                 job.RelativePath = file.RelativePath;
                 job.SourceProbe = probe;
                 job.SourceFingerprint = fingerprint;
@@ -637,7 +644,11 @@ namespace HandBrakeWPF.Services.Library
                 }
             }
 
-            journal.Prune(this.clock.UtcNow, TimeSpan.FromDays(30));
+            lock (journal)
+            {
+                journal.Prune(this.clock.UtcNow, TimeSpan.FromDays(30));
+            }
+
             this.journalStore.Save(journal);
         }
 
@@ -663,6 +674,7 @@ namespace HandBrakeWPF.Services.Library
             }
             catch (Exception e) when (e is InvalidOperationException || e is ArgumentException)
             {
+                this.log.LogMessage("Library Monitor: could not read the encode queue; assuming it holds a matching task: " + e.Message);
                 return true;
             }
         }
@@ -728,6 +740,25 @@ namespace HandBrakeWPF.Services.Library
                 this.log.LogMessage("Library Monitor: " + next.SourcePath + " is handled by another library; skipped here.");
                 return;
             }
+
+            // The file may have changed since it was discovered (hours ago): encoding it would waste hours before SafeReplacer
+            // aborts on the fingerprint. A changed file is a new identity: this job is closed and the next scan re-decides it.
+            string currentFingerprint = this.TrySourceFingerprint(next.SourcePath, "before queueing");
+            if (currentFingerprint == null)
+            {
+                return; // unreadable right now (copy in progress, locked): nothing is queued, the next cycle tries again
+            }
+
+            if (!string.IsNullOrEmpty(next.SourceFingerprint) && !string.Equals(currentFingerprint, next.SourceFingerprint, StringComparison.OrdinalIgnoreCase))
+            {
+                next.Transition(JobState.Skipped, "The file changed since it was discovered; it is re-evaluated as a new file on the next scan.", this.clock.UtcNow);
+                next.CompletedUtc = this.clock.UtcNow;
+                this.journalStore.Save(journal);
+                this.log.LogMessage("Library Monitor: " + next.SourcePath + " changed since it was discovered; re-evaluating it on the next scan.");
+                return;
+            }
+
+            next.SourceFingerprint = currentFingerprint;   // the identity the replace protocol will re-check
 
             // Invariant 12: never start an encode whose original will not fit in the backup budget (no wasted encodes).
             BackupSpaceBudget queueBudget = this.CurrentBudget(next.SourceSize);
@@ -936,9 +967,24 @@ namespace HandBrakeWPF.Services.Library
                 long required = Math.Max(minimumFreeGb * 1024L * 1024L * 1024L, (long)(sourceSize * 1.2));
                 return drive.AvailableFreeSpace > required;
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                this.log.LogMessage("Library Monitor: could not read the free space of " + sourcePath + "; not blocking on an unknown: " + e.Message);
                 return true; // UNC roots etc. where DriveInfo is unavailable: do not block on an unknown
+            }
+        }
+
+        /// <summary>The source's content identity right now, or null (logged) when it cannot be read at the moment.</summary>
+        private string TrySourceFingerprint(string path, string when)
+        {
+            try
+            {
+                return ReplaceRequest.DefaultSourceFingerprint(path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                this.log.LogMessage("Library Monitor: could not read " + path + " for its identity check (" + when + "); trying again next scan: " + e.Message);
+                return null;
             }
         }
 
@@ -1223,11 +1269,35 @@ namespace HandBrakeWPF.Services.Library
             return removed;
         }
 
-        public IReadOnlyList<LibraryJob> GetJobs(Guid libraryId) =>
-            this.journals.TryGetValue(libraryId, out LibraryJournal journal) ? journal.Jobs.OrderByDescending(j => j.CreatedUtc).ToList() : new List<LibraryJob>();
+        /// <summary>
+        /// A snapshot of the library's jobs, newest first. Taken under the journal's lock: a scan cycle adds and prunes
+        /// entries on a pool thread, and the caller (the UI) enumerates the result at its leisure.
+        /// </summary>
+        public IReadOnlyList<LibraryJob> GetJobs(Guid libraryId)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal))
+            {
+                return new List<LibraryJob>();
+            }
 
-        public int CountByState(Guid libraryId, JobState state) =>
-            this.journals.TryGetValue(libraryId, out LibraryJournal journal) ? journal.Jobs.Count(j => j.State == state) : 0;
+            lock (journal)
+            {
+                return journal.Jobs.OrderByDescending(j => j.CreatedUtc).ToList();
+            }
+        }
+
+        public int CountByState(Guid libraryId, JobState state)
+        {
+            if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal))
+            {
+                return 0;
+            }
+
+            lock (journal)
+            {
+                return journal.Jobs.Count(j => j.State == state);
+            }
+        }
 
         public void RetryJob(Guid libraryId, string jobId)
         {
@@ -1307,6 +1377,10 @@ namespace HandBrakeWPF.Services.Library
             this.Replace(library, journal, job);
         }
 
+        /// <summary>
+        /// User action: delete the output and close the job. Allowed for every non-active job and for a job parked in
+        /// AwaitingBackupSpace, so a verified output held for backup space has a manual discard path too.
+        /// </summary>
         public void DiscardOutput(Guid libraryId, string jobId)
         {
             if (!this.journals.TryGetValue(libraryId, out LibraryJournal journal))
@@ -1315,7 +1389,7 @@ namespace HandBrakeWPF.Services.Library
             }
 
             LibraryJob job = journal.FindById(jobId);
-            if (job == null || JournalIndex.IsActive(job.State))
+            if (job == null || (JournalIndex.IsActive(job.State) && job.State != JobState.AwaitingBackupSpace))
             {
                 return;
             }
@@ -1323,6 +1397,7 @@ namespace HandBrakeWPF.Services.Library
             this.DeleteOurTemp(job);
             job.QueueTaskId = null;
             job.TempOutputPath = null;
+            job.UserApprovedReplace = false;
             job.Transition(JobState.Skipped, "Output discarded by user; original untouched.", this.clock.UtcNow);
             job.CompletedUtc = this.clock.UtcNow;
             this.journalStore.Save(journal);

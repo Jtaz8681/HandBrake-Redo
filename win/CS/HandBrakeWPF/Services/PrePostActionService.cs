@@ -98,8 +98,9 @@ namespace HandBrakeWPF.Services
         /// </param>
         private void EncodeService_EncodeCompleted(object sender, EncodeCompletedEventArgs e)
         {
-            // Send the file to the users requested application
-            if (e.Successful)
+            // Send the file to the users requested application. The Library Monitor's temporary output (a .hbpart that is
+            // verified and renamed into place afterwards) is never handed to that tool.
+            if (e.Successful && !(e.FileName ?? string.Empty).EndsWith(".hbpart", StringComparison.OrdinalIgnoreCase))
             {
                 this.SendToApplication(e.SourceFileName, e.FileName, e.ErrorCode);
             }
