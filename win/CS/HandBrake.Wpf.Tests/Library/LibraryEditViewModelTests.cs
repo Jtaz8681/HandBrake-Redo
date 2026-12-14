@@ -112,9 +112,12 @@ namespace HandBrake.Wpf.Tests.Library
 
             Assert.Equal(new[] { "mkv", "mp4", "avi" }, vm.Definition.VideoExtensions);
             Assert.Equal(new[] { "Extras", "*.sample.mkv", "Samples" }, vm.Definition.ExcludePatterns);
-            Assert.Equal(new[] { "aac", "eac3", "dts" }, vm.Definition.CompliantAudioCodecs);
+            Assert.Equal(new[] { "aac", "eac3", "dts" }, vm.Definition.CompliantAudioCodecs);   // spaces separate codec names
             Assert.Equal("mkv; mp4; avi", vm.VideoExtensionsText);
             Assert.Equal("aac, eac3, dts", vm.CompliantAudioText);
+
+            vm.ExcludePatternsText = "*/Season 01/Extras/*;Extras";               // but never a glob pattern: it may contain spaces
+            Assert.Equal(new[] { "*/Season 01/Extras/*", "Extras" }, vm.Definition.ExcludePatterns);
 
             vm.ExcludePatternsText = " ; , ";
             Assert.Empty(vm.Definition.ExcludePatterns);

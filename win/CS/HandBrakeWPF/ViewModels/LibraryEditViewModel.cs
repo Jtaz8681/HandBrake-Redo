@@ -27,7 +27,16 @@ namespace HandBrakeWPF.ViewModels
     /// </summary>
     public sealed class LibraryEditViewModel : ViewModelBase, ILibraryEditViewModel
     {
+        /// <summary>
+        /// Extension and exclude-pattern lists: list separators and line breaks. Not spaces: a glob pattern may contain
+        /// them ("*/Season 01/Extras/*", see LibraryDefinition.ExcludePatterns).
+        /// </summary>
         private static readonly char[] ListSeparators = { ';', ',', '\n', '\r' };
+
+        /// <summary>
+        /// Codec short names never contain whitespace, so "aac eac3 dts" is three codecs, not one that never matches.
+        /// </summary>
+        private static readonly char[] CodecListSeparators = { ';', ',', ' ', '\t', '\n', '\r' };
 
         private string validationText = string.Empty;
         private bool unlimitedDepth;
@@ -74,24 +83,24 @@ namespace HandBrakeWPF.ViewModels
         public string VideoExtensionsText
         {
             get => string.Join("; ", this.Definition.VideoExtensions);
-            set => this.Definition.VideoExtensions = SplitList(value);
+            set => this.Definition.VideoExtensions = SplitList(value, ListSeparators);
         }
 
         public string ExcludePatternsText
         {
             get => string.Join("; ", this.Definition.ExcludePatterns);
-            set => this.Definition.ExcludePatterns = SplitList(value);
+            set => this.Definition.ExcludePatterns = SplitList(value, ListSeparators);
         }
 
         public string CompliantAudioText
         {
             get => string.Join(", ", this.Definition.CompliantAudioCodecs);
-            set => this.Definition.CompliantAudioCodecs = SplitList(value);
+            set => this.Definition.CompliantAudioCodecs = SplitList(value, CodecListSeparators);
         }
 
-        private static List<string> SplitList(string text)
+        private static List<string> SplitList(string text, char[] separators)
         {
-            return (text ?? string.Empty).Split(ListSeparators).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+            return (text ?? string.Empty).Split(separators).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
         }
 
         // ---------------------------------------------------------------- folder depth

@@ -125,7 +125,7 @@
                     <CheckBox Content="Yes" IsChecked="{Binding Definition.SkipIfAlreadyCompliant}" Style="{StaticResource fieldCheck}" Margin="0,0,18,0" />
                     <TextBlock Text="Compliant audio codecs (blank = ignore audio):" VerticalAlignment="Center" Margin="0,0,6,0" />
                     <TextBox Text="{Binding CompliantAudioText, UpdateSourceTrigger=PropertyChanged}" Width="200" VerticalAlignment="Center" Padding="2,2"
-                             ToolTip="Short names separated by , (aac, ac3, eac3, dts, dtshd, truehd, flac, mp3, opus, vorbis, lpcm)." />
+                             ToolTip="Short names separated by , or spaces (aac, ac3, eac3, dts, dtshd, truehd, flac, mp3, opus, vorbis, lpcm)." />
                 </StackPanel>
 
                 <!--  Safety  -->
