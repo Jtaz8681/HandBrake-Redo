@@ -69,6 +69,7 @@ namespace HandBrakeWPF.Services.Scan.Factories
                 },
                 Fps = ((double)title.FrameRate.Num) / title.FrameRate.Den,
                 SourcePath = title.Path,
+                VideoCodec = title.VideoCodec,
                 DriveLabel = driveLabel,
                 MainTitle = mainFeature == title.Index,
                 Playlist = title.Type == 1 ? string.Format(" {0:d5}.MPLS", title.Playlist).Trim() : null,

@@ -133,6 +133,9 @@ namespace HandBrakeWPF.Services.Scan.Model
         /// </summary>
         public string SourcePath { get; set; }
 
+        /// <summary>Source video codec as reported by libhb (e.g. "h264", "hevc", "av1"). Null when unknown.</summary>
+        public string VideoCodec { get; set; }
+
         public string DisplaySourceName
         {
             get
