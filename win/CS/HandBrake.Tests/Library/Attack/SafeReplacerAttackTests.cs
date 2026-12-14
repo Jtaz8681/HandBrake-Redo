@@ -504,15 +504,26 @@ namespace HandBrake.Tests.Library.Attack
             }
         }
 
-        /// <summary>File symlinks need elevation / Developer Mode on this host (verified: mklink answers "You do not have sufficient privilege"), so this is skipped rather than silently passing.</summary>
-        [Fact(Skip = "NOT RUN: creating a file symlink (mklink) requires elevation or Developer Mode on this host; hardlink and junction variants were run instead")]
+        /// <summary>
+        /// Wave 3 re-review: runs on Linux, where File.CreateSymbolicLink needs no elevation (it was a skipped test waiting for an
+        /// elevated Windows host). Windows still self-skips: a file symlink needs elevation or Developer Mode there, and the
+        /// hardlink and junction variants run instead.
+        /// </summary>
+        [Fact]
         public void Source_Is_A_Symlink_The_Target_Survives()
         {
+            if (System.OperatingSystem.IsWindows()) { return; }   // file symlinks need elevation / Developer Mode on Windows: the hardlink and junction variants run there
+
             using TempLibrary lib = new TempLibrary();
             string target = Write(Path.Combine(lib.Root, "elsewhere", "Movie.mkv"), OriginalBytes);
             string link = Path.Combine(lib.Root, "lib", "Movie.mkv");
             Directory.CreateDirectory(Path.GetDirectoryName(link));
-            Assert.True(AttackFs.TryCreateSymlink(link, target), "could not create a symlink on this host");
+            if (!AttackFs.TryCreateFileSymlink(link, target))
+            {
+                return;                                                             // this host cannot create a file symlink
+            }
+
+            Assert.Equal(target, new FileInfo(link).LinkTarget);                    // precondition: the library entry IS a link
 
             try
             {

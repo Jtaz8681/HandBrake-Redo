@@ -46,9 +46,36 @@ namespace HandBrake.Tests.Library.Attack
             return File.Exists(link);
         }
 
-        /// <summary>Removes a link without touching its target (rmdir on a junction, del on a file link).</summary>
+        /// <summary>
+        /// Wave 3 re-review: a FILE symlink through the managed API, which needs no elevation on Linux (Windows needs elevation
+        /// or Developer Mode, so the callers keep their Windows early return). False when this host cannot create one.
+        /// </summary>
+        public static bool TryCreateFileSymlink(string link, string target)
+        {
+            try
+            {
+                File.CreateSymbolicLink(link, target);
+                return new FileInfo(link).LinkTarget != null;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PlatformNotSupportedException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>Removes a link without touching its target (rmdir on a junction, del on a file link; File.Delete elsewhere, which unlinks the link and never follows it).</summary>
         public static void RemoveLink(string path)
         {
+            if (!System.OperatingSystem.IsWindows())
+            {
+                if (!Directory.Exists(path) && File.Exists(path))
+                {
+                    File.Delete(path);            // a managed file link; a directory link is left to the TempLibrary disposal, which removes it without descending into it
+                }
+
+                return;
+            }
+
             if (Directory.Exists(path))
             {
                 Cmd("rmdir \"" + path + "\"");
