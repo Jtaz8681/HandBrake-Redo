@@ -44,6 +44,9 @@ namespace HandBrakeWPF
     {
         private bool isStarted = false;
 
+        /// <summary>Set by the --start-minimized argument (the Library Monitor's "Start with Windows" entry): the main window opens minimized.</summary>
+        public static bool StartMinimized { get; private set; }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="App"/> class.
         /// </summary>
@@ -104,6 +107,11 @@ namespace HandBrakeWPF
             if (e.Args.Any(f => f.Equals("--auto-start-queue")))
             {
                 StartupOptions.AutoRestartQueue = true;
+            }
+
+            if (e.Args.Any(f => f.Equals("--start-minimized")))
+            {
+                StartMinimized = true;
             }
 
             // Portable Mode

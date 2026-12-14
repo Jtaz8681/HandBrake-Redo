@@ -43,6 +43,20 @@ namespace HandBrakeWPF.Views
         }
 
         /// <summary>
+        /// Started through the Library Monitor's "Start with Windows" entry (--start-minimized): open minimized. With
+        /// "minimise to tray" on, the StateChanged handler hides the window in the tray; otherwise it sits in the taskbar.
+        /// </summary>
+        protected override void OnContentRendered(EventArgs e)
+        {
+            base.OnContentRendered(e);
+
+            if (App.StartMinimized)
+            {
+                this.WindowState = WindowState.Minimized;
+            }
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ShellView"/> class.
         /// </summary>
         public ShellView()

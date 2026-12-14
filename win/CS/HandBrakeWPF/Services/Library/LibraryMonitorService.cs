@@ -39,6 +39,7 @@ namespace HandBrakeWPF.Services.Library
     using HandBrakeWPF.Services.Queue.Interfaces;
     using HandBrakeWPF.Services.Queue.Model;
     using HandBrakeWPF.Services.Scan.Model;
+    using HandBrakeWPF.Helpers;
 
     public sealed class LibraryMonitorService : ILibraryMonitorService
     {
@@ -97,7 +98,7 @@ namespace HandBrakeWPF.Services.Library
             MonitorSettings settings = this.settingsStore.Load();
             this.settingsEnabled = settings.Enabled;
             this.settingsDryRun = settings.DryRun;
-            this.StartWithWindows = settings.StartWithWindows;
+            this.startWithWindows = settings.StartWithWindows;
             this.backupLimitGb = settings.BackupLimitGb;
             this.defaultBackupRootPath = settings.DefaultBackupRootPath ?? string.Empty;
             this.Libraries = settings.Libraries;
@@ -227,7 +228,13 @@ namespace HandBrakeWPF.Services.Library
 
         public bool IsRunning => this.started;
 
-        public bool StartWithWindows { get; set; }
+        private bool startWithWindows;
+
+        public bool StartWithWindows
+        {
+            get => this.startWithWindows;
+            set { this.startWithWindows = value; this.PersistSettings(); this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = value ? "Start with Windows on" : "Start with Windows off" }); }
+        }
 
         public string StatusText => !this.started ? "Stopped" : !this.IsEnabled ? "Monitoring is off" : this.backupSpaceBlocked ? "PAUSED — " + this.BackupUsageText : this.IsDryRun ? "Dry run (no files are changed)" : "Monitoring";
 
@@ -410,7 +417,7 @@ namespace HandBrakeWPF.Services.Library
                 }
 
                 // Don't touch a file the user is already encoding by hand.
-                if (this.queue.Queue.Any(t => string.Equals(t.ScannedSourcePath, file.Path, StringComparison.OrdinalIgnoreCase)))
+                if (this.QueueHas(t => string.Equals(t.ScannedSourcePath, file.Path, StringComparison.OrdinalIgnoreCase)))
                 {
                     continue;
                 }
@@ -424,10 +431,23 @@ namespace HandBrakeWPF.Services.Library
                 ProbedMedia probe = this.prober.Probe(file.Path, TimeSpan.FromMinutes(10));
                 probed++;
 
+                // Content identity, re-checked before replace. A file that cannot be read right now (copy in progress, locked)
+                // is left for the next scan instead of aborting the whole cycle.
+                string fingerprint;
+                try
+                {
+                    fingerprint = ReplaceRequest.DefaultSourceFingerprint(file.Path);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    this.log.LogMessage("Library Monitor: could not read " + file.Path + " for its identity check; trying again next scan: " + e.Message);
+                    continue;
+                }
+
                 LibraryJob job = journal.Add(file, library.PresetName, this.clock.UtcNow);
                 job.RelativePath = file.RelativePath;
                 job.SourceProbe = probe;
-                job.SourceFingerprint = ReplaceRequest.DefaultSourceFingerprint(file.Path);   // content identity, re-checked before replace
+                job.SourceFingerprint = fingerprint;
 
                 Preset preset = this.presets.GetPreset(library.PresetName);
                 if (preset?.Task?.VideoEncoder == null)
@@ -472,13 +492,30 @@ namespace HandBrakeWPF.Services.Library
 
         // ---------------------------------------------------------------- queue handoff
 
+        /// <summary>
+        /// Whether the encode queue holds a task matching <paramref name="match"/>. The queue is an ObservableCollection the
+        /// UI thread mutates; a collection changed mid-enumeration answers "yes", the conservative answer for every caller
+        /// (leave the file alone / treat the journal's task as still present, never re-queue a job that is in the queue).
+        /// </summary>
+        private bool QueueHas(Func<QueueTask, bool> match)
+        {
+            try
+            {
+                return this.queue.Queue.Any(match);
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is ArgumentException)
+            {
+                return true;
+            }
+        }
+
         private void ReconcileQueue(LibraryDefinition library)
         {
             // A Queued job whose QueueTask vanished (user cleared the queue, crash) goes back to the pool.
             LibraryJournal journal = this.journals[library.Id];
             foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.Queued && !string.IsNullOrEmpty(j.QueueTaskId)).ToList())
             {
-                bool present = this.queue.Queue.Any(t => string.Equals(t.TaskId, job.QueueTaskId, StringComparison.OrdinalIgnoreCase));
+                bool present = this.QueueHas(t => string.Equals(t.TaskId, job.QueueTaskId, StringComparison.OrdinalIgnoreCase));
                 if (!present && job.QueuedUtc.HasValue && this.clock.UtcNow - job.QueuedUtc.Value > TimeSpan.FromMinutes(1))
                 {
                     this.DeleteOurTemp(job);
@@ -1031,6 +1068,20 @@ namespace HandBrakeWPF.Services.Library
             settings.BackupLimitGb = this.backupLimitGb;
             settings.DefaultBackupRootPath = this.defaultBackupRootPath;
             this.settingsStore.Save(settings);
+            this.ApplyAutostart();
+        }
+
+        /// <summary>Keeps the per-user Windows Run entry in step with the "Start with Windows" switch. A failure is logged, never fatal.</summary>
+        private void ApplyAutostart()
+        {
+            try
+            {
+                AutostartHelper.Set(this.StartWithWindows, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "HandBrake.exe"));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is System.Security.SecurityException || e is ArgumentException)
+            {
+                this.log.LogMessage("Library Monitor: could not update the Windows autostart entry: " + e.Message);
+            }
         }
 
         private void FlushAll()
