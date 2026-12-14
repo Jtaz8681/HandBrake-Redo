@@ -888,20 +888,29 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// DOCUMENTED LIMIT (fail-closed direction): nested backup roots of two libraries (D:\Backups and D:\Backups\B) are not
-        /// folded, so the files of the inner root are counted twice. The validator only checks library-root vs. backup-root
-        /// overlap. Over-counting blocks earlier than necessary; it never opens the budget.
+        /// Wave 3 fix (was DOCUMENTED LIMIT): nested backup roots of two libraries (D:\Backups and D:\Backups\B) describe the
+        /// same bytes. After normalisation the roots are sorted by length and a root nested under an already accepted root is
+        /// skipped, so the files of the inner root are counted once whatever the order, spelling or case of the roots.
         /// </summary>
         [Fact]
-        public void Meter_Nested_Backup_Roots_Double_Count_Documented_Limit()
+        public void Meter_Nested_Backup_Roots_Are_Counted_Once()
         {
             using TempLibrary lib = new TempLibrary();
             string outer = Path.Combine(lib.Root, "backups");
             string inner = Path.Combine(outer, "library-b");
             WriteBytes(Path.Combine(inner, "a.bin"), 100);
+            WriteBytes(Path.Combine(outer, "b.bin"), 40);
 
-            Assert.Equal(100L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer }));
-            Assert.Equal(200L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, inner }));
+            Assert.Equal(140L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer }));
+            Assert.Equal(140L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, inner }));
+            Assert.Equal(140L, BackupSpaceMeter.MeasureUsedBytes(new[] { inner, outer }));                                   // order does not matter
+            Assert.Equal(140L, BackupSpaceMeter.MeasureUsedBytes(new[] { inner + "/", outer + Path.DirectorySeparatorChar, inner.ToUpperInvariant(), outer }));   // spelling and case neither
+            Assert.Equal(140L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, Path.Combine(outer, "library-b"), Path.Combine(outer, "library-b", "deeper") }));   // three levels
+
+            // A sibling that merely shares the prefix is still its own root ("backups" vs "backups-old").
+            string sibling = Path.Combine(lib.Root, "backups-old");
+            WriteBytes(Path.Combine(sibling, "c.bin"), 10);
+            Assert.Equal(150L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, sibling }));
         }
 
         /// <summary>A root that is itself a directory symlink (junction on Windows) is followed and measured; it is not folded with the path of its target.</summary>

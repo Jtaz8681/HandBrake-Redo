@@ -58,8 +58,9 @@ namespace HandBrake.App.Core.Library.Safety
     {
         /// <summary>
         /// Sums the size of every file under each distinct backup root. Unreadable folders are skipped, never fatal.
-        /// Roots are normalised (full path, trailing separator removed) before they are de-duplicated, and a malformed
-        /// root is skipped on its own instead of aborting the measurement of every other root.
+        /// Roots are normalised (full path, trailing separator removed) before they are de-duplicated, a root nested under an
+        /// already accepted root is folded into it (the outer root enumerates those files anyway, so the inner root would
+        /// count them twice), and a malformed root is skipped on its own instead of aborting the measurement of every other root.
         /// </summary>
         public static long MeasureUsedBytes(IEnumerable<string> roots)
         {
@@ -90,7 +91,29 @@ namespace HandBrake.App.Core.Library.Safety
                 }
             }
 
+            // FIX(wave-3 review): nested backup roots of two libraries (D:\Backups and D:\Backups\B) describe the same bytes.
+            // Shortest first, then skip any root that lies under an already accepted root.
+            distinct.Sort((a, b) => a.Length.CompareTo(b.Length));
+            List<string> outermost = new List<string>();
             foreach (string root in distinct)
+            {
+                bool nested = false;
+                foreach (string accepted in outermost)
+                {
+                    if (root.StartsWith(accepted + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    {
+                        nested = true;
+                        break;
+                    }
+                }
+
+                if (!nested)
+                {
+                    outermost.Add(root);
+                }
+            }
+
+            foreach (string root in outermost)
             {
                 try
                 {
