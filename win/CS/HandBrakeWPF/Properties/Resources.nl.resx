@@ -196,10 +196,10 @@ u dan tot de Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Bo
     <value>Weet u het zeker?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake is al aan het coderen.</value>
+    <value>Ethos Media Manager is al aan het coderen.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Er staan taken in de rij met hetzelfde doelpad. Kies een ander pad voor deze taak.
@@ -244,7 +244,7 @@ U zou de opties voor automatische bestandsnaamgeving kunnen instellen in "Gereed
     <value>De voorinstelling is bijgewerkt met de huidige instellingen.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake heeft vastgesteld dat de ingebouwde voorinstellingen verouderd zijn... Deze worden nu bijgewerkt.
+    <value>Ethos Media Manager heeft vastgesteld dat de ingebouwde voorinstellingen verouderd zijn... Deze worden nu bijgewerkt.
 De aangepaste voorinstellingen zijn niet bijgewerkt en moeten mogelijk opnieuw worden aangemaakt door ze te verwijderen en opnieuw toe te voegen. 
 Er is een back-up gemaakt van het vorige user_presets.xml-bestand.</value>
   </data>
@@ -303,7 +303,7 @@ Er is een back-up gemaakt van het vorige user_presets.xml-bestand.</value>
     <value>Voorinstelling versie</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>De voorinstelling die u probeert te importeren, is van een andere versie van HandBrake. 
+    <value>De voorinstelling die u probeert te importeren, is van een andere versie van Ethos Media Manager. 
 Mogelijk kunnen niet om alle waarden uit deze voorinstelling worden geïmporteerd. 
 
 Doorgaan?</value>
@@ -312,7 +312,7 @@ Doorgaan?</value>
     <value>Voorinstelling niet kunnen importeren!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>De voorinstelling is niet geïmporteerd omdat deze beschadigd lijkt te zijn of afkomstig is van een oudere versie van HandBrake.</value>
+    <value>De voorinstelling is niet geïmporteerd omdat deze beschadigd lijkt te zijn of afkomstig is van een oudere versie van Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>U moet eerst het doelpad voor het uitvoerbestand instellen voordat u het toevoegt aan de wachtrij.</value>
@@ -333,7 +333,7 @@ Doorgaan?</value>
     <value>Het is niet mogelijk om te coderen naar een bestand met hetzelfde pad en dezelfde bestandsnaam als het bronbestand. Pas de naam van het uitvoerbestand aan zodat deze niet overeenkomt met het bronbestand.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Uw systeem heeft voorkomen dat HandBrake een webbrowser lanceerde.</value>
+    <value>Uw systeem heeft voorkomen dat Ethos Media Manager een webbrowser lanceerde.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>U kunt nog steeds toegang krijgen tot de helppagina's door de website rechtstreeks te bezoeken op: https://handbrake.fr</value>
@@ -342,7 +342,7 @@ Doorgaan?</value>
     <value>Kan de geselecteerde voorinstelling niet importeren.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>De voorinstelling kan beschadigd zijn of afkomstig van een niet-ondersteunde oudere versie van HandBrake. 
+    <value>De voorinstelling kan beschadigd zijn of afkomstig van een niet-ondersteunde oudere versie van Ethos Media Manager. 
 Voorinstellingen van oudere versies moeten in de huidige versie opnieuw worden aangemaakt.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -358,7 +358,7 @@ Voorkeur buitenlandse audio, anders eerste - Indien een buitenlands audiospoor b
     <value>Comptabiliteit van ondertiteling met WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>HandBrake ondersteunt in WebM alleen ingebrande ondertitels.
+    <value>Ethos Media Manager ondersteunt in WebM alleen ingebrande ondertitels.
 
 Pas de selectie van ondertiteling aan.
 
@@ -368,12 +368,12 @@ Als u doorgaat, gaan niet-ingebrande ondertitels verloren.</value>
     <value>Geen geldige bron of titels gevonden.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake kan de geselecteerde bron niet coderen omdat het geen geldige bron met titels heeft gevonden om te coderen. Dit kan te wijten zijn aan een van de volgende redenen: 
+    <value>Ethos Media Manager kan de geselecteerde bron niet coderen omdat het geen geldige bron met titels heeft gevonden om te coderen. Dit kan te wijten zijn aan een van de volgende redenen: 
 
 - De duur van elke brontitel is onder de drempeloptie "Minimale titelduur" in 'Voorkeuren&gt; Geavanceerd'. 
-- Het bronbestand is geen geldig videobestand of heeft een formaat dat HandBrake niet ondersteunt.
+- Het bronbestand is geen geldig videobestand of heeft een formaat dat Ethos Media Manager niet ondersteunt.
 - Mogelijk is er geen leestoegang tot het bestand of houdt een andere applicatie het bestand vergrendeld. 
-- De bron kan tegen kopiëren zijn beveiligd of DRM bevatten. HandBrake bevat geen ondersteuning het verwijderen van kopieerbeveiligingen.
+- De bron kan tegen kopiëren zijn beveiligd of DRM bevatten. Ethos Media Manager bevat geen ondersteuning het verwijderen van kopieerbeveiligingen.
 
 Het activiteitenlogboek kan nadere informatie bevatten.</value>
   </data>
@@ -435,7 +435,7 @@ Het activiteitenlogboek kan nadere informatie bevatten.</value>
     <value>De volgende actie '{0}' vindt plaats binnen {1} seconden.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Als het probleem aanhoudt, probeer dan HandBrake opnieuw op te starten.</value>
+    <value>Als het probleem aanhoudt, probeer dan Ethos Media Manager opnieuw op te starten.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Over deze fout is geen verdere informatie beschikbaar.</value>
@@ -444,7 +444,7 @@ Het activiteitenlogboek kan nadere informatie bevatten.</value>
     <value>Er is een onbekende fout opgetreden.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is nu beschikbaar! De release notes zijn te lezen op de website.</value>
+    <value>Ethos Media Manager {0} is nu beschikbaar! De release notes zijn te lezen op de website.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Er zijn op dit moment geen nieuwe updates.</value>
@@ -517,8 +517,8 @@ Met deze bewerking worden geen gecodeerde bestanden verwijderd.</value>
     <value>Coderen: fase {0} van {1}, {2:00.00} %, FPS: {3:000.0}, gemiddelde FPS: {4:000.0}, resterende tijd: {5}, verstreken: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Er loopt momenteel een codering. Deze codering wordt met het afsluiten van HandBrake gestopt.
-Weet u zeker dat u HandBrake wilt afsluiten?</value>
+    <value>Er loopt momenteel een codering. Deze codering wordt met het afsluiten van Ethos Media Manager gestopt.
+Weet u zeker dat u Ethos Media Manager wilt afsluiten?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Voorbeeld</value>
@@ -554,7 +554,7 @@ Weet u zeker dat u HandBrake wilt afsluiten?</value>
     <value>Voorinstellingen niet geladen.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake kon het bestand met de voorinstellingen niet laden. Het kan zijn dat deze afkomstig is van een oudere niet-ondersteunde versie van HandBrake of het is beschadigd. 
+    <value>Ethos Media Manager kon het bestand met de voorinstellingen niet laden. Het kan zijn dat deze afkomstig is van een oudere niet-ondersteunde versie van Ethos Media Manager of het is beschadigd. 
 
 Het bestand met de oude voorinstellingen is gearchiveerd naar:</value>
   </data>
@@ -565,7 +565,7 @@ Het bestand met de oude voorinstellingen is gearchiveerd naar:</value>
     <value>Weinig schijfruimte</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Waarschuwing, de schijf heeft weinig ruimte. HandBrake kan deze codering niet voltooien als er onvoldoende schijfruimte is.</value>
+    <value>Waarschuwing, de schijf heeft weinig ruimte. Ethos Media Manager kan deze codering niet voltooien als er onvoldoende schijfruimte is.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Regel {0} is ongeldig. Er wordt niets geïmporteerd.</value>
@@ -615,14 +615,14 @@ Doorgaan met importeren van hoofdstuknamen?</value>
     <value>De duur van het hoofdstuk komt niet overeen tussen het bron- en invoerbestand</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Er is een fout opgetreden bij het stoppen van de scan. Start HandBrake opnieuw op.</value>
+    <value>Er is een fout opgetreden bij het stoppen van de scan. Start Ethos Media Manager opnieuw op.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake kan het bestand met voorinstellingen niet upgraden naar een nieuw versieformaat.
+    <value>Ethos Media Manager kan het bestand met voorinstellingen niet upgraden naar een nieuw versieformaat.
 Het bestand met voorinstellingen wordt gearchiveerd en er wordt een nieuw bestand gemaakt. De eigen voorinstellingen moeten opnieuw worden aangemaakt.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Alle instellingen die u hebt gewijzigd, moeten de volgende keer dat HandBrake wordt gestart weer opnieuw  worden ingesteld.</value>
+    <value>Alle instellingen die u hebt gewijzigd, moeten de volgende keer dat Ethos Media Manager wordt gestart weer opnieuw  worden ingesteld.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Er is een probleem opgetreden bij het opslaan van de voorkeuren.</value>
@@ -637,7 +637,7 @@ Het bestand met voorinstellingen wordt gearchiveerd en er wordt een nieuw bestan
     <value>Bestand met gebruikersinstellingen is niet geladen: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Het bestand met de gebruikersinstellingen lijkt ontoegankelijk of beschadigd. Mogelijk moet u het bestand verwijderen en HandBrake een nieuw bestand laten genereren.</value>
+    <value>Het bestand met de gebruikersinstellingen lijkt ontoegankelijk of beschadigd. Mogelijk moet u het bestand verwijderen en Ethos Media Manager een nieuw bestand laten genereren.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>De uitvoermap die is aangewezen bestaat niet of u bent niet gerechtigd om er bestanden in op te slaan.</value>
@@ -646,7 +646,7 @@ Het bestand met voorinstellingen wordt gearchiveerd en er wordt een nieuw bestan
     <value>Map aanmaken?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>De map waarnaar u probeert te schrijven, bestaat niet. Wilt u dat HandBrake de volgende map aanmaakt?
+    <value>De map waarnaar u probeert te schrijven, bestaat niet. Wilt u dat Ethos Media Manager de volgende map aanmaakt?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -691,22 +691,22 @@ Wilt u doorgaan? </value>
     <value>Kan wachtrijbestand niet herstellen.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Het bestand kan beschadigd zijn of afkomstig van een oudere incompatibele versie van HandBrake</value>
+    <value>Het bestand kan beschadigd zijn of afkomstig van een oudere incompatibele versie van Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake codeert al een bestand.</value>
+    <value>Ethos Media Manager codeert al een bestand.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Stop de huidige codering. Start HandBrake opnieuw op als het probleem aanhoudt.</value>
+    <value>Stop de huidige codering. Start Ethos Media Manager opnieuw op als het probleem aanhoudt.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Voorbeeld ({0}% actuele grootte)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake vereist een 64bit-versie van Windows 10 of hoger.</value>
+    <value>Ethos Media Manager vereist een 64bit-versie van Windows 10 of hoger.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake vereist dat Windows 10 of hoger wordt uitgevoerd. Versie 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 en 8.x) zijn de laatste versies die deze oudere besturingssystemen ondersteunen.</value>
+    <value>Ethos Media Manager vereist dat Windows 10 of hoger wordt uitgevoerd. Versie 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 en 8.x) zijn de laatste versies die deze oudere besturingssystemen ondersteunen.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Doorgaan met proberen de rest toe te voegen?</value>
@@ -1141,7 +1141,7 @@ Tip: de optie Bestanden overschrijven kan worden ingesteld bij voorkeuren.</valu
     <value>Logbestanden na 7 dagen wissen </value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Over HandBrake</value>
+    <value>Over Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Geavanceerd</value>
@@ -1439,7 +1439,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>Beeldinstellingen:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake afsluiten</value>
+    <value>Ethos Media Manager afsluiten</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Alle taken opnieuw proberen</value>
@@ -1697,7 +1697,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>Systeemtaal gebruiken</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Over HandBrake</value>
+    <value>Over Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>of sleep een bestand, een verzameling bestanden of een map hierheen...</value>
@@ -1790,7 +1790,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>Downloaden…</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>De map met HandBrake logboekbestanden is gewist!</value>
+    <value>De map met Ethos Media Manager logboekbestanden is gewist!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Mededeling</value>
@@ -1829,7 +1829,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>'Selectie aan wachtrij toevoegen' op de werkbalk weergeven</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Ondersteuning voor hardwarecodering is momenteel uitgeschakeld. Als u HandBrake niet hebt gestart met de optie "--no-hardware", zorg er dan voor dat u up-to-date stuurprogramma's gebruikt voor alle grafische adapters in dit systeem.
+    <value>Ondersteuning voor hardwarecodering is momenteel uitgeschakeld. Als u Ethos Media Manager niet hebt gestart met de optie "--no-hardware", zorg er dan voor dat u up-to-date stuurprogramma's gebruikt voor alle grafische adapters in dit systeem.
 
 Dit heeft geen invloed op de software-encoders.</value>
   </data>
@@ -1916,10 +1916,10 @@ U kunt de bovenstaande tekst slepen/neerzetten of invoeren.</value>
     <value>Opmerking: niet alle hardware-encoders hebben extra voorkeuren. Alle beschikbare en ondersteunde hardware-encoders op dit systeem zijn beschikbaar voor selectie op het videotabblad onder de keuzelijst voor video-encoders.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake heeft meerdere onvoltooide wachtrijbestanden gedetecteerd. Deze zijn afkomstig van meerdere instanties van HandBrake. Wilt u alle onvoltooide taken herstellen?</value>
+    <value>Ethos Media Manager heeft meerdere onvoltooide wachtrijbestanden gedetecteerd. Deze zijn afkomstig van meerdere instanties van Ethos Media Manager. Wilt u alle onvoltooide taken herstellen?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake heeft onvoltooide items gedetecteerd in de wachtrij van de laatste keer dat de toepassing werd gestart. Wilt u deze herstellen?</value>
+    <value>Ethos Media Manager heeft onvoltooide items gedetecteerd in de wachtrij van de laatste keer dat de toepassing werd gestart. Wilt u deze herstellen?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Herstel van wachtrij mogelijk</value>
@@ -2196,7 +2196,7 @@ Kies een andere voorinstelling.</value>
     <value>Instellingen herstellen</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>HandBrake herstellen naar de standaardinstellingen?</value>
+    <value>Ethos Media Manager herstellen naar de standaardinstellingen?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Aangepast (zonder beperkingen)</value>
@@ -2397,7 +2397,7 @@ Kies een andere voorinstelling.</value>
     <value>Ontbrekend bestand "hb.dll". Installeer opnieuw.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Waarschuwing: houd er rekening mee dat dit een "Safe Mode" -build van HandBrake is die geen ondersteuning voor hardware-encoders bevat. Als u ondersteuning voor hardware-encoders wilt gebruiken, download dan een niet-"Safe Mode" -build van de website.</value>
+    <value>Waarschuwing: houd er rekening mee dat dit een "Safe Mode" -build van Ethos Media Manager is die geen ondersteuning voor hardware-encoders bevat. Als u ondersteuning voor hardware-encoders wilt gebruiken, download dan een niet-"Safe Mode" -build van de website.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Zwart</value>
@@ -2445,7 +2445,7 @@ Kies een andere voorinstelling.</value>
     <value>Het standaard automatische naampad is niet geldig. {0} mag niet voor {1} staan</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Wilt u HandBrake automatisch laten controleren op updates?
+    <value>Wilt u Ethos Media Manager automatisch laten controleren op updates?
 
 U kunt uw keuze op elk moment wijzigen door de opties in Voorkeuren -&gt; Algemeen -&gt; Controleren op updates</value>
   </data>
@@ -2511,13 +2511,13 @@ U kunt uw keuze op elk moment wijzigen door de opties in Voorkeuren -&gt; Algeme
     <value>Alle ingebouwde voorinstellingen herstellen?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Herstel alle ingebouwde voorinstellingen naar standaard HandBrake:</value>
+    <value>Herstel alle ingebouwde voorinstellingen naar standaard Ethos Media Manager:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(Gebruikers-voorinstellingen worden niet hersteld)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Herstel alle HandBrake voorinstellingen naar standaard:</value>
+    <value>Herstel alle Ethos Media Manager voorinstellingen naar standaard:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Ingebouwde voorinstellingen</value>
@@ -2535,20 +2535,20 @@ U kunt uw keuze op elk moment wijzigen door de opties in Voorkeuren -&gt; Algeme
     <value>Kan het wachtrijbestand niet lezen.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Het bestand kan beschadigd zijn of van een eerdere versie van HandBrake. 
+    <value>Het bestand kan beschadigd zijn of van een eerdere versie van Ethos Media Manager. 
 Alleen wachtrijbestanden van de huidige versie worden ondersteund.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Uw HandBrake-codering is klaar!</value>
+    <value>Uw Ethos Media Manager-codering is klaar!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Uw HandBrake-wachtrij is klaar!</value>
+    <value>Uw Ethos Media Manager-wachtrij is klaar!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Hiermee worden ook de opties voor het vertonen van meldingen op de taakbalk op het tabblad 'Wanneer klaar' uitgeschakeld. Schakel deze opnieuw in als u deze functie opnieuw wilt activeren.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Verwijder HandBrake uit het Windows-meldingenpaneel.</value>
+    <value>Verwijder Ethos Media Manager uit het Windows-meldingenpaneel.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Verwijderd</value>
@@ -2608,23 +2608,23 @@ Alleen wachtrijbestanden van de huidige versie worden ondersteund.</value>
     <value>Geeft de voorkeur aan het gebruik van meerdere media-engines om een enkele codering te versnellen waar dit wordt ondersteund. Uitschakelen om het verdelen van meerdere parallelle coderingen over media-engines toe te staan.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake openen</value>
+    <value>Ethos Media Manager openen</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Ondersteuning voor hardwarecodering is uitgeschakeld omdat dit een veelvoorkomende oorzaak is van opstartproblemen.
-- Probeer HandBrake opnieuw op te starten. 
+- Probeer Ethos Media Manager opnieuw op te starten. 
 - Als het probleem aanhoudt, kan het een verouderde grafische kaartdriver zijn (hardware) die het probleem veroorzaakt.
 
 Ondersteuning voor hardwarecodering kan opnieuw worden ingeschakeld in voorkeuren.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake kon niet starten.</value>
+    <value>Ethos Media Manager kon niet starten.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Veilige modus opnieuw instellen</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Start HandBrake opnieuw.</value>
+    <value>Start Ethos Media Manager opnieuw.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Wachtrij-statistieken exporteren (csv)</value>
@@ -2938,7 +2938,7 @@ Om meerdere gelijktijdige coderingen toe te staan, schakelt u "Procesisolatie" i
     <value>Script/uitvoerbaar bestand uitvoeren: </value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake is momenteel geconfigureerd in portable modus. Download de nieuwste update van de website om een portable installatie bij te werken.</value>
+    <value>Ethos Media Manager is momenteel geconfigureerd in portable modus. Download de nieuwste update van de website om een portable installatie bij te werken.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Rij toevoegen</value>
@@ -3019,7 +3019,7 @@ Om meerdere gelijktijdige coderingen toe te staan, schakelt u "Procesisolatie" i
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>Meer informatie over de jongste wijzigingen aan HandBrake is te lezen op:</value>
+    <value>Meer informatie over de jongste wijzigingen aan Ethos Media Manager is te lezen op:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

@@ -249,7 +249,7 @@ namespace HandBrakeWPF.Services.Library
                 if (!this.backupLimitToastSent)
                 {
                     this.backupLimitToastSent = true;
-                    try { this.notifications.SendNotification("HandBrake Library Monitor", message); } catch (Exception e) { this.log.LogMessage("Library Monitor: notification failed: " + e.Message); }
+                    try { this.notifications.SendNotification("Ethos Media Manager Library Monitor", message); } catch (Exception e) { this.log.LogMessage("Library Monitor: notification failed: " + e.Message); }
                 }
             }
             else

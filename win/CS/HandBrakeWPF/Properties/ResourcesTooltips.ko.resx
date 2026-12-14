@@ -301,7 +301,7 @@ FFMpeg와 Theora의 척도는 더 선형적입니다.
     <value>가변 프레임 속도 출력을 활성화합니다. VFR은 일부 재생기와 호환되지 않습니다.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>HandBrake가 현재 대기열이나 인코딩을 완료하면 해당 작업을 수행합니다.</value>
+    <value>Ethos Media Manager가 현재 대기열이나 인코딩을 완료하면 해당 작업을 수행합니다.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>인코딩할 새로운 대상 경로 및 파일 이름을 검색하십시오.</value>
@@ -326,7 +326,7 @@ FFMpeg와 Theora의 척도는 더 선형적입니다.
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>일부 소스에는 둘 이상의 비디오 클립 또는 제목 모음이 포함될 수 있습니다. Blu-ray 및 DVD 소스에는 종종 여러 개의 타이틀이 있습니다.
 
-인코딩하려는 특정 제목을 알고 있는 경우 여기에 입력하면 HandBrake가 소스 파일의 모든 제목이 아닌 해당 제목만 스캔합니다. 그렇지 않으면 필드를 비워 둡니다.</value>
+인코딩하려는 특정 제목을 알고 있는 경우 여기에 입력하면 Ethos Media Manager가 소스 파일의 모든 제목이 아닌 해당 제목만 스캔합니다. 그렇지 않으면 필드를 비워 둡니다.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>사용자 설정 노이즈 제거 매개변수.

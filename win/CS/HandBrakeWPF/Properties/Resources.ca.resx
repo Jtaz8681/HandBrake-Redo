@@ -195,10 +195,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>N'esteu segur?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>El HandBrake ja està codificant.</value>
+    <value>El Ethos Media Manager ja està codificant.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hi ha tasques a la cua amb el mateix camí de destinació. Seleccioneu un camí diferent per a la tasca.
@@ -243,7 +243,7 @@ Podeu configurar les opcions dels noms de fitxer automàtics a «Eines -&gt; Pre
     <value>La configuració predefinida s'ha actualitzat amb els paràmetres actuals.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>El HandBrake ha determinat que teniu les configuracions predefinides obsoletes i s'han d'actualitzar.
+    <value>El Ethos Media Manager ha determinat que teniu les configuracions predefinides obsoletes i s'han d'actualitzar.
 Les vostres configuracions predefinides personalitzades no estan actualitzades i és possible que les hàgiu de recrear esborrant-les i tornant-les a afegir.
 S'ha fet una còpia de seguretat del fitxer user_presets.xml anterior.</value>
   </data>
@@ -302,7 +302,7 @@ S'ha fet una còpia de seguretat del fitxer user_presets.xml anterior.</value>
     <value>Versió de la configuració predefinida</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>La configuració predefinida que voleu importar és d'una versió diferent del HandBrake.
+    <value>La configuració predefinida que voleu importar és d'una versió diferent del Ethos Media Manager.
 És possible que no en pugueu importar tots els valors.
 
 Voleu continuar?</value>
@@ -311,7 +311,7 @@ Voleu continuar?</value>
     <value>No s'ha pogut importar la configuració predefinida.</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>No s'ha pogut importar la configuració predefinida atès que s'ha degut corrompre o prové d'una versió antiga del HandBrake.</value>
+    <value>No s'ha pogut importar la configuració predefinida atès que s'ha degut corrompre o prové d'una versió antiga del Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Heu d'establir el camí de destinació del fitxer de sortida abans d'afegir-lo a la cua.</value>
@@ -332,7 +332,7 @@ Voleu continuar?</value>
     <value>No es pot codificar un fitxer amb la mateixa ubicació i nom que l'original. Canvieu el nom del fitxer de destinació perquè no coincideixi amb el fitxer d'origen.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>El sistema ha evitat que el HandBrake obri un navegador.</value>
+    <value>El sistema ha evitat que el Ethos Media Manager obri un navegador.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>També podeu accedir a les pàgines d'ajuda visitant el web directament a: https://handbrake.fr</value>
@@ -341,7 +341,7 @@ Voleu continuar?</value>
     <value>No s'ha pogut importar la configuració predefinida seleccionada.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>És possible que la configuració predefinida s'hagi corromput o que sigui d'una versió anterior del HandBrake ja no compatible.
+    <value>És possible que la configuració predefinida s'hagi corromput o que sigui d'una versió anterior del Ethos Media Manager ja no compatible.
 S'han de tornar a crear les configuracions predefinides anteriors a la versió actual.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -365,11 +365,11 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>No s'han trobat títols ni fitxers d'origen vàlids.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>El HandBrake no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
+    <value>El Ethos Media Manager no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
 - La durada de cada fitxer és inferior a la de l'opció «Durada mínima del títol» establerta a «Preferències &gt; Avançat».
-- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el HandBrake no admet.
+- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el Ethos Media Manager no admet.
 - No teniu accés al fitxer o un altre programa el bloca.
-- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el HandBrake no ofereix l'eliminació de protecció de còpia.
+- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el Ethos Media Manager no ofereix l'eliminació de protecció de còpia.
 És possible que el registre d'activitat en tingui informació addicional.</value>
   </data>
   <data name="Main_QueueLabel" xml:space="preserve">
@@ -430,7 +430,7 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>L'acció següent «{0}» es produirà d'aquí {1} segons.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Si el problema continua, proveu de reiniciar el HandBrake.</value>
+    <value>Si el problema continua, proveu de reiniciar el Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>No hi ha més informació disponible sobre aquest error.</value>
@@ -439,7 +439,7 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>S'ha produït un error desconegut</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>No hi ha actualitzacions ara mateix.</value>
@@ -512,7 +512,7 @@ No s'eliminarà cap fitxer codificat.</value>
     <value>Codificació: Passada {0} de {1},  {2:00.00} %, FPS: {3:000.0},  FPS mitj.: {4:000.0}, Temps restant: {5}, Transcorregut: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Actualment s'està codificant. Si sortiu del HandBrake, s'aturarà la codificació.
+    <value>Actualment s'està codificant. Si sortiu del Ethos Media Manager, s'aturarà la codificació.
 Segur que voleu sortir-ne?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
@@ -528,7 +528,7 @@ Segur que voleu sortir-ne?</value>
     <value>No s'ha pogut trobar el fitxer de previsualització. Potser el fitxer s'ha eliminat o bé la codificació ha fallat. Comproveu el registre d'activitat per a obtenir-ne més detalls.</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>El HandBrake ja està codificant un vídeo. Només es pot codificar un fitxer a la vegada.</value>
+    <value>El Ethos Media Manager ja està codificant un vídeo. Només es pot codificar un fitxer a la vegada.</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>Subtítols per defecte</value>
@@ -549,7 +549,7 @@ Segur que voleu sortir-ne?</value>
     <value>No s'han pogut carregar les configuracions predefinides.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>El HandBrake no ha pogut carregar el fitxer de configuració predefinida. És possible que sigui d'una versió antiga del HandBrake no compatible o que s'hagi corromput.
+    <value>El Ethos Media Manager no ha pogut carregar el fitxer de configuració predefinida. És possible que sigui d'una versió antiga del Ethos Media Manager no compatible o que s'hagi corromput.
 
 El fitxer de configuració predefinida antic s'ha arxivat a:</value>
   </data>
@@ -560,7 +560,7 @@ El fitxer de configuració predefinida antic s'ha arxivat a:</value>
     <value>Poc espai al disc</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Avís: s'està exhaurint l'espai del disc. El HandBrake no podrà acabar de codificar el fitxer si ja no hi teniu espai.</value>
+    <value>Avís: s'està exhaurint l'espai del disc. El Ethos Media Manager no podrà acabar de codificar el fitxer si ja no hi teniu espai.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>La línia {0} és invàlida. No s'importarà res.</value>
@@ -610,14 +610,14 @@ Segur que voleu importar els noms de capítol?</value>
     <value>La durada dels capítols no coincideix entre el fitxer d'origen i el fitxer d'entrada</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>S'ha produït un error quan s'intentava aturar l'escaneig. Reinicieu el HandBrake.</value>
+    <value>S'ha produït un error quan s'intentava aturar l'escaneig. Reinicieu el Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>El HandBrake no pot actualitzar el fitxer de configuració predefinida a una nova versió.
+    <value>El Ethos Media Manager no pot actualitzar el fitxer de configuració predefinida a una nova versió.
 S'arxivarà la configuració predefinida i se'n crearà una de nova. Per tant, haureu de refer les vostres configuracions predefinides.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Si heu canviat alguna opció de la configuració, és possible que s'hagi de reinicialitzar el pròxim cop que s'obri el HandBrake.</value>
+    <value>Si heu canviat alguna opció de la configuració, és possible que s'hagi de reinicialitzar el pròxim cop que s'obri el Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>S'ha produït un problema en intentar desar les preferències.</value>
@@ -632,7 +632,7 @@ S'arxivarà la configuració predefinida i se'n crearà una de nova. Per tant, h
     <value>No s'ha pogut carregar el fitxer de configuració de l'usuari: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>No es pot accedir al fitxer de configuració de l'usuari o s'ha corromput. És possible que hàgiu d'eliminar el fitxer i deixar que el HandBrake en generi un de nou.</value>
+    <value>No es pot accedir al fitxer de configuració de l'usuari o s'ha corromput. És possible que hàgiu d'eliminar el fitxer i deixar que el Ethos Media Manager en generi un de nou.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>El directori de sortida que heu triat no existeix, o bé no hi teniu permís d'escriptura.</value>
@@ -641,7 +641,7 @@ S'arxivarà la configuració predefinida i se'n crearà una de nova. Per tant, h
     <value>Voleu crear una carpeta?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>La carpeta que voleu modificar no existeix. Voleu que el HandBrake creï la següent carpeta?
+    <value>La carpeta que voleu modificar no existeix. Voleu que el Ethos Media Manager creï la següent carpeta?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -686,22 +686,22 @@ Voleu continuar?</value>
     <value>No es pot restaurar el fitxer de la cua.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>És possible que el fitxer s'hagi corromput o que sigui d'una versió anterior del HandBrake ja no compatible.</value>
+    <value>És possible que el fitxer s'hagi corromput o que sigui d'una versió anterior del Ethos Media Manager ja no compatible.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>El HandBrake ja està codificant un fitxer.</value>
+    <value>El Ethos Media Manager ja està codificant un fitxer.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Atureu la codificació actual. Si el problema persisteix, reinicieu el HandBrake.</value>
+    <value>Atureu la codificació actual. Si el problema persisteix, reinicieu el Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Previsualització ({0} % de la mida actual)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>El HandBrake només funciona amb una versió 64 bits de Windows 10 o superior.</value>
+    <value>El Ethos Media Manager només funciona amb una versió 64 bits de Windows 10 o superior.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>El HandBrake només funciona amb Windows 10 o superior. Les versions 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 i 8.x) són les últimes versions del programa en què aquests sistemes operatius eren compatibles.</value>
+    <value>El Ethos Media Manager només funciona amb Windows 10 o superior. Les versions 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 i 8.x) són les últimes versions del programa en què aquests sistemes operatius eren compatibles.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Segur que voleu continuar i afegir la resta?</value>
@@ -1136,7 +1136,7 @@ Consell: El comportament de la sobreescriptura de fitxers es pot modificar a «P
     <value>Esborra els fitxers de registre de més de 7 dies d'antiguitat</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Quant al HandBrake</value>
+    <value>Quant al Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avançat</value>
@@ -1434,7 +1434,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Opcions d'imatge:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Surt del HandBrake</value>
+    <value>Surt del Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintenta totes les tasques</value>
@@ -1692,7 +1692,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Utilitza la llengua del sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Quant al HandBrake</value>
+    <value>Quant al Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>O deixeu anar aquí un fitxer, un conjunt de fitxers, una carpeta...</value>
@@ -1785,7 +1785,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>S'està baixant...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>S'ha esborrat el directori de fitxers de registre del HandBrake!</value>
+    <value>S'ha esborrat el directori de fitxers de registre del Ethos Media Manager!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Avís</value>
@@ -1824,7 +1824,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Mostra «Afegeix la selecció a la cua» a la barra d'eines</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>El suport de codificació per maquinari està desactivat. Si no heu obert el HandBrake amb l'opció «--no-hardware», assegureu-vos que tingueu actualitzats els controladors dels adaptadors de gràfics del sistema.
+    <value>El suport de codificació per maquinari està desactivat. Si no heu obert el Ethos Media Manager amb l'opció «--no-hardware», assegureu-vos que tingueu actualitzats els controladors dels adaptadors de gràfics del sistema.
 
 Això no afectarà cap dels codificadors de programari.</value>
   </data>
@@ -1912,10 +1912,10 @@ Arrossegueu/deixeu anar o introduïu el text superior.</value>
     <value>Nota: No tots els codificadors de maquinari tenen preferències addicionals. Tots els codificadors que siguin compatibles i estiguin disponibles en aquest sistema es podran trobar a la pestanya de vídeo dins el menú desplegable de codificador de vídeo.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>El HandBrake ha detectat múltiples fitxers inacabats a la cua, els quals són de diverses instàncies del HandBrake en execució. Voleu recuperar totes les tasques inacabades?</value>
+    <value>El Ethos Media Manager ha detectat múltiples fitxers inacabats a la cua, els quals són de diverses instàncies del Ethos Media Manager en execució. Voleu recuperar totes les tasques inacabades?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>El HandBrake ha detectat fitxers inacabats a la cua del darrer cop que es va iniciar el programa. Voleu recuperar-los?</value>
+    <value>El Ethos Media Manager ha detectat fitxers inacabats a la cua del darrer cop que es va iniciar el programa. Voleu recuperar-los?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>És possible recuperar la cua</value>
@@ -2192,7 +2192,7 @@ Seleccioneu una configuració predefinida diferent.</value>
     <value>Restableix la configuració</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Segur que voleu restablir el HandBrake a la configuració per defecte?</value>
+    <value>Segur que voleu restablir el Ethos Media Manager a la configuració per defecte?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Personalitzat (Sense límit)</value>
@@ -2393,7 +2393,7 @@ Seleccioneu una configuració predefinida diferent.</value>
     <value>Falta el fitxer «hb.dll». Reinstal·leu el programa.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Avís: tingueu en compte que això és una versió «Mode Segur» del HandBrake que no inclou suport per a codificadors de maquinari. Si voleu utilitzar el suport per a codificadors de maquinari, baixeu una versió que no sigui «Mode Segur» del web.</value>
+    <value>Avís: tingueu en compte que això és una versió «Mode Segur» del Ethos Media Manager que no inclou suport per a codificadors de maquinari. Si voleu utilitzar el suport per a codificadors de maquinari, baixeu una versió que no sigui «Mode Segur» del web.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Negre</value>
@@ -2441,7 +2441,7 @@ Seleccioneu una configuració predefinida diferent.</value>
     <value>El camí de l'anomenament automàtic per defecte no és vàlid. {0} no ha d'anar abans de {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Voleu permetre que el HandBrake comprovi automàticament les actualitzacions?
+    <value>Voleu permetre que el Ethos Media Manager comprovi automàticament les actualitzacions?
 
 Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; General -&gt; Comprova les actualitzacions</value>
   </data>
@@ -2513,7 +2513,7 @@ Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; 
     <value>(Les configuracions predefinides de l'usuari no es restabliran)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Restableix tota la configuració del HandBrake al valor original:</value>
+    <value>Restableix tota la configuració del Ethos Media Manager al valor original:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Configuracions predefinides originals</value>
@@ -2531,20 +2531,20 @@ Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; 
     <value>No s'ha pogut llegir el fitxer de la cua.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>És possible que el fitxer estigui corromput o que sigui d'una versió anterior del HandBrake.
+    <value>És possible que el fitxer estigui corromput o que sigui d'una versió anterior del Ethos Media Manager.
 Només són compatibles els fitxers de cua de la versió actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake ha finalitzat la codificació!</value>
+    <value>Ethos Media Manager ha finalitzat la codificació!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake ha completat la cua!</value>
+    <value>Ethos Media Manager ha completat la cua!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Això també deshabilitarà les opcions per mostrar les notificacions de la barra de tasques del Windows a la pestanya «En acabat». Torneu-les a habilitar si voleu recuperar aquesta característica.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Elimina el HandBrake del tauler de control de notificacions del Windows.</value>
+    <value>Elimina el Ethos Media Manager del tauler de control de notificacions del Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>S'ha desinstal·lat</value>
@@ -2604,23 +2604,23 @@ Només són compatibles els fitxers de cua de la versió actual.</value>
     <value>Dona preferència a l'ús de diversos motors multimèdia per accelerar una sola codificació on sigui possible. Desactiveu l'opció per permetre l'equilibri de càrrega de diverses codificacions paral·leles entre els motors multimèdia.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Obre el HandBrake</value>
+    <value>Obre el Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>La codificació per maquinari ha estat desactivada perquè és la causa més comuna dels problemes d'arrencada.
-- Proveu de reiniciar el HandBrake.
+- Proveu de reiniciar el Ethos Media Manager.
 - Si el problema continua, pot ser un controlador de targeta gràfica (integrada o independent) obsolet.
 
 Podeu tornar a activar la codificació de maquinar a les preferències.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>El HandBrake no s'ha pogut executar.</value>
+    <value>El Ethos Media Manager no s'ha pogut executar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Restableix el Mode segur</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Reinicieu el HandBrake.</value>
+    <value>Reinicieu el Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exporta les estadístiques de la cua (csv)</value>
@@ -2934,7 +2934,7 @@ Si voleu permetre múltiples codificacions simultànies, activeu "Aïllament de 
     <value>Executa l'Script / Executable:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>El HandBrake està configurat en mode portàtil. Per actualitzar una instal·lació portàtil cal que en baixeu la darrera actualització al lloc web.</value>
+    <value>El Ethos Media Manager està configurat en mode portàtil. Per actualitzar una instal·lació portàtil cal que en baixeu la darrera actualització al lloc web.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Afegeix una fila</value>
@@ -3015,7 +3015,7 @@ Si voleu permetre múltiples codificacions simultànies, activeu "Aïllament de 
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

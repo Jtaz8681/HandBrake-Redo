@@ -306,7 +306,7 @@ joita viimeisessä vaiheessa käytetään päätöksiin bittinopeuden osoittamis
 VFR ei ole yhteensopiva kaikkien toistinten kanssa.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Kun HandBrake on päässyt loppuun nykyisen jonon tai koodauksen, tehdään tämä toimenpide.</value>
+    <value>Kun Ethos Media Manager on päässyt loppuun nykyisen jonon tai koodauksen, tehdään tämä toimenpide.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Selaa ja valitse koodauksen uusi kohdesijainti tai -tiedostonimi.</value>
@@ -332,7 +332,7 @@ Korvaa kaikki koodausasetukset, joita valinnan jälkeen voi vielä hienosäätä
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Jotkin lähteet voivat sisältää useamman videoleikkeen tai joukon otsakkeita. Esimerkiksi Bluray- ja DVD-lähteissä on usein useampia otsakkeita.
 
-Jos tiedät tarkkaan, minkä otsakkeen haluat koodata, sen voi asettaa tässä, jolloin HandBrake etsii vain sen eikä tutki lähdetiedoston jokaista otsaketta. Muussa tapauksessa jätä kenttä tyhjäksi.</value>
+Jos tiedät tarkkaan, minkä otsakkeen haluat koodata, sen voi asettaa tässä, jolloin Ethos Media Manager etsii vain sen eikä tutki lähdetiedoston jokaista otsaketta. Muussa tapauksessa jätä kenttä tyhjäksi.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Mukautetut Denoise-parametrit.

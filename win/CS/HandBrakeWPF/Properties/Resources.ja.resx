@@ -192,10 +192,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>本当によろしいですか？</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrakeはすでにエンコード中です。</value>
+    <value>Ethos Media Managerはすでにエンコード中です。</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>同じ出力先パスに別のジョブがキューにあります。このジョブは違うパスを選択してください。
@@ -240,7 +240,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>プリセットが現在の設定で更新されました。</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrakeはビルトインプリセットが古すぎると判断しました... これらは更新されます。
+    <value>Ethos Media Managerはビルトインプリセットが古すぎると判断しました... これらは更新されます。
 カスタムプリセットは更新されませんので、削除して再追加することで作り直す必要があるでしょう。
 前の user_presets.xml ファイルはバックアップされました。</value>
   </data>
@@ -299,7 +299,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>プリセットバージョン</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>インポートしようとしているプリセットはHandBrakeの違うバージョンのものです。
+    <value>インポートしようとしているプリセットはEthos Media Managerの違うバージョンのものです。
 
 このプリセットからすべての値を読み込むことはできない可能性があります。
 
@@ -309,7 +309,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>プリセットをインポートできませんでした！</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>プリセットが壊れているか、HandBrakeのバージョンが古いようでインポートできませんでした。</value>
+    <value>プリセットが壊れているか、Ethos Media Managerのバージョンが古いようでインポートできませんでした。</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>キューに追加する前に出力ファイルの保存先を設定する必要があります。</value>
@@ -330,7 +330,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>ソースファイルと同じ場所とファイル名にエンコードすることはできません。ソースファイルと一致させないために、保存先のファイル名を変更してください。</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>システムによってHandBrakeはウェブブラウザを開くことができませんでした。</value>
+    <value>システムによってEthos Media Managerはウェブブラウザを開くことができませんでした。</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>以下のウェブサイトに直接行くことでヘルプページにアクセスすることもできます:https://handbrake.fr</value>
@@ -339,7 +339,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>選択されたプリセットをインポートすることができません。</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>プリセットがサポートされていない古いバージョンのHandBrakeのものか、壊れています。
+    <value>プリセットがサポートされていない古いバージョンのEthos Media Managerのものか、壊れています。
 古いバージョンのプリセットは現在のバージョンで再作成されなければいけません。</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -356,7 +356,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>WebM字幕の互換性</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebMはHandBrakeでは焼き込まれた字幕のみサポートします。
+    <value>WebMはEthos Media Managerでは焼き込まれた字幕のみサポートします。
 
 字幕の選択を変更してください。
 
@@ -366,12 +366,12 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>有効なソースやタイトルが見つかりませんでした。</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrakeは有効なソースとタイトルを見つけられなかったため選択されたソースをエンコードできません。
+    <value>Ethos Media Managerは有効なソースとタイトルを見つけられなかったため選択されたソースをエンコードできません。
 これには次のような原因が考えられます:
 - '設定 &gt; 高度'の"最低タイトル長さ"にあるしきい値より、ソースタイトルの長さが下回っています。
-- ソースファイルが有効なビデオファイルではないか、HandBrakeがサポートしない形式です。
+- ソースファイルが有効なビデオファイルではないか、Ethos Media Managerがサポートしない形式です。
 - ファイルへのアクセス権限がないか、他のアプリケーションがファイルをロックしています。
-- ソースファイルがDRMなどでコピープロテクトがかかっています。HandBrakeはコピープロテクトの除去はサポートしていないことに留意してください。
+- ソースファイルがDRMなどでコピープロテクトがかかっています。Ethos Media Managerはコピープロテクトの除去はサポートしていないことに留意してください。
 
 アクティビティログに更なる情報があるかもしれません。</value>
   </data>
@@ -433,7 +433,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>次のアクション "{0}" は {1}秒後に実行されます。</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>もし問題が続くなら、HandBrakeを起動し直してみてください。</value>
+    <value>もし問題が続くなら、Ethos Media Managerを起動し直してみてください。</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>このエラーについてこれ以上の情報はありません。</value>
@@ -442,7 +442,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>不明なエラーが発生しました。</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>現在更新はありません。</value>
@@ -515,7 +515,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>エンコード中: パス {0} of {1}, {2:00.00}%, FPS: {3:000.0}, 平均FPS: {4:000.0}, 残り時間: {5}, 経過時間: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>エンコードは現在進行中です。HandBrakeを閉じると、エンコードも停止します。本当にHandBrakeを閉じますか？</value>
+    <value>エンコードは現在進行中です。Ethos Media Managerを閉じると、エンコードも停止します。本当にEthos Media Managerを閉じますか？</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>画像プレビュー</value>
@@ -530,7 +530,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>プレビューファイルが見つかりません。ファイルが削除されたか、エンコードに失敗しました。詳細については、履歴ウィンドウを確認してください。</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrakeは既に映像をエンコード中です！一度にエンコードできるファイルは一つだけです。</value>
+    <value>Ethos Media Managerは既に映像をエンコード中です！一度にエンコードできるファイルは一つだけです。</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>デフォルト字幕</value>
@@ -551,7 +551,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>プリセットを読み込めませんでした。</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrakeはプリセットファイルを読み込むことができませんでした。恐らくHandBrakeのバージョンが古くサポートされていないか、壊れています。
+    <value>Ethos Media Managerはプリセットファイルを読み込むことができませんでした。恐らくEthos Media Managerのバージョンが古くサポートされていないか、壊れています。
 
 古いプリセットファイルはアーカイブされました:</value>
   </data>
@@ -562,7 +562,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>ディスクの空き容量がありません</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>警告、ディスクの残りが少なくなっています。残り容量がなくなればHandBrakeはこのエンコードを完了させることができません。</value>
+    <value>警告、ディスクの残りが少なくなっています。残り容量がなくなればEthos Media Managerはこのエンコードを完了させることができません。</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>{0}行目が無効です。何もインポートされません。</value>
@@ -612,14 +612,14 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>チャプターの長さがソースと入力ファイルとで一致しません</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>スキャンを停止しようとしてエラーが発生しました。HandBrakeを再起動してください。</value>
+    <value>スキャンを停止しようとしてエラーが発生しました。Ethos Media Managerを再起動してください。</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrakeはプリセットファイルを新しいバージョンの形式に更新することができませんでした。
+    <value>Ethos Media Managerはプリセットファイルを新しいバージョンの形式に更新することができませんでした。
 プリセットファイルはアーカイブされ新しく作り直されます。ご自身のプリセットは作り直す必要があります。</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>変更された設定は次回HandBrake起動時にリセットしなければいけないかもしれません。</value>
+    <value>変更された設定は次回Ethos Media Manager起動時にリセットしなければいけないかもしれません。</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>設定を保存するときに問題が発生しました。</value>
@@ -634,7 +634,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>ユーザー設定ファイルを読み込めませんでした:{0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>ユーザー設定ファイルにアクセスできないか壊れているようです。HandBrakeが新しいファイルを作るために削除する必要があるかもしれません。</value>
+    <value>ユーザー設定ファイルにアクセスできないか壊れているようです。Ethos Media Managerが新しいファイルを作るために削除する必要があるかもしれません。</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>選択された出力先は存在しないか、ファイルを書き込むための権限がありません。</value>
@@ -643,7 +643,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>フォルダーを作りますか？</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>書き込もうとしているフォルダが存在しません。HandBrakeが次のフォルダを作ってもよろしいでしょうか？
+    <value>書き込もうとしているフォルダが存在しません。Ethos Media Managerが次のフォルダを作ってもよろしいでしょうか？
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -688,22 +688,22 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>キューファイルを復元することができません。</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>ファイルが恐らく壊れているか非対応の古いHandBrakeのものです。</value>
+    <value>ファイルが恐らく壊れているか非対応の古いEthos Media Managerのものです。</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrakeはすでにファイルをエンコード中です。</value>
+    <value>Ethos Media Managerはすでにファイルをエンコード中です。</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>エンコードを停止してください。 もし問題が続くなら、HandBrakeを再起動してみてください。</value>
+    <value>エンコードを停止してください。 もし問題が続くなら、Ethos Media Managerを再起動してみてください。</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>プレビュー(実際のサイズの{0}%)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrakeの実行には64bitのWindows 10かそれ以降が必要です。</value>
+    <value>Ethos Media Managerの実行には64bitのWindows 10かそれ以降が必要です。</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrakeの実行にはWindows 10以降が必要です。Version 0.9.9 (XP)、 0.10.5 (Vista)、 1.3.3 (7 and 8.x) がオペレーティングシステムごとに最後にサポートされたバージョンです。</value>
+    <value>Ethos Media Managerの実行にはWindows 10以降が必要です。Version 0.9.9 (XP)、 0.10.5 (Vista)、 1.3.3 (7 and 8.x) がオペレーティングシステムごとに最後にサポートされたバージョンです。</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>本当にこのまま残りを追加しますか？</value>
@@ -1138,7 +1138,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>7日前より古いログファイルをクリアする</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrakeについて</value>
+    <value>Ethos Media Managerについて</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>詳細</value>
@@ -1436,7 +1436,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>画像設定:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrakeを閉じる</value>
+    <value>Ethos Media Managerを閉じる</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>全てのジョブを再試行</value>
@@ -1694,7 +1694,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>システム言語を使用する</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrakeについて</value>
+    <value>Ethos Media Managerについて</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>もしくはファイルかフォルダをここにドラッグする...</value>
@@ -1787,7 +1787,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>ダウンロード中...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>HandBrakeのログファイルディレクトリがクリアされました！</value>
+    <value>Ethos Media Managerのログファイルディレクトリがクリアされました！</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>通知</value>
@@ -1826,7 +1826,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>ツールバーに'選択済みをキューに追加する'を表示する</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>ハードウェアエンコードが現在無効になっています。もしHandBrakeを"--no-hardware"オプションで起動したのでないなら、お使いのグラフィックアダプタのドライバが最新か確認してください。
+    <value>ハードウェアエンコードが現在無効になっています。もしEthos Media Managerを"--no-hardware"オプションで起動したのでないなら、お使いのグラフィックアダプタのドライバが最新か確認してください。
 
 これはソフトウェアエンコーダーには影響しません。</value>
   </data>
@@ -1914,10 +1914,10 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>注: すべてのハードウェア エンコーダーに追加の設定があるわけではありません。このシステムで使用可能でサポートされているすべてのハードウェア エンコーダーは、ビデオ エンコーダー ドロップダウンの下のビデオ タブで選択できます。</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrakeは未完了のキューファイルを複数検出しました。これらは複数起動していたHandBrakeのものです。未完了のジョブをすべて復元しますか？</value>
+    <value>Ethos Media Managerは未完了のキューファイルを複数検出しました。これらは複数起動していたEthos Media Managerのものです。未完了のジョブをすべて復元しますか？</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrakeは前回起動時の未完了のアイテムがキューに残っているのを検知しました。これらを復元しますか？</value>
+    <value>Ethos Media Managerは前回起動時の未完了のアイテムがキューに残っているのを検知しました。これらを復元しますか？</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>キューの復元が可能です</value>
@@ -2195,7 +2195,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>設定リセット</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>HandBrakeを既定の設定にリセットしますか？</value>
+    <value>Ethos Media Managerを既定の設定にリセットしますか？</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>カスタム (無制限)</value>
@@ -2396,7 +2396,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>ファイル"hb.dll"がありません。再インストールしてください。</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>警告: これはハードウェアエンコードサポートを含まないHandBrakeの"セーフモード"ビルドであることに留意してください。もしハードウェアエンコードサポートを使いたいのであれば、"セーフモード"でないビルドをウェブサイトからダウンロードしてください。</value>
+    <value>警告: これはハードウェアエンコードサポートを含まないEthos Media Managerの"セーフモード"ビルドであることに留意してください。もしハードウェアエンコードサポートを使いたいのであれば、"セーフモード"でないビルドをウェブサイトからダウンロードしてください。</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>黒</value>
@@ -2444,7 +2444,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>既定の自動バス名が無効です。{0}は{1}の前に来てはいけません</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>HandBrakeが更新を自動で確認するようにしますか？
+    <value>Ethos Media Managerが更新を自動で確認するようにしますか？
 
 このオプションは設定 -&gt; 全般 -&gt; アップデートを確認からいつでも変更できます。</value>
   </data>
@@ -2510,13 +2510,13 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>全ビルトインプリセットをリセットしますか？</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>全ビルトインプリセットをHandBrake既定にリセット:</value>
+    <value>全ビルトインプリセットをEthos Media Manager既定にリセット:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(ユーザープリセットはリセットされません)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>全HandBrake設定を既定にリセット:</value>
+    <value>全Ethos Media Manager設定を既定にリセット:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>ビルトインプリセット</value>
@@ -2534,20 +2534,20 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>キューファイルを読めません。</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>このファイルは壊れているか古いHandBrakeバージョンの物です。
+    <value>このファイルは壊れているか古いEthos Media Managerバージョンの物です。
 現在のバージョンのキューファイルのみがサポートされています。</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrakeエンコードが完了しました！</value>
+    <value>Ethos Media Managerエンコードが完了しました！</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrakeキューが完了しました！</value>
+    <value>Ethos Media Managerキューが完了しました！</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>これは'完了時'タブのWindowsタスクバー通知オプションも無効にします。再度この機能を使いたい場合は有効にし直してください。</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Windows通知コントロールパネルからHandBrakeを削除する。</value>
+    <value>Windows通知コントロールパネルからEthos Media Managerを削除する。</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>アンインストールしました</value>
@@ -2607,23 +2607,23 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>サポートされていれば単一エンコードに複数メディアエンジンを使用することで速度向上させようとします。無効にするとメディアエンジン間の並列エンコードの負荷バランスを取ります。</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrakeを開く</value>
+    <value>Ethos Media Managerを開く</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>ハードウェアエンコードサポートはスタートアップによく問題を起こすため無効化されました。
-- HandBrakeを再起動してください。
+- Ethos Media Managerを再起動してください。
 - 問題が続くなら、古いグラフィックドライバー(オンボードまたは拡張)が問題を起こしていることがあります。
 
-HandBrakeエンコードサポートは設定から最有効化できます。</value>
+Ethos Media Managerエンコードサポートは設定から最有効化できます。</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrakeを開始できませんでした。</value>
+    <value>Ethos Media Managerを開始できませんでした。</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>セーフモードをリセット</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>HandBrakeを再起動してください。</value>
+    <value>Ethos Media Managerを再起動してください。</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>キュー統計データをエクスポート (csv)</value>
@@ -2937,7 +2937,7 @@ AV1やHEVCといった特定のコーデックは、再生するためにマイ�
     <value>スクリプト/実行ファイルを実行する:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>このHandBrakeはポータブルモードとして設定されています。ポータブル版の更新をインストールするには、ウェブサイトからダウンロードしてください。</value>
+    <value>このEthos Media Managerはポータブルモードとして設定されています。ポータブル版の更新をインストールするには、ウェブサイトからダウンロードしてください。</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>列に追加</value>
@@ -3018,7 +3018,7 @@ AV1やHEVCといった特定のコーデックは、再生するためにマイ�
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

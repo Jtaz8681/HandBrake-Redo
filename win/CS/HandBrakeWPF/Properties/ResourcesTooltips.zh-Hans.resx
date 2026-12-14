@@ -305,7 +305,7 @@ FFMpeg 和 Theora 的画质级别比例更接近线性。
 VFR 与某些播放器不兼容。</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>当 HandBrake 完成当前队列或编码后，它将执行此操作。</value>
+    <value>当 Ethos Media Manager 完成当前队列或编码后，它将执行此操作。</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>浏览以选择您编码任务的新目标路径和文件名。</value>
@@ -330,7 +330,7 @@ VFR 与某些播放器不兼容。</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>有些源媒体可能包含不止一个视频片段，或是一系列标题。蓝光和 DVD 源媒体通常有多个标题。
 
-如果您知道想要编码的具体标题，可以在此处输入，HandBrake 将仅扫描该标题，而非源文件中的所有标题。否则，请留空此字段。</value>
+如果您知道想要编码的具体标题，可以在此处输入，Ethos Media Manager 将仅扫描该标题，而非源文件中的所有标题。否则，请留空此字段。</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>自定义降噪参数。

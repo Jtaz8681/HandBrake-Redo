@@ -163,7 +163,7 @@ namespace HandBrakeWPF.ViewModels
         {
             get
             {
-                return "HandBrake";
+                return "Ethos Media Manager";
             }
         }
 

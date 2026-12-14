@@ -195,10 +195,10 @@ Boston, MA 02110-1301, USA.</value>
     <value>Är du säker?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake kodar redan.</value>
+    <value>Ethos Media Manager kodar redan.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Det finns jobb i kön med samma målsökväg. Välj en annan sökväg för detta jobb.
@@ -243,7 +243,7 @@ Du kanske vill konfigurera alternativet för automatiska filnamn i "Verktygsmeny
     <value>Förvalet har nu uppdaterats med dina aktuella inställningar.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake har märkt att dina inbyggda förval är utdaterade... Dessa förval kommer nu att uppdateras.
+    <value>Ethos Media Manager har märkt att dina inbyggda förval är utdaterade... Dessa förval kommer nu att uppdateras.
 Dina anpassade förval har inte uppdaterats så du kanske måste återskapa dessa genom att ta bort och lägg till dem igen.
 Den tidigare filen user_presets.xml har säkerhetskopierats.</value>
   </data>
@@ -302,7 +302,7 @@ Den tidigare filen user_presets.xml har säkerhetskopierats.</value>
     <value>Förvalsversion</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Förvalet som du försöker att importera är från en annan version av HandBrake.
+    <value>Förvalet som du försöker att importera är från en annan version av Ethos Media Manager.
 Det kanske inte är möjligt att importera alla värden från detta förval.
 
 Vill du fortsätta?</value>
@@ -311,7 +311,7 @@ Vill du fortsätta?</value>
     <value>Kunde inte importera förval!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Kunde inte importera förvalen då de verkar vara skadade eller från en äldre version av HandBrake.</value>
+    <value>Kunde inte importera förvalen då de verkar vara skadade eller från en äldre version av Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Du måste första ställa in målsökvägen för utdatafilen innan du lägger till i kön.</value>
@@ -332,7 +332,7 @@ Vill du fortsätta?</value>
     <value>Du kan inte koda till en fil med samma sökväg och filnamn som källfilen. Uppdatera målfilnamnet så att det inte matchar källfilen.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Ditt system förhindrade HandBrake från att starta en webbläsare.</value>
+    <value>Ditt system förhindrade Ethos Media Manager från att starta en webbläsare.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Du kan fortfarande komma åt hjälpsidorna genom att besöka webbsidan direkt på: https://handbrake.fr</value>
@@ -341,7 +341,7 @@ Vill du fortsätta?</value>
     <value>Kunde inte importera vald förval.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Detta förval kan vara skadat eller från en äldre version av HandBrake som inte stöds.
+    <value>Detta förval kan vara skadat eller från en äldre version av Ethos Media Manager som inte stöds.
 Förval från äldre versioner måste återskapas i den aktuella versionen.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -357,7 +357,7 @@ Utländskt ljud föredras, annars första - Om det utländska ljudspåret finns 
     <value>Kompatibilitet för WebM-undertexter</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM i HandBrake har endast stöd för inbrända undertexter.
+    <value>WebM i Ethos Media Manager har endast stöd för inbrända undertexter.
 
 Du bör ändra dina inställningar för undertexter.
 
@@ -367,12 +367,12 @@ Om du vill fortsätta så kommer dina icke-inbrända undertexter att försvinna.
     <value>Ingen giltig källa eller titlar hittades.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake kommer inte kunna koda den valda källan eftersom den inte hittade en giltig källa med titlar att koda. Detta kan bero på en av följande orsaker:
+    <value>Ethos Media Manager kommer inte kunna koda den valda källan eftersom den inte hittade en giltig källa med titlar att koda. Detta kan bero på en av följande orsaker:
 
 - Längden för varje källfil är mindre än tröskelvärdet för alternativet "Minsta titellängd" i 'Inställningar -&gt; Avancerat'.
-- Källfilen är inte en giltig videofil eller är i ett format som HandBrake inte har stöd för.
+- Källfilen är inte en giltig videofil eller är i ett format som Ethos Media Manager inte har stöd för.
 - Du kanske inte har läsrättigheter till filen eller ett annan program kanske har låst filen.
-- Källan kan vara kopieringsskyddad eller inkludera DRM. Observera att HandBrake inte har stöd för att ta bort kopieringsskydd.
+- Källan kan vara kopieringsskyddad eller inkludera DRM. Observera att Ethos Media Manager inte har stöd för att ta bort kopieringsskydd.
 
 Aktivitetsloggen kan innehålla ytterligare information.</value>
   </data>
@@ -434,7 +434,7 @@ Aktivitetsloggen kan innehålla ytterligare information.</value>
     <value>Följande åtgärd '{0}' kommer att ske om {1} sekunder.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Prova att starta om HandBrake om problemet kvarstår.</value>
+    <value>Prova att starta om Ethos Media Manager om problemet kvarstår.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Det finns ingen ytterligare information om detta fel.</value>
@@ -443,7 +443,7 @@ Aktivitetsloggen kan innehålla ytterligare information.</value>
     <value>Ett okänt fel har inträffat.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} finns nu tillgänglig! Se webbplatsen för versionsinformation.</value>
+    <value>Ethos Media Manager {0} finns nu tillgänglig! Se webbplatsen för versionsinformation.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Det finns inga nya uppdateringar just nu.</value>
@@ -516,8 +516,8 @@ Inga kodade filer kommer att tas bort med denna åtgärd.</value>
     <value>Kodning: Pass {0} av {1},  {2:00.00}%, Bilder/s: {3:000.0},  Genomsnitt bilder/s: {4:000.0},  Återstående tid: {5},  Förfluten: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>En kodning körs för närvarande. Om du avslutar HandBrake så stoppas denna kodning.
-Är du säker på att du vill avsluta HandBrake?</value>
+    <value>En kodning körs för närvarande. Om du avslutar Ethos Media Manager så stoppas denna kodning.
+Är du säker på att du vill avsluta Ethos Media Manager?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Bildförhandsvisning</value>
@@ -553,7 +553,7 @@ Inga kodade filer kommer att tas bort med denna åtgärd.</value>
     <value>Kunde inte läsa in förval.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake kunde inte läsa in din förvalsfil. Den kan ha kommit från en äldre version av HandBrake som inte stöds eller kan vara skadad.
+    <value>Ethos Media Manager kunde inte läsa in din förvalsfil. Den kan ha kommit från en äldre version av Ethos Media Manager som inte stöds eller kan vara skadad.
 
 Din gamla förvalsfil arkiverades till:</value>
   </data>
@@ -564,7 +564,7 @@ Din gamla förvalsfil arkiverades till:</value>
     <value>Lågt diskutrymme</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Varning, du håller på att få lågt ledigt diskutrymme. HandBrake kommer inte kunna färdigställa denna kodning om du får slut på diskutrymme.</value>
+    <value>Varning, du håller på att få lågt ledigt diskutrymme. Ethos Media Manager kommer inte kunna färdigställa denna kodning om du får slut på diskutrymme.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Rad {0} är ogiltig. Ingenting kommer att importeras.</value>
@@ -614,14 +614,14 @@ Det är mycket sannolikt så att denna kapitelfil skapades från ett annat käll
     <value>Kapitellängden matchar inte mellan käll- och indatafilen</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Ett fel inträffade vid försök att stoppa inläsningen. Starta om HandBrake.</value>
+    <value>Ett fel inträffade vid försök att stoppa inläsningen. Starta om Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake kunde inte uppgradera din förvalsfil till ett nytt versionsformat.
+    <value>Ethos Media Manager kunde inte uppgradera din förvalsfil till ett nytt versionsformat.
 Din förvalsfil kommer att arkiveras och en ny skapas. Du kommer att behöva återskapa dina egna förval.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Alla inställningar som du ändrar kan behöva nollställas nästa gång HandBrake startas.</value>
+    <value>Alla inställningar som du ändrar kan behöva nollställas nästa gång Ethos Media Manager startas.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Ett fel inträffade när dina inställningar sparades.</value>
@@ -636,7 +636,7 @@ Din förvalsfil kommer att arkiveras och en ny skapas. Du kommer att behöva åt
     <value>Kunde inte läsa in fil för användarinställningar: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Din fil för användarinställningar verkar vara skadad eller inte möjlig att komma åt. Du kan behöva ta bort filen och låta HandBrake generera en ny fil.</value>
+    <value>Din fil för användarinställningar verkar vara skadad eller inte möjlig att komma åt. Du kan behöva ta bort filen och låta Ethos Media Manager generera en ny fil.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Utdatakatalogen som du har valt finns inte eller så har du inte rättigheter att skriva filer till den.</value>
@@ -645,7 +645,7 @@ Din förvalsfil kommer att arkiveras och en ny skapas. Du kommer att behöva åt
     <value>Skapa mapp?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Mappen som du försöker att skriva till finns inte. Vill du att HandBrake ska skapa följande mapp?
+    <value>Mappen som du försöker att skriva till finns inte. Vill du att Ethos Media Manager ska skapa följande mapp?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -690,22 +690,22 @@ Vill du fortsätta?</value>
     <value>Kunde inte återskapa köfilen.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Filen kan vara skadad eller från en äldre inkompatibel version av HandBrake</value>
+    <value>Filen kan vara skadad eller från en äldre inkompatibel version av Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake kodar redan en fil.</value>
+    <value>Ethos Media Manager kodar redan en fil.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Stoppa den aktuella kodningen. Starta om HandBrake om problemet kvarstår.</value>
+    <value>Stoppa den aktuella kodningen. Starta om Ethos Media Manager om problemet kvarstår.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Förhandsvisning ({0}% faktisk storlek)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake kräver en 64 bitars-version av Windows 10 eller senare för att köras.</value>
+    <value>Ethos Media Manager kräver en 64 bitars-version av Windows 10 eller senare för att köras.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake kräver Windows 10 eller senare för att starta. Version 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 och 8.x) var de sista versionerna att ha stöd för dessa äldre operativsystem.</value>
+    <value>Ethos Media Manager kräver Windows 10 eller senare för att starta. Version 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 och 8.x) var de sista versionerna att ha stöd för dessa äldre operativsystem.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Vill du försöka att lägga till resten?</value>
@@ -1140,7 +1140,7 @@ Tips: Beteendet för filöverskrivning kan styras i inställningarna.</value>
     <value>Töm loggfiler äldre än 7 dagar</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Om HandBrake</value>
+    <value>Om Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avancerat</value>
@@ -1438,7 +1438,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Bildinställningar:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Avsluta HandBrake</value>
+    <value>Avsluta Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Starta om alla jobb igen</value>
@@ -1696,7 +1696,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Använd systemets språk</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Om HandBrake</value>
+    <value>Om Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Eller släpp en fil, ett antal filer eller mapp här ...</value>
@@ -1789,7 +1789,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Hämtar...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>HandBrakes loggfilskatalog har tömts!</value>
+    <value>Ethos Media Managers loggfilskatalog har tömts!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Observera</value>
@@ -1828,7 +1828,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Visa 'Lägg till val till kö' i verktygsraden</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Hårdvarustöd för kodning är inaktiverat för stunden. Om du inte startade HandBrake med alternativet "--no-hardware" bör du försäkra dig om att du kör uppdaterade drivrutiner för alla grafikkort på detta system.
+    <value>Hårdvarustöd för kodning är inaktiverat för stunden. Om du inte startade Ethos Media Manager med alternativet "--no-hardware" bör du försäkra dig om att du kör uppdaterade drivrutiner för alla grafikkort på detta system.
 
 Detta kommer inte påverka några kodare som använder bara programvara.</value>
   </data>
@@ -1916,10 +1916,10 @@ Du kan dra/släppa eller ange texten ovan.</value>
     <value>Observera: Inte alla hårdvarukodare har extra inställningar. Alla tillgängliga hårdvarukodare som stöds på detta system kommer att finnas tillgängliga att väljas på videofliken under rullgardinsmenyn för videokodare.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake har upptäckt flera ofärdiga köfiler. Dessa kommer från ett flertal körande instanser av HandBrake. Vill du återskapa alla ofärdiga jobb?</value>
+    <value>Ethos Media Manager har upptäckt flera ofärdiga köfiler. Dessa kommer från ett flertal körande instanser av Ethos Media Manager. Vill du återskapa alla ofärdiga jobb?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake har upptäckt ofärdiga objekt i kön från senaste gången som programmet kördes. Vill du återskapa dem nu?</value>
+    <value>Ethos Media Manager har upptäckt ofärdiga objekt i kön från senaste gången som programmet kördes. Vill du återskapa dem nu?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Återskapande av kö är möjlig</value>
@@ -2196,7 +2196,7 @@ Välj ett annat förval.</value>
     <value>Nollställ inställningar</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Är du säker på att du vill nollställa HandBrake till dess standardinställningar?</value>
+    <value>Är du säker på att du vill nollställa Ethos Media Manager till dess standardinställningar?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Anpassad (inte begränsad)</value>
@@ -2397,7 +2397,7 @@ Välj ett annat förval.</value>
     <value>Saknar filen "hb.dll". Installera om.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Varning: Observera att detta är ett byggversion med "Säkert läge" av HandBrake som inte inkluderar stöd för hårdvarukodare. Om du önskar att använda stöd för hårdvarukodare så hämta en version utan Säkert läge från webbsidan.</value>
+    <value>Varning: Observera att detta är ett byggversion med "Säkert läge" av Ethos Media Manager som inte inkluderar stöd för hårdvarukodare. Om du önskar att använda stöd för hårdvarukodare så hämta en version utan Säkert läge från webbsidan.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Svart</value>
@@ -2445,7 +2445,7 @@ Välj ett annat förval.</value>
     <value>Standardsökvägen för automatiska namn är inte giltig. {0}får inte vara före {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Vill du tillåta att HandBrake automatiskt letar efter uppdateringar?
+    <value>Vill du tillåta att Ethos Media Manager automatiskt letar efter uppdateringar?
 
 Du kan ändra ditt val senare genom att ändra alternativet i Inställningar -&gt; Allmänt -&gt; Leta efter uppdateringar</value>
   </data>
@@ -2511,13 +2511,13 @@ Du kan ändra ditt val senare genom att ändra alternativet i Inställningar -&g
     <value>Är du säker på att du vill nollställa alla inbyggda förval?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Nollställ alla inbyggda förval till HandBrakes standardvärden:</value>
+    <value>Nollställ alla inbyggda förval till Ethos Media Managers standardvärden:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(användarens förval kommer inte nollställas)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Nollställ alla HandBrake-inställningar till standardvärden:</value>
+    <value>Nollställ alla Ethos Media Manager-inställningar till standardvärden:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Inbyggda förval</value>
@@ -2535,20 +2535,20 @@ Du kan ändra ditt val senare genom att ändra alternativet i Inställningar -&g
     <value>Kunde inte läsa köfilen.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Filen kan vara skadad eller från en tidigare version av HandBrake.
+    <value>Filen kan vara skadad eller från en tidigare version av Ethos Media Manager.
 Endast köfiler från den aktuella versionen stöds.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Din HandBrake-kodning är färdig!</value>
+    <value>Din Ethos Media Manager-kodning är färdig!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Din HandBrake-kö är färdig!</value>
+    <value>Din Ethos Media Manager-kö är färdig!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Detta kommer även inaktivera alternativet för visning av aviseringar från Windows aktivitetsfält på 'När färdig'-fliken. Återaktivera dessa om du vill återaktivera denna funktion.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Ta bort HandBrake från kontrollpanelen för Windows-aviseringar.</value>
+    <value>Ta bort Ethos Media Manager från kontrollpanelen för Windows-aviseringar.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Avinstallerad</value>
@@ -2608,23 +2608,23 @@ Endast köfiler från den aktuella versionen stöds.</value>
     <value>Föredrar användningen av flera mediamotorer som stöds för att snabba upp en enstaka kodning. Inaktivera för att tillåta lastbalansering av parallella kodningar mellan mediamotorer.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Öppna HandBrake</value>
+    <value>Öppna Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Stöd för hårdvarukodning har inaktiverats eftersom det är en vanlig orsak till uppstartsproblem.
-- Prova att starta om HandBrake.
+- Prova att starta om Ethos Media Manager.
  - Om problemet kvarstår, kan det bero på gamla utdaterade drivrutiner för grafikkort som orsakar problemet.
 
 Stöd för hårdvarukodning kan återaktiveras i inställningarna.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake kunde inte startas.</value>
+    <value>Ethos Media Manager kunde inte startas.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Återställ säkert läge</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Starta om HandBrake.</value>
+    <value>Starta om Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportera köstatistik (csv)</value>
@@ -2938,7 +2938,7 @@ För att tillåta flera samtidiga kodningar, aktivera "Processisolering" i Verkt
     <value>Kör skript / körbar fil:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake är för närvarande konfigurerat i portabelt läge. För att uppdatera en portabel installation måste du hämta den senaste uppdateringen från webbsidan.</value>
+    <value>Ethos Media Manager är för närvarande konfigurerat i portabelt läge. För att uppdatera en portabel installation måste du hämta den senaste uppdateringen från webbsidan.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Lägg till rad</value>
@@ -3019,7 +3019,7 @@ För att tillåta flera samtidiga kodningar, aktivera "Processisolering" i Verkt
     <value>Versionsinformation</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>Du kan läsa om de senaste ändringarna i HandBrake på:</value>
+    <value>Du kan läsa om de senaste ändringarna i Ethos Media Manager på:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Meny</value>

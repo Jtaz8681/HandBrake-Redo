@@ -190,7 +190,7 @@ Source Maximum:  Always encode at the sources resolution where possible.</value>
     <value>آیا مطمئن هستید؟</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
     <value>Handbrake در حال فشرده‌سازی است.</value>
@@ -238,7 +238,7 @@ You may wish to configure the automatic file naming options in "Tools Menu -&gt;
     <value>هم‌اکنون پیش‌نشانده با تنظیمات فعلی بروزرسانی شد.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake تشخیص داده است که پیش‌نشانده‌ها‌ی داخلی شما قدیمی است... این پیش‌نشانده‌ها هم‌اکنون بروز می‌شوند.
+    <value>Ethos Media Manager تشخیص داده است که پیش‌نشانده‌ها‌ی داخلی شما قدیمی است... این پیش‌نشانده‌ها هم‌اکنون بروز می‌شوند.
 پیش‌نشانده‌ها دلخواه شما بروز نشده است بنابراین ممکن است مجبور شوید با حذف و افزودن مجدد، آنها را از نو ایجاد کنید.
 از پرونده‌ی user_presets.xml قبلی پشتیبان‌گیری شد.</value>
   </data>
@@ -297,7 +297,7 @@ You may wish to configure the automatic file naming options in "Tools Menu -&gt;
     <value>نسخه‌ی پیش‌نشانده</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>پیش‌نشانده‌هایی که شما تلاش می‌کنید وارد کنید مربوط به نسخه‌ای متفاوت از HandBrake است. 
+    <value>پیش‌نشانده‌هایی که شما تلاش می‌کنید وارد کنید مربوط به نسخه‌ای متفاوت از Ethos Media Manager است. 
 شاید امکان وارد کردن همه‌ی مقادیر از این پیش‌نشانده وجود نداشته باشد.
 
 آیا می‌خواهید ادامه دهید؟</value>
@@ -306,7 +306,7 @@ You may wish to configure the automatic file naming options in "Tools Menu -&gt;
     <value>نتوانست پیش‌نشانده را وارد کند!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>نتوانست پیش‌نشانده را وارد کند زیرا به نظر می‌رسد خراب شده یا از یک نسخه‌ی قدیمی‌تر HandBrake باشد.</value>
+    <value>نتوانست پیش‌نشانده را وارد کند زیرا به نظر می‌رسد خراب شده یا از یک نسخه‌ی قدیمی‌تر Ethos Media Manager باشد.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>شما باید اول مسیر مقصد را برای پرونده‌ی خروجی تنظیم کنید سپس آن را در صف قرار دهید.</value>
@@ -327,7 +327,7 @@ You may wish to configure the automatic file naming options in "Tools Menu -&gt;
     <value>مسیر و نام پرونده‌ای که در فرآیند فشرده‌سازی ایجاد می‌شود نباید عین پرونده‌ی منبع باشد. لطفاً نام پرونده‌ی مقصد را تغییر دهید تا مطابق پرونده‌ی منبع نباشد.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>دستگاه شما از راه اندازی مرورگر وب توسط HandBrake جلوگیری کرد.</value>
+    <value>دستگاه شما از راه اندازی مرورگر وب توسط Ethos Media Manager جلوگیری کرد.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>شما همچنان قادرید صفحه‌ی کمک را با مراجعه‌ی مستقیم به وبگاه https://handbrake.fr مشاهده کنید.</value>
@@ -336,7 +336,7 @@ You may wish to configure the automatic file naming options in "Tools Menu -&gt;
     <value>نتوانست پیش‌نشانده‌ی انتخاب‌شده را وارد کند!</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>این پیش‌نشانده ممکن است خراب شده یا از یک نسخه‌ی قدیمی‌تر HandBrake باشد که پشتیبانی نمی‌شود.
+    <value>این پیش‌نشانده ممکن است خراب شده یا از یک نسخه‌ی قدیمی‌تر Ethos Media Manager باشد که پشتیبانی نمی‌شود.
 پیش‌نشانده‌ها‌ی نسخه‌های قدیمی‌تر باید باید در همین نسخه از نو ساخته شوند.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -352,7 +352,7 @@ Foreign Audio Preferred, else First - If the foreign audio track exists, it will
     <value>پشتیبانی از زیرنویس WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM در HandBrake فقط از زیرنویس‌های چسبیده پشتیبانی می کند.
+    <value>WebM در Ethos Media Manager فقط از زیرنویس‌های چسبیده پشتیبانی می کند.
 
 شما باید انتخاب‌های زیرنویس خود را تغییر دهید.
 
@@ -362,12 +362,12 @@ Foreign Audio Preferred, else First - If the foreign audio track exists, it will
     <value>هیچ منبع یا عنوان سالمی پیدا نشد.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+    <value>Ethos Media Manager will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
 
 - The duration of each source title is below the "Minimum Title Duration" threshold option in 'Preferences &gt; Advanced'. 
-- The source file is not a valid video file or is in a format that HandBrake does not support.
+- The source file is not a valid video file or is in a format that Ethos Media Manager does not support.
 - You may not have read access to the file or another application may have a lock on the file. 
-- The source may be copy protected or include DRM. Please note that HandBrake does not support the removal of copy protections.
+- The source may be copy protected or include DRM. Please note that Ethos Media Manager does not support the removal of copy protections.
 
 The Activity log may have further information.</value>
   </data>
@@ -429,7 +429,7 @@ The Activity log may have further information.</value>
     <value>عملیات « {0} » در {1} ثانیه‌ی دیگر اتفاق خواهد افتاد.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>اگر مشکل باقی است لطفا تلاش کنید HandBrake را از اول راه‌اندازی کنید.</value>
+    <value>اگر مشکل باقی است لطفا تلاش کنید Ethos Media Manager را از اول راه‌اندازی کنید.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>در مورد این خطا اطلاعات بیشتری در دسترس نیست.</value>
@@ -438,7 +438,7 @@ The Activity log may have further information.</value>
     <value>یک خطای ناشناخته رخ داده است.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>فعلاً بروزرسانی جدیدی موجود نیست.</value>
@@ -511,8 +511,8 @@ No encoded files will be deleted with this operation. </value>
     <value>Encoding: Pass {0} of {1},  {2:00.00}%, FPS: {3:000.0},  Avg FPS: {4:000.0},  Time Remaining: {5},  Elapsed: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>یک فشرده‌سازی الآن در حال اجرا است. با خروج از HandBrake این فشرده‌سازی متوقف می‌شود.
-آیا مطمئن هستید می‌خواهید از ‌HandBrake خارج شوید؟</value>
+    <value>یک فشرده‌سازی الآن در حال اجرا است. با خروج از Ethos Media Manager این فشرده‌سازی متوقف می‌شود.
+آیا مطمئن هستید می‌خواهید از ‌Ethos Media Manager خارج شوید؟</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>پیش‌نمایش تصویر</value>
@@ -527,7 +527,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Unable to find the preview file. Either the file was deleted or the encode failed. Check the activity log for details.</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>هم‌اکنون HandBrake درحال فشرده‌سازی یک ویدیو است! در هر زمان فقط یک پرونده می‌تواند فشرده‌سازی شود.</value>
+    <value>هم‌اکنون Ethos Media Manager درحال فشرده‌سازی یک ویدیو است! در هر زمان فقط یک پرونده می‌تواند فشرده‌سازی شود.</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>پیش‌فرض‌های زیرنویس</value>
@@ -548,7 +548,7 @@ No encoded files will be deleted with this operation. </value>
     <value>نتواست پیش‌نشانده‌ها را باز کند.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake نتوانست پرونده‌ی پیش‌نشانده‌ها‌ی شما را باز کند. ممکن است این پرونده از نسخه‌ی قدیمی پشتیبانی نشده‌ی HandBrake باشد یا خراب شده باشد.
+    <value>Ethos Media Manager نتوانست پرونده‌ی پیش‌نشانده‌ها‌ی شما را باز کند. ممکن است این پرونده از نسخه‌ی قدیمی پشتیبانی نشده‌ی Ethos Media Manager باشد یا خراب شده باشد.
 
 پرونده‌ی پیش‌نشانده‌ها‌ی قدیمی در اینجا بایگانی شدند:</value>
   </data>
@@ -559,7 +559,7 @@ No encoded files will be deleted with this operation. </value>
     <value>حافظه کم است</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>هشدار، فضای دیسک شما کم است. اگر فضای دیسک کم باشد HandBrake نخواهد توانست این فشرده‌سازی را کامل کند.</value>
+    <value>هشدار، فضای دیسک شما کم است. اگر فضای دیسک کم باشد Ethos Media Manager نخواهد توانست این فشرده‌سازی را کامل کند.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>سطر {0} نامعتبر است. هیچ‌چیز وارد نخواهد شد.</value>
@@ -609,14 +609,14 @@ No encoded files will be deleted with this operation. </value>
     <value>مدت فصل بین منبع و پرونده‌ی ورودی تطابق ندارد</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>An error occurred when trying to stop the scan. Please restart HandBrake.</value>
+    <value>An error occurred when trying to stop the scan. Please restart Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake is unable to upgrade your presets file to a new version format.
+    <value>Ethos Media Manager is unable to upgrade your presets file to a new version format.
 Your preset file will be archived and new one created. You will need to re-create your own presets.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Any settings you changed may need to be reset the next time HandBrake launches.</value>
+    <value>Any settings you changed may need to be reset the next time Ethos Media Manager launches.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>در هنگام تلاش برای دخیره‌ی ترجیحات مشکلی پیش آمد.</value>
@@ -631,7 +631,7 @@ Your preset file will be archived and new one created. You will need to re-creat
     <value>نتوانشت پرونده‌ی تنظیمات را باز کند: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>پرونده‌ی تنظیمات کاربر شما به‌نظر خراب یا غیرقابل دسترسی می‌رسد. ممکن است نیاز باشد شما پرونده را حذف کنید و بگذارید HandBrake یک پرونده‌ی جدید بسازد.</value>
+    <value>پرونده‌ی تنظیمات کاربر شما به‌نظر خراب یا غیرقابل دسترسی می‌رسد. ممکن است نیاز باشد شما پرونده را حذف کنید و بگذارید Ethos Media Manager یک پرونده‌ی جدید بسازد.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>پوشه‌ی خروجیی که انتخاب کردید وجود ندارد یا اجازه ذخیره‌ی پرونده‌ها در آن را ندارید.</value>
@@ -640,7 +640,7 @@ Your preset file will be archived and new one created. You will need to re-creat
     <value>پوشه‌ای ایجاد کند؟</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>پوشه‌ای که می‌خواهید در آن ذخیره شود وجود ندارد. آیا مایلید HandBrake این پوشه را بسازد؟
+    <value>پوشه‌ای که می‌خواهید در آن ذخیره شود وجود ندارد. آیا مایلید Ethos Media Manager این پوشه را بسازد؟
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -685,22 +685,22 @@ Encoding 1 Job</value>
     <value>نتوانست پرونده صف را برگرداند.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>این پرونده ممکن است خراب باشد یا از نسخه‌ی قدیمی و ناسازگاز HandBrake باشد</value>
+    <value>این پرونده ممکن است خراب باشد یا از نسخه‌ی قدیمی و ناسازگاز Ethos Media Manager باشد</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake در حال فشرده‌سازی یک پرونده است.</value>
+    <value>Ethos Media Manager در حال فشرده‌سازی یک پرونده است.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>لطفاً فشرده‌سازی فعلی را متوقف کنید. اگر مشکل همچنان ادامه داشت، لطفاً HandBrake را دوباره راه‌اندازی کنید.</value>
+    <value>لطفاً فشرده‌سازی فعلی را متوقف کنید. اگر مشکل همچنان ادامه داشت، لطفاً Ethos Media Manager را دوباره راه‌اندازی کنید.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>پیش‌نمایش (%{0} سایز واقعی)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake برای اجرا شدن نیاز به یک نسخه‌ی 64بیت از ویندوز 10 یا بالاتر دارد.</value>
+    <value>Ethos Media Manager برای اجرا شدن نیاز به یک نسخه‌ی 64بیت از ویندوز 10 یا بالاتر دارد.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake برای اجرا شدن نیاز به ویندوز 10 یا بالاتر دارد. نسخه‌ی 0.9.9 (XP) و 0.10.5 (Vista) و 1.3.3 (7، 8، 8.1)، آخرین نسخه‌هایی بود که از این سیستم‌عامل‌ها پشتیبانی می‌کرد.</value>
+    <value>Ethos Media Manager برای اجرا شدن نیاز به ویندوز 10 یا بالاتر دارد. نسخه‌ی 0.9.9 (XP) و 0.10.5 (Vista) و 1.3.3 (7، 8، 8.1)، آخرین نسخه‌هایی بود که از این سیستم‌عامل‌ها پشتیبانی می‌کرد.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Do you wish to proceed trying to add the rest?</value>
@@ -1135,7 +1135,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>پرونده‌های گزارشی که بیش از 7 روز از ایجاد آن‌ها می‌گذرد را پاک کن</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>درباره‌ی HandBrake</value>
+    <value>درباره‌ی Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>پیشرفته</value>
@@ -1433,7 +1433,7 @@ VLC و MPC-HC پشتیبانی می‌شوند. پخش‌کننده‌های د�
     <value>تنظیمات تصویر:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>خروج از HandBrake</value>
+    <value>خروج از Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>تلاش مجدد برای همه‌ی کارها</value>
@@ -1691,7 +1691,7 @@ VLC و MPC-HC پشتیبانی می‌شوند. پخش‌کننده‌های د�
     <value>استفاده از زبان دستگاه</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>درباره‌ی HandBrake</value>
+    <value>درباره‌ی Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -1775,7 +1775,7 @@ VLC و MPC-HC پشتیبانی می‌شوند. پخش‌کننده‌های د�
     <value>بررسی بروزرسانی‌ها</value>
   </data>
   <data name="OptionsView_ClearLogDirConfirm" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید پوشه‌ی پرونده‌های گزارش HandBrake را پاک کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید پوشه‌ی پرونده‌های گزارش Ethos Media Manager را پاک کنید؟</value>
   </data>
   <data name="OptionsView_ClearLogs" xml:space="preserve">
     <value>پاک  کردن گزارش‌ها</value>
@@ -1784,7 +1784,7 @@ VLC و MPC-HC پشتیبانی می‌شوند. پخش‌کننده‌های د�
     <value>در حال بارگیری</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>پوشه‌ی پرونده‌های گزارش HandBrake پاک شد!</value>
+    <value>پوشه‌ی پرونده‌های گزارش Ethos Media Manager پاک شد!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>توجه</value>
@@ -1823,7 +1823,7 @@ VLC و MPC-HC پشتیبانی می‌شوند. پخش‌کننده‌های د�
     <value>نمایش «افزودن انتخاب‌ها به صف» در نوار ابزار</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>پشتیبانی از فشرده‌سازی سخت‌افزاری در حال حاضر غیرفعال است. اگر HandBrake را با گزینه "no-hardware--" شروع نکردید، لطفاً از بروز بودن رانه‌های تمام سازوارگرهای گرافیکی موجود در این دستگاه اطمینان حاصل کنید.
+    <value>پشتیبانی از فشرده‌سازی سخت‌افزاری در حال حاضر غیرفعال است. اگر Ethos Media Manager را با گزینه "no-hardware--" شروع نکردید، لطفاً از بروز بودن رانه‌های تمام سازوارگرهای گرافیکی موجود در این دستگاه اطمینان حاصل کنید.
 
 این مورد بر فشرده‌سازی‌های نرم افزاری اثر نمی‌گذارد.</value>
   </data>
@@ -1911,10 +1911,10 @@ You can drag/drop or enter the text above.</value>
     <value>Note: Not all hardware encoders have extra preferences. All available and supported hardware encoders on this system will be available for selection on the video tab under the video encoder dropdown.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake چند پرونده‌ی صف‌های ناتمام را شناسایی کرده است که از چند اجرای HandBrake بوده. آیا می‌خواهید تمام کارهای ناتمام را بازیابی کنید؟</value>
+    <value>Ethos Media Manager چند پرونده‌ی صف‌های ناتمام را شناسایی کرده است که از چند اجرای Ethos Media Manager بوده. آیا می‌خواهید تمام کارهای ناتمام را بازیابی کنید؟</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake has detected unfinished items on the queue from the last time the application was launched. Would you like to recover these?</value>
+    <value>Ethos Media Manager has detected unfinished items on the queue from the last time the application was launched. Would you like to recover these?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>بازگردانی صف ممکن است</value>
@@ -2191,7 +2191,7 @@ Please choose a different preset.</value>
     <value>بازنشانی تنظیمات</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>آیا مطمئن هستید می‌خواهید تنطیمات HandBrake را به پیش‌فرض باز نشانید؟</value>
+    <value>آیا مطمئن هستید می‌خواهید تنطیمات Ethos Media Manager را به پیش‌فرض باز نشانید؟</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Custom (Not Limited)</value>
@@ -2392,7 +2392,7 @@ Please choose a different preset.</value>
     <value>پرونده‌ی "hb.dll" گم شده. لطفا از نو نصب کنید.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>هشدار: لطفاً توجه داشته باشید که این ساخت HandBrake «حالت ایمن» است که پشتیبانی از فشرده‌سازی‌های سخت‌افزاری را شامل نمی‌شود. اگر می‌خواهید از فشرده‌ساز سخت‌افزاری استفاده کنید، لطفاً ساختی غیر «حالت ایمن» را از وبگاه بارگیری کنید.</value>
+    <value>هشدار: لطفاً توجه داشته باشید که این ساخت Ethos Media Manager «حالت ایمن» است که پشتیبانی از فشرده‌سازی‌های سخت‌افزاری را شامل نمی‌شود. اگر می‌خواهید از فشرده‌ساز سخت‌افزاری استفاده کنید، لطفاً ساختی غیر «حالت ایمن» را از وبگاه بارگیری کنید.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>سیاه</value>
@@ -2440,7 +2440,7 @@ Please choose a different preset.</value>
     <value>The default auto name path was not valid. {0} must not be before {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>به HandBrake اجازه می‌دهید به‌طور خودکار بررسی کند بروزرسانی جدیدی هست؟
+    <value>به Ethos Media Manager اجازه می‌دهید به‌طور خودکار بررسی کند بروزرسانی جدیدی هست؟
 
 شما می‌توانید انتخابتان را در ابزارها -&gt; ترجیحات -&gt; عمومی -&gt; بررسی بروزرسانی تغییر دهید</value>
   </data>
@@ -2506,13 +2506,13 @@ Please choose a different preset.</value>
     <value>آیا مطمئن هستید می‌خواهید همه‌ی پیش‌نشانده‌ها‌ی داخلی را بازنشانی کنید؟</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Reset all built-in presets to HandBrake defaults:</value>
+    <value>Reset all built-in presets to Ethos Media Manager defaults:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(پیش‌نشانده‌ها‌ی کاربر بازنشانی نخواهد شد)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>بازنشانی همه‌ی تنظیمات HandBrake به پیش‌فرض</value>
+    <value>بازنشانی همه‌ی تنظیمات Ethos Media Manager به پیش‌فرض</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>پیش‌نشانده‌ها‌ی داخلی</value>
@@ -2530,20 +2530,20 @@ Please choose a different preset.</value>
     <value>نتوانست پرونده‌ی صف را بخواند.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>پرونده ممکن است خراب شده باشد یا از نسخه‌ی قدیمی HandBrake باشد.
+    <value>پرونده ممکن است خراب شده باشد یا از نسخه‌ی قدیمی Ethos Media Manager باشد.
 فقظ فایل‌های صف همین نسخه پشتیبانی می‌شوند.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>فشرده‌سازی HandBrake تمام شده‌است!</value>
+    <value>فشرده‌سازی Ethos Media Manager تمام شده‌است!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>صف HandBrake تمام شده‌است!</value>
+    <value>صف Ethos Media Manager تمام شده‌است!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>This will also disable the show windows taskbar notifications options on the 'When Done' tab. Re-enable these if you want to re-activate this feature.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>حذف HandBrake از تابلوی کنترل اعلانات ویندوز.</value>
+    <value>حذف Ethos Media Manager از تابلوی کنترل اعلانات ویندوز.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>حذف شد</value>
@@ -2603,22 +2603,22 @@ Please choose a different preset.</value>
     <value> درصورت سازگاری از چند هسته‌ی پردازشی برای یک فشرده‌سازی استفاده شود. برای پخش‌کردن فشار چند فشرده‌سازی همزمان بر روی هسته‌ها این گزینه غیرفعال شود.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Open HandBrake</value>
+    <value>Open Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>پشتیبانی از فشرده‌سازی سخت‌افزاری غیرفعال شد زیرا یک دلیل متداول برای مشکلات باز شدن است.
-- لطفا تلاش کنید HandBrake را از اول باز کنید.
+- لطفا تلاش کنید Ethos Media Manager را از اول باز کنید.
 - اگر مشکل باقی ماند ممکن است به خاطر رانه‌ی قدیمی کارت گرافیک (داخلی یا مجزا) باشد.
 پشتیبانی از فشرده‌سازی سخت‌افزاری می‌تواند در ترجیحات دوباره فعال شود.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake نتوانست شروع شود.</value>
+    <value>Ethos Media Manager نتوانست شروع شود.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>لطفا HandBrake را از اول باز کنید.</value>
+    <value>لطفا Ethos Media Manager را از اول باز کنید.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>صادر‌کردن دادههای آماری صف (csv)</value>
@@ -2932,7 +2932,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Run Script / Executable: </value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+    <value>Ethos Media Manager is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Add Row</value>
@@ -3013,7 +3013,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

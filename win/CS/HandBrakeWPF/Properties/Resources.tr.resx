@@ -198,10 +198,10 @@ bulentbt5@gmail.com</value>
     <value>Emin misiniz?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake zaten şu anda kodlama yapıyor.</value>
+    <value>Ethos Media Manager zaten şu anda kodlama yapıyor.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Kuyrukta aynı hedef yola sahip işler var. Lütfen bu iş için farklı bir yol seçin.
@@ -246,7 +246,7 @@ bulentbt5@gmail.com</value>
     <value>Ön ayar, şu anki geçerli ayarlarınızla güncellendi.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake yerleşik ön ayarlarınızın güncel olmadığını algıladı... Bu ön ayar şimdi güncellenecek.
+    <value>Ethos Media Manager yerleşik ön ayarlarınızın güncel olmadığını algıladı... Bu ön ayar şimdi güncellenecek.
 Özel ön ayarlarınız güncellenmedi, bu yüzden silip yeniden ekleyerek bunları yeniden oluşturmanız gerekebilir. 
 Önceki user_presets.xml dosyası yedeklendi.</value>
   </data>
@@ -305,7 +305,7 @@ bulentbt5@gmail.com</value>
     <value>Ön Ayar Sürümü</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Almaya çalıştığınız ön ayar, HandBrake'in farklı bir sürümüne aittir. 
+    <value>Almaya çalıştığınız ön ayar, Ethos Media Manager'in farklı bir sürümüne aittir. 
 Tüm değerleri bu ön ayardan içe aktarmak mümkün olmayabilir. 
 
 Devam etmek istiyor musunuz?</value>
@@ -314,7 +314,7 @@ Devam etmek istiyor musunuz?</value>
     <value>Ön ayar içe aktarılamadı!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Ön ayar bozulmuş gibi veya HandBrake'nin eski bir sürümüne ait olduğu için içe alınamıyor.</value>
+    <value>Ön ayar bozulmuş gibi veya Ethos Media Manager'nin eski bir sürümüne ait olduğu için içe alınamıyor.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Sıraya eklemeden önce çıktı dosyasının hedef yolunu ayarlamanız gerekir.</value>
@@ -335,7 +335,7 @@ Devam etmek istiyor musunuz?</value>
     <value>Kaynak dosyayla aynı yol ve dosya adına sahip bir dosyayı kodlayamazsınız. Lütfen hedef dosya adını kaynak dosyayla eşleşmeyecek şekilde güncelleyin.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Sisteminiz HandBrake'in bir web tarayıcısı başlatmasını engelledi.</value>
+    <value>Sisteminiz Ethos Media Manager'in bir web tarayıcısı başlatmasını engelledi.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Doğrudan web sitesini ziyaret ederek yardım sayfalarına erişebilirsiniz: https://handbrake.fr</value>
@@ -344,7 +344,7 @@ Devam etmek istiyor musunuz?</value>
     <value>Seçilen ön ayar içe alınamıyor!</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Ön ayar bozuk veya desteklenmeyen daha eski bir HandBrake sürümüne ait olabilir. 
+    <value>Ön ayar bozuk veya desteklenmeyen daha eski bir Ethos Media Manager sürümüne ait olabilir. 
 Eski sürümlerdeki ön ayarların güncel sürümde yeniden oluşturulması gerekiyor.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -360,7 +360,7 @@ Yabancı Ses Tercih Et, Aksi Takdirde İlk Parça - Yabancı ses parçası mevcu
     <value>WebM Altyazı Uyumluluğu</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>HandBrake'de yalnızca WebM olarak yazdırılmış altyazıları destekler.
+    <value>Ethos Media Manager'de yalnızca WebM olarak yazdırılmış altyazıları destekler.
 Altyazı seçimlerinizi değiştirmelisiniz.
 
 Devam ederseniz, yazdırılmamış alt yazılarınız kaybolacaktır.</value>
@@ -369,12 +369,12 @@ Devam ederseniz, yazdırılmamış alt yazılarınız kaybolacaktır.</value>
     <value>Geçerli bir kaynak veya başlık bulunamadı.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake, kodlanacak başlıklara sahip geçerli bir kaynak bulamadığı için seçilen kaynağı kodlayamaz. Bu, aşağıdaki nedenlerden biri olabilir:
+    <value>Ethos Media Manager, kodlanacak başlıklara sahip geçerli bir kaynak bulamadığı için seçilen kaynağı kodlayamaz. Bu, aşağıdaki nedenlerden biri olabilir:
 
 - Her kaynak başlığın süresi, 'Tercihler &gt; Gelişmiş' bölümündeki "Minimum Başlık Süresi" eşik seçeneğinin altındadır. 
-- Kaynak dosya geçerli bir video dosyası değil veya HandBrake'in desteklemediği bir biçimdedir.
+- Kaynak dosya geçerli bir video dosyası değil veya Ethos Media Manager'in desteklemediği bir biçimdedir.
 - Dosyaya okuma erişiminiz olmayabilir veya başka bir uygulamanın dosya üzerinde bir kilidi olabilir. 
-- Kaynak kopya korumalı olabilir veya DRM içerebilir. HandBrake'nin kopya korumalarının kaldırılmasını desteklemediğini lütfen unutmayın.
+- Kaynak kopya korumalı olabilir veya DRM içerebilir. Ethos Media Manager'nin kopya korumalarının kaldırılmasını desteklemediğini lütfen unutmayın.
 
 Etkinlik günlüğünde daha fazla bilgi bulabilirsiniz.</value>
   </data>
@@ -445,7 +445,7 @@ Etkinlik günlüğünde daha fazla bilgi bulabilirsiniz.</value>
     <value>Bilinmeyen bir Hata oluştu.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake{0}hazır! Sürüm notları için lütfen web sitesini kontrol edin.</value>
+    <value>Ethos Media Manager{0}hazır! Sürüm notları için lütfen web sitesini kontrol edin.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Şimdilik yeni bir güncelleme yok.</value>
@@ -518,8 +518,8 @@ Bu işlem, kodlanmış hiç bir dosyayı silmeyecektir.</value>
     <value>Kodlanıyor: Aşama {0} / {1},  {2:00.00}%, FPS: {3:000.0},  Ort FPS: {4:000.0},  Kalan Süre: {5},  Geçen Süre: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Bir Kodlama şu anda çalışıyor. HandBrake'den çıkmak bu kodlamayı durduracaktır.
-HandBrake'den çıkmak istediğinize emin misiniz?</value>
+    <value>Bir Kodlama şu anda çalışıyor. Ethos Media Manager'den çıkmak bu kodlamayı durduracaktır.
+Ethos Media Manager'den çıkmak istediğinize emin misiniz?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Resim Önizlemesi</value>
@@ -534,7 +534,7 @@ HandBrake'den çıkmak istediğinize emin misiniz?</value>
     <value>Önizleme dosyası bulunamadı. Dosya silindi ya da kodlama başarısız oldu. Ayrıntılar için etkinlik günlüğünü kontrol edin.</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake halihazırda zaten bir video kodluyor! Aynı anda sadece bir dosya kodlanabilir.</value>
+    <value>Ethos Media Manager halihazırda zaten bir video kodluyor! Aynı anda sadece bir dosya kodlanabilir.</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>Altyazı Varsayılanları</value>
@@ -555,7 +555,7 @@ HandBrake'den çıkmak istediğinize emin misiniz?</value>
     <value>Ön ayarlar yüklenemiyor.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake ön ayarlı dosyanızı yükleyemedi. Daha önce desteklenmeyen bir HandBrake sürümünden alınmış veya bozulmuş olabilir. 
+    <value>Ethos Media Manager ön ayarlı dosyanızı yükleyemedi. Daha önce desteklenmeyen bir Ethos Media Manager sürümünden alınmış veya bozulmuş olabilir. 
 
 Eski ön ayarlı dosyanız şu şekilde arşivlendi:</value>
   </data>
@@ -566,7 +566,7 @@ Eski ön ayarlı dosyanız şu şekilde arşivlendi:</value>
     <value>Düşük Disk Alanı</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Uyarı, disk alanı azalıyor. Eğer boş alanınız biterse HandBrake bu kodlamayı tamamlayamaz. </value>
+    <value>Uyarı, disk alanı azalıyor. Eğer boş alanınız biterse Ethos Media Manager bu kodlamayı tamamlayamaz. </value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>{0} satırı geçersiz. Hiçbir şey içe aktarılmayacak.</value>
@@ -614,14 +614,14 @@ Bölüm adlarını içe aktarmak istediğinizden emin misiniz?</value>
     <value>Bölüm süresi kaynak ve giriş dosyası arasında eşleşmiyor</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Taramayı durdurmaya çalışırken bir hata oluştu. Lütfen HandBrake'yi yeniden başlatın.</value>
+    <value>Taramayı durdurmaya çalışırken bir hata oluştu. Lütfen Ethos Media Manager'yi yeniden başlatın.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake, ön ayar dosyanızı yeni sürüm biçimine yükseltemiyor.
+    <value>Ethos Media Manager, ön ayar dosyanızı yeni sürüm biçimine yükseltemiyor.
 Ön ayar dosyanız arşivlenecek ve yeni bir dosya oluşturulacaktır. Kendi ön ayarlarınızı yeniden oluşturmanız gerekecektir.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Değiştirdiğiniz ayarların, bir sonraki HandBrake'yi başlattığında sıfırlanması gerekebilir.</value>
+    <value>Değiştirdiğiniz ayarların, bir sonraki Ethos Media Manager'yi başlattığında sıfırlanması gerekebilir.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Tercihlerinizi kaydetmeye çalışırken bir sorun oluştu.</value>
@@ -636,7 +636,7 @@ Bölüm adlarını içe aktarmak istediğinizden emin misiniz?</value>
     <value>Kullanıcı ayarları dosyası yüklenemiyor: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Kullanıcı ayarları dosyanız erişilemez veya bozulmuş görünüyor. Dosyayı silmek ve HandBrake'nin yeni bir tane oluşturmasına izin vermek zorunda kalabilirsiniz.</value>
+    <value>Kullanıcı ayarları dosyanız erişilemez veya bozulmuş görünüyor. Dosyayı silmek ve Ethos Media Manager'nin yeni bir tane oluşturmasına izin vermek zorunda kalabilirsiniz.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Seçtiğiniz çıktı dizini yok veya dosya yazma izniniz yok.</value>
@@ -645,7 +645,7 @@ Bölüm adlarını içe aktarmak istediğinizden emin misiniz?</value>
     <value>Klasör oluşturulsun mu?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Yazmaya çalıştığınız klasör yok. HandBrake'nin aşağıdaki klasörü oluşturmasını ister misiniz?
+    <value>Yazmaya çalıştığınız klasör yok. Ethos Media Manager'nin aşağıdaki klasörü oluşturmasını ister misiniz?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -690,22 +690,22 @@ Devam etmek istiyor musunuz? </value>
     <value>Sıra dosyası geri yüklenemiyor.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Dosya bozulmuş veya HandBrake'nin daha eski bir uyumsuz sürümüne ait olabilir</value>
+    <value>Dosya bozulmuş veya Ethos Media Manager'nin daha eski bir uyumsuz sürümüne ait olabilir</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake zaten bir dosyayı kodlamaktadır.</value>
+    <value>Ethos Media Manager zaten bir dosyayı kodlamaktadır.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Lütfen şu anki kodlamayı durdurun. Sorun devam ederse, lütfen HandBrake'yi yeniden başlatın.</value>
+    <value>Lütfen şu anki kodlamayı durdurun. Sorun devam ederse, lütfen Ethos Media Manager'yi yeniden başlatın.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Önizleme ({0}% gerçek boyut)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake'nin çalışması için 64 bit Windows 10 veya sonraki bir sürümü gerekir.</value>
+    <value>Ethos Media Manager'nin çalışması için 64 bit Windows 10 veya sonraki bir sürümü gerekir.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake'nin çalışması için Windows 10 veya sonraki bir sürümü gerekir. Sürüm 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 ve 8.x), bu eski işletim sistemlerini destekleyen son sürümlerdi.</value>
+    <value>Ethos Media Manager'nin çalışması için Windows 10 veya sonraki bir sürümü gerekir. Sürüm 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 ve 8.x), bu eski işletim sistemlerini destekleyen son sürümlerdi.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Geri kalanını eklemeye devam etmek istiyor musunuz?</value>
@@ -1140,7 +1140,7 @@ Devam etmek istiyor musunuz? </value>
     <value>7 günden daha eski olan Günlük dosyalarını temizle</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrake Hakkında</value>
+    <value>Ethos Media Manager Hakkında</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Gelişmiş</value>
@@ -1438,7 +1438,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>Resim Ayarları:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake'ten Çık</value>
+    <value>Ethos Media Manager'ten Çık</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Tüm Görevleri Yeniden Dene</value>
@@ -1696,7 +1696,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>Sistem Dilini Kullan</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrake Hakkında</value>
+    <value>Ethos Media Manager Hakkında</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Ya da buraya bir dosya, dosya kümesi veya klasör sürükleyip bırakın ...</value>
@@ -1789,7 +1789,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>İndiriliyor...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>HandBrake Günlük dosyası dizini temizlendi!</value>
+    <value>Ethos Media Manager Günlük dosyası dizini temizlendi!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Bildirim</value>
@@ -1828,7 +1828,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>Araç çubuğunda 'Seçiliyi' kuyruğa ekle seçeneğini göster</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Donanım kodlama desteği şu anda devre dışı bırakıldı. HandBrake'i "--no-hardware" seçeneğiyle başlatmadıysanız, lütfen bu sistemdeki tüm grafik bağdaştırıcıları için güncel sürücüleri çalıştırdığınızdan emin olun.
+    <value>Donanım kodlama desteği şu anda devre dışı bırakıldı. Ethos Media Manager'i "--no-hardware" seçeneğiyle başlatmadıysanız, lütfen bu sistemdeki tüm grafik bağdaştırıcıları için güncel sürücüleri çalıştırdığınızdan emin olun.
 
 Bu, herhangi bir yazılım kodlayıcısını etkilemez.</value>
   </data>
@@ -1916,10 +1916,10 @@ Aşağıdaki sözcükleri sürükleyip bırakabilir veya elle girebilirsiniz.</v
     <value>Not: Tüm donanım kodlayıcıların ek tercihleri ​​yoktur. Bu sistemde mevcut ve desteklenen tüm donanım kodlayıcılar, video kodlayıcı açılır menüsünün altındaki video sekmesinde seçim için kullanılabilir olacaktır.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake birden fazla tamamlanmamış kuyruk dosyası algıladı. Bunlar birden fazla HandBrake çalıştırma örneğinden olacaktır. Tamamlanmamış tüm görevleri kurtarmak istiyor musunuz?</value>
+    <value>Ethos Media Manager birden fazla tamamlanmamış kuyruk dosyası algıladı. Bunlar birden fazla Ethos Media Manager çalıştırma örneğinden olacaktır. Tamamlanmamış tüm görevleri kurtarmak istiyor musunuz?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake, son başlatılmasından bu yana sıradaki bitmemiş öğeleri algıladı. Bunları kurtarmak istiyor musunuz?</value>
+    <value>Ethos Media Manager, son başlatılmasından bu yana sıradaki bitmemiş öğeleri algıladı. Bunları kurtarmak istiyor musunuz?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Sıra Kurtarma Mümkün</value>
@@ -2196,7 +2196,7 @@ Lütfen farklı bir ön ayar seçin.</value>
     <value>Ayarları Sıfırla</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>HandBrake'i varsayılan ayarlara sıfırlamak istediğinizden emin misiniz?</value>
+    <value>Ethos Media Manager'i varsayılan ayarlara sıfırlamak istediğinizden emin misiniz?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Özel (Sınırsız)</value>
@@ -2397,7 +2397,7 @@ Lütfen farklı bir ön ayar seçin.</value>
     <value>Eksik "hb.dll" dosyası. Lütfen yeniden yükleyin.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Uyarı: Lütfen bunun, donanım kodlayıcıları için destek içermeyen bir HandBrake "Güvenli Mod" yapısı olduğunu unutmayın. Donanım kodlayıcı desteğini kullanmak istiyorsanız, lütfen web sitesinden "Güvenli Mod" olmayan bir yapı indirin.</value>
+    <value>Uyarı: Lütfen bunun, donanım kodlayıcıları için destek içermeyen bir Ethos Media Manager "Güvenli Mod" yapısı olduğunu unutmayın. Donanım kodlayıcı desteğini kullanmak istiyorsanız, lütfen web sitesinden "Güvenli Mod" olmayan bir yapı indirin.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Siyah</value>
@@ -2445,7 +2445,7 @@ Lütfen farklı bir ön ayar seçin.</value>
     <value>Varsayılan otomatik isim yolu geçerli değildi. {0}  {1}'den önce gelmemeli.</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>HandBrake'nin güncellemeleri otomatik olarak kontrol etmesine izin vermek ister misiniz?
+    <value>Ethos Media Manager'nin güncellemeleri otomatik olarak kontrol etmesine izin vermek ister misiniz?
 
 Tercihler -&gt; Genel -&gt; Güncellemeleri Kontrol Et bölümündeki seçenekleri değiştirerek tercihinizi istediğiniz zaman değiştirebilirsiniz.</value>
   </data>
@@ -2511,13 +2511,13 @@ Tercihler -&gt; Genel -&gt; Güncellemeleri Kontrol Et bölümündeki seçenekle
     <value>Tüm yerleşik ön ayarları sıfırlamak istediğinizden emin misiniz?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Tüm yerleşik ön ayarları HandBrake varsayılanlarına sıfırlayın:</value>
+    <value>Tüm yerleşik ön ayarları Ethos Media Manager varsayılanlarına sıfırlayın:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(Kullanıcı ön ayarları sıfırlanmayacak)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Tüm HandBrake ayarlarını varsayılanlara sıfırlayın:</value>
+    <value>Tüm Ethos Media Manager ayarlarını varsayılanlara sıfırlayın:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Yerleşik Ön Ayarlar</value>
@@ -2535,20 +2535,20 @@ Tercihler -&gt; Genel -&gt; Güncellemeleri Kontrol Et bölümündeki seçenekle
     <value>Sıra dosyası okunamıyor.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Dosya bozuk veya HandBrake'nin önceki bir sürümünden olabilir. 
+    <value>Dosya bozuk veya Ethos Media Manager'nin önceki bir sürümünden olabilir. 
 Yalnızca mevcut sürümdeki kuyruk dosyaları desteklenir.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake kodlamayı tamamladı!</value>
+    <value>Ethos Media Manager kodlamayı tamamladı!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake sıraya eklenen görevleri bitirdi!</value>
+    <value>Ethos Media Manager sıraya eklenen görevleri bitirdi!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Bu aynı zamanda 'Bittiğinde' sekmesindeki Windows görev çubuğu bildirimlerini göster seçeneklerini de devre dışı bırakacaktır. Bu özelliği yeniden etkinleştirmek istiyorsanız bunları yeniden etkinleştirin.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>HandBrake'yi Windows bildirimleri kontrol panelinden kaldırın.</value>
+    <value>Ethos Media Manager'yi Windows bildirimleri kontrol panelinden kaldırın.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Kaldırıldı</value>
@@ -2608,23 +2608,23 @@ Yalnızca mevcut sürümdeki kuyruk dosyaları desteklenir.</value>
     <value>Desteklendiğinde tek bir kodlamayı hızlandırmak için birden çok medya motorunun kullanımını tercih eder. Medya motorları arasında birden çok paralel kodlamanın yük dengelemesine izin vermek için devre dışı bırakın.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake'i aç</value>
+    <value>Ethos Media Manager'i aç</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Başlatma sorunlarının yaygın bir nedeni olduğu için donanım kodlama desteği devre dışı bırakıldı.
-- Lütfen HandBrake'i yeniden başlatmayı deneyin.
+- Lütfen Ethos Media Manager'i yeniden başlatmayı deneyin.
 - Sorun devam ederse, soruna neden olan güncel olmayan bir grafik kartı sürücüsü (yerleşik veya ayrık) olabilir.
 
 Donanım kodlama desteği tercihlerde yeniden etkinleştirilebilir.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake başlatılamadı.</value>
+    <value>Ethos Media Manager başlatılamadı.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Güvenli Modu Sıfırla</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Lütfen HandBrake'i yeniden başlatın.</value>
+    <value>Lütfen Ethos Media Manager'i yeniden başlatın.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Sıra İstatistikleri Verilerini Dışa Aktar (csv)</value>
@@ -2938,7 +2938,7 @@ Birden fazla eşzamanlı kodlamaya izin vermek için, Araçlar Menüsü -&gt; Te
     <value>Komut / Yürütülebilir Dosyayı Çalıştır:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake şu anda taşınabilir modda yapılandırılmış durumda. Taşınabilir bir kurulumu güncellemek için lütfen web sitesinden en son güncellemeyi indirin.</value>
+    <value>Ethos Media Manager şu anda taşınabilir modda yapılandırılmış durumda. Taşınabilir bir kurulumu güncellemek için lütfen web sitesinden en son güncellemeyi indirin.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Satır Ekle</value>
@@ -3019,7 +3019,7 @@ Birden fazla eşzamanlı kodlamaya izin vermek için, Araçlar Menüsü -&gt; Te
     <value>Sürüm Notları</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>HandBrake'teki son değişiklikler hakkında bilgi edinmek için:</value>
+    <value>Ethos Media Manager'teki son değişiklikler hakkında bilgi edinmek için:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menü</value>

@@ -195,10 +195,10 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Είστε σίγουροι;</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>Το HandBrake κωδικοποιεί ήδη.</value>
+    <value>Το Ethos Media Manager κωδικοποιεί ήδη.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Υπάρχουν εργασίες στην ουρά με την ίδια διαδρομή προορισμού. Επιλέξτε διαφορετική διαδρομή για αυτήν την εργασία.</value>
@@ -240,7 +240,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Η προεπιλογή έχει πλέον ενημερωθεί με τις τρέχουσες ρυθμίσεις σας.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>Το HandBrake εντόπισε ότι οι προεπιλογές που έχετε εγκαταστήσει δεν είναι ενημερωμένες... Αυτές οι προεπιλογές θα ενημερωθούν τώρα.
+    <value>Το Ethos Media Manager εντόπισε ότι οι προεπιλογές που έχετε εγκαταστήσει δεν είναι ενημερωμένες... Αυτές οι προεπιλογές θα ενημερωθούν τώρα.
 Οι προσαρμοσμένες προεπιλογές δεν έχουν ενημερωθεί, επομένως ίσως χρειαστεί να τις δημιουργήσετε ξανά διαγράφοντας και προσθέτοντάς τις ξανά.
 Δημιουργήθηκε αντίγραφο ασφαλείας του προηγούμενου αρχείου user_presets.xml.</value>
   </data>
@@ -299,7 +299,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Έκδοση Προεπιλογής</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Η προεπιλογή που θα εισαχεί είναι από άλλη έκδοση του HandBrake.
+    <value>Η προεπιλογή που θα εισαχεί είναι από άλλη έκδοση του Ethos Media Manager.
  Ενδέχεται να μην είναι δυνατή η εισαγωγή όλων των τιμών από αυτήν την προεπιλογή.
 
 Θέλετε να προχωρήσετε;</value>
@@ -308,7 +308,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Δεν είναι δυνατή η εισαγωγή προεπιλογών!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Δεν είναι δυνατή η εισαγωγή της προεπιλογής καθώς φαίνεται να είναι κατεστραμμένη ή από παλαιότερη έκδοση του HandBrake.</value>
+    <value>Δεν είναι δυνατή η εισαγωγή της προεπιλογής καθώς φαίνεται να είναι κατεστραμμένη ή από παλαιότερη έκδοση του Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Πρέπει πρώτα να ορίσετε τη διαδρομή προορισμού για το αρχείο εξόδου προτού το προσθέσετε στην ουρά.</value>
@@ -329,7 +329,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Ένα αρχείο με την ίδια διαδρομή και όνομα αρχείου με το αρχείο προέλευσης δεν μπορεί να κωδικοποιηθεί. Αλλάξτε το όνομα του αρχείου εξόδου ώστε να μην ταιριάζει με το αρχείο προέλευσης.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Το σύστημά σας, εμπόδισε το HandBrake να ξεκινήσει ένα πρόγραμμα περιήγησης.</value>
+    <value>Το σύστημά σας, εμπόδισε το Ethos Media Manager να ξεκινήσει ένα πρόγραμμα περιήγησης.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Μπορείτε ακόμα να έχετε πρόσβαση στις σελίδες βοήθειας επισκεπτόμενοι τον ιστότοπο απευθείας στη διεύθυνση: https://handbrake.fr</value>
@@ -338,7 +338,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Δεν είναι δυνατή η εισαγωγή της επιλεγμένης προεπιλογής.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Η προεπιλογή μπορεί να είναι κατεστραμμένη ή από μια παλαιότερη έκδοση του HandBrake που δεν υποστηρίζεται.
+    <value>Η προεπιλογή μπορεί να είναι κατεστραμμένη ή από μια παλαιότερη έκδοση του Ethos Media Manager που δεν υποστηρίζεται.
 Οι προεπιλογές από παλαιότερες εκδόσεις πρέπει να δημιουργηθούν εκ νέου στην τρέχουσα έκδοση.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -354,7 +354,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Συμβατότητα υποτίτλων WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>Το WebM στο HandBrake υποστηρίζει μόνο εγγεγραμμένους υπότιτλους.
+    <value>Το WebM στο Ethos Media Manager υποστηρίζει μόνο εγγεγραμμένους υπότιτλους.
 
 Η επιλογή υποτίτλων πρέπει να αλλάξει.
 
@@ -364,12 +364,12 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Δεν βρέθηκε έγκυρη πηγή ή τίτλοι.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>Το HandBrake δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
+    <value>Το Ethos Media Manager δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
 Αυτό μπορεί να οφείλεται σε έναν από τους παρακάτω λόγους:
 
 - Η διάρκεια κάθε τίτλου πηγής είναι κάτω από την επιλογή "Ελάχιστη διάρκεια τίτλου" στο "Προτιμήσεις &gt; Προχωρημένες'. 
-- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το HandBrake.
-- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το HandBrake δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
+- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το Ethos Media Manager.
+- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το Ethos Media Manager δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
 
 Το αρχείο καταγραφής δραστηριότητας μπορεί να έχει περισσότερες πληροφορίες.</value>
   </data>
@@ -431,7 +431,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Η ακόλουθη ενέργεια '{0}' θα πραγματοποιηθεί σε {1} δευτερόλεπτα.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Εάν το πρόβλημα παραμένει, δοκιμάστε να επανεκκινήσετε το HandBrake.</value>
+    <value>Εάν το πρόβλημα παραμένει, δοκιμάστε να επανεκκινήσετε το Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Δεν υπάρχουν περισσότερες διαθέσιμες πληροφορίες σχετικά με αυτό το σφάλμα.</value>
@@ -440,7 +440,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Προέκυψε ένα άγνωστο σφάλμα.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Δεν υπάρχουν νέες ενημερώσεις αυτήν τη στιγμή.</value>
@@ -513,8 +513,8 @@ No encoded files will be deleted with this operation. </value>
     <value>Κωδικοποίηση: Πέρασμα {0} από {1}, {2:00.00}%, FPS: {3:000.0}, Μέσος όρος FPS: {4:000.0}, Υπολειπόμενος χρόνος: {5}, Παρήλθε: {6:d\:ωω\:μμ\:δδ}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Αυτήν τη στιγμή εκτελείται μια κωδικοποίηση. Η έξοδος από το HandBrake θα σταματήσει αυτήν την κωδικοποίηση.
-Είστε βέβαιοι ότι θέλετε να βγείτε από το HandBrake;</value>
+    <value>Αυτήν τη στιγμή εκτελείται μια κωδικοποίηση. Η έξοδος από το Ethos Media Manager θα σταματήσει αυτήν την κωδικοποίηση.
+Είστε βέβαιοι ότι θέλετε να βγείτε από το Ethos Media Manager;</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Προεπισκόπηση εικόνας</value>
@@ -550,7 +550,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Δεν είναι δυνατή η φόρτωση προεπιλογών.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>Το HandBrake δεν μπόρεσε να φορτώσει το αρχείο προεπιλογών σας. Μπορεί να ήταν από μια παλαιότερη μη υποστηριζόμενη έκδοση του HandBrake ή να ήταν κατεστραμμένο.
+    <value>Το Ethos Media Manager δεν μπόρεσε να φορτώσει το αρχείο προεπιλογών σας. Μπορεί να ήταν από μια παλαιότερη μη υποστηριζόμενη έκδοση του Ethos Media Manager ή να ήταν κατεστραμμένο.
 
 Τα παλιά αρχεία προεπιλογών αρχειοθετήθηκαν στο:</value>
   </data>
@@ -561,7 +561,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Χαμηλός χώρος στο δίσκο</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Προειδοποίηση, ο χώρος στο δίσκο εξαντλείται. Το HandBrake δεν θα μπορέσει να ολοκληρώσει αυτήν την κωδικοποίηση εάν εξαντληθεί ο χώρος. </value>
+    <value>Προειδοποίηση, ο χώρος στο δίσκο εξαντλείται. Το Ethos Media Manager δεν θα μπορέσει να ολοκληρώσει αυτήν την κωδικοποίηση εάν εξαντληθεί ο χώρος. </value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Η γραμμή {0} δεν είναι έγκυρη. Δεν θα εισαχθεί τίποτα.</value>
@@ -611,14 +611,14 @@ No encoded files will be deleted with this operation. </value>
     <value>Η διάρκεια του κεφαλαίου δεν ταιριάζει μεταξύ της πηγής και του αρχείου εισόδου</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Παρουσιάστηκε σφάλμα κατά την προσπάθεια διακοπής της σάρωσης. Επανεκκινήστε το HandBrake.</value>
+    <value>Παρουσιάστηκε σφάλμα κατά την προσπάθεια διακοπής της σάρωσης. Επανεκκινήστε το Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>Το HandBrake δεν μπορεί να αναβαθμίσει το αρχείο προεπιλογών σε νέα μορφή έκδοσης.
+    <value>Το Ethos Media Manager δεν μπορεί να αναβαθμίσει το αρχείο προεπιλογών σε νέα μορφή έκδοσης.
 Το προκαθορισμένο αρχείο θα αρχειοθετηθεί και θα δημιουργηθεί νέο. Θα χρειαστεί να δημιουργήσετε ξανά τις δικές σας προεπιλογές.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Τυχόν ρυθμίσεις που αλλάξατε μπορεί να χρειαστεί να επαναφερθούν την επόμενη φορά που θα ξεκινήσει το HandBrake.</value>
+    <value>Τυχόν ρυθμίσεις που αλλάξατε μπορεί να χρειαστεί να επαναφερθούν την επόμενη φορά που θα ξεκινήσει το Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Παρουσιάστηκε πρόβλημα κατά την προσπάθεια αποθήκευσης των προτιμήσεών σας.</value>
@@ -633,7 +633,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Δεν είναι δυνατή η φόρτωση του αρχείου ρυθμίσεων χρήστη: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Το αρχείο ρυθμίσεων χρήστη φαίνεται ότι δεν είναι προσβάσιμο ή είναι κατεστραμμένο. Ίσως χρειαστεί να διαγράψετε το αρχείο και να αφήσετε το HandBrake να δημιουργήσει ένα νέο.</value>
+    <value>Το αρχείο ρυθμίσεων χρήστη φαίνεται ότι δεν είναι προσβάσιμο ή είναι κατεστραμμένο. Ίσως χρειαστεί να διαγράψετε το αρχείο και να αφήσετε το Ethos Media Manager να δημιουργήσει ένα νέο.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Ο κατάλογος εξόδου που επιλέξατε είτε δεν υπάρχει, είτε δεν έχετε δικαιώματα εγγραφής αρχείων σε αυτόν.</value>
@@ -642,7 +642,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Δημιουργία φακέλου;</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Ο φάκελος στον οποίο προσπαθείτε να γράψετε δεν υπάρχει. Θα θέλατε το HandBrake να δημιουργήσει τον παρακάτω φάκελο;
+    <value>Ο φάκελος στον οποίο προσπαθείτε να γράψετε δεν υπάρχει. Θα θέλατε το Ethos Media Manager να δημιουργήσει τον παρακάτω φάκελο;
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -687,22 +687,22 @@ Encoding 1 Job</value>
     <value>Αδυναμία επαναφοράς του αρχείου ουράς.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη μη συμβατή έκδοση του HandBrake</value>
+    <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη μη συμβατή έκδοση του Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>Το HandBrake κωδικοποιεί ήδη ένα αρχείο.</value>
+    <value>Το Ethos Media Manager κωδικοποιεί ήδη ένα αρχείο.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Σταματήστε την τρέχουσα κωδικοποίηση. Εάν το πρόβλημα παραμένει, επανεκκινήστε το HandBrake.</value>
+    <value>Σταματήστε την τρέχουσα κωδικοποίηση. Εάν το πρόβλημα παραμένει, επανεκκινήστε το Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Προεπισκόπηση ({0}% πραγματικού μεγέθους)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>Το HandBrake απαιτεί έκδοση 64bit των Windows 10 ή νεότερη έκδοση για να εκτελεστεί.</value>
+    <value>Το Ethos Media Manager απαιτεί έκδοση 64bit των Windows 10 ή νεότερη έκδοση για να εκτελεστεί.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>Το HandBrake απαιτεί Windows 10 ή νεότερη έκδοση για να εκτελεστεί. Οι εκδόσεις 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 και 8.x) ήταν οι τελευταίες εκδόσεις που υποστήριξαν αυτά τα παλαιότερα λειτουργικά συστήματα.</value>
+    <value>Το Ethos Media Manager απαιτεί Windows 10 ή νεότερη έκδοση για να εκτελεστεί. Οι εκδόσεις 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 και 8.x) ήταν οι τελευταίες εκδόσεις που υποστήριξαν αυτά τα παλαιότερα λειτουργικά συστήματα.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Θέλετε να συνεχίσετε την προσπάθεια προσθήκης των υπολοίπων;</value>
@@ -1140,7 +1140,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Εκκαθάριση αρχείων καταγραφής παλαιότερα των 7 ημερών</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Σχετικά με το HandBrake</value>
+    <value>Σχετικά με το Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Προχωρημένο</value>
@@ -1450,7 +1450,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Ρυθμίσεις εικόνας:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Κλείστε το HandBrake</value>
+    <value>Κλείστε το Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Επανάληψη όλων των εργασιών</value>
@@ -1708,7 +1708,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Χρήση Γλώσσας Συστήματος</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Σχετικά με το HandBrake</value>
+    <value>Σχετικά με το Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -1805,7 +1805,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Γίνεται λήψη…</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>Ο κατάλογος αρχείων καταγραφής του HandBrake έχει διαγραφεί!</value>
+    <value>Ο κατάλογος αρχείων καταγραφής του Ethos Media Manager έχει διαγραφεί!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Σημείωση</value>
@@ -1844,7 +1844,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Εμφάνιση 'Προσθήκη Επιλεγμένου στην ουρά' στη γραμμή εργαλείων</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Η υποστήριξη υλικού κωδικοποιητή είναι προς το παρόν απενεργοποιημένη. Εάν δεν ξεκινήσατε το HandBrake με την επιλογή "--no-hardware", βεβαιωθείτε ότι χρησιμοποιείτε τρέχοντα προγράμματα οδήγησης για όλες τις κάρτες γραφικών σε αυτό το σύστημα.
+    <value>Η υποστήριξη υλικού κωδικοποιητή είναι προς το παρόν απενεργοποιημένη. Εάν δεν ξεκινήσατε το Ethos Media Manager με την επιλογή "--no-hardware", βεβαιωθείτε ότι χρησιμοποιείτε τρέχοντα προγράμματα οδήγησης για όλες τις κάρτες γραφικών σε αυτό το σύστημα.
 
 Αυτό δεν θα επηρεάσει κανέναν από τους κωδικοποιητές λογισμικού.</value>
   </data>
@@ -1936,10 +1936,10 @@ You can drag/drop or enter the text above.</value>
     <value>Note: Not all hardware encoders have extra preferences. All available and supported hardware encoders on this system will be available for selection on the video tab under the video encoder dropdown.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>Το HandBrake εντόπισε πολλά ημιτελή αρχεία ουράς. Αυτά θα προέρχονται από πολλαπλές περιπτώσεις λειτουργίας HandBrake. Θα θέλατε να ανακτήσετε όλες τις ημιτελείς εργασίες;</value>
+    <value>Το Ethos Media Manager εντόπισε πολλά ημιτελή αρχεία ουράς. Αυτά θα προέρχονται από πολλαπλές περιπτώσεις λειτουργίας Ethos Media Manager. Θα θέλατε να ανακτήσετε όλες τις ημιτελείς εργασίες;</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>Το HandBrake εντόπισε ημιτελή στοιχεία στην ουρά από την τελευταία φορά που ξεκίνησε η εφαρμογή. Θα θέλατε να τα ανακτήσετε;</value>
+    <value>Το Ethos Media Manager εντόπισε ημιτελή στοιχεία στην ουρά από την τελευταία φορά που ξεκίνησε η εφαρμογή. Θα θέλατε να τα ανακτήσετε;</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Πιθανή ανάκτηση ουράς</value>
@@ -2152,7 +2152,7 @@ You can drag/drop or enter the text above.</value>
     <value>Το εύρος της θύρας πρέπει να είναι μεταξύ 5000 και 32767</value>
   </data>
   <data name="SourceSelection_UpdateAvailable" xml:space="preserve">
-    <value>Μια νέα έκδοση του HandBrake είναι διαθέσιμη!</value>
+    <value>Μια νέα έκδοση του Ethos Media Manager είναι διαθέσιμη!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
     <value>Copyright (C) 2003-2026 The HandBrake Team</value>
@@ -2217,7 +2217,7 @@ You can drag/drop or enter the text above.</value>
     <value>Επαναφορά ρυθμίσεων</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Είστε βέβαιοι ότι θέλετε να επαναφέρετε το HandBrake στις προεπιλεγμένες ρυθμίσεις;</value>
+    <value>Είστε βέβαιοι ότι θέλετε να επαναφέρετε το Ethos Media Manager στις προεπιλεγμένες ρυθμίσεις;</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Προσαρμοσμένο (Δεν Περιορίζεται)</value>
@@ -2418,7 +2418,7 @@ You can drag/drop or enter the text above.</value>
     <value>Λείπει το αρχείο "hb.dll". Εγκαταστήστε ξανά.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Προειδοποίηση: Πρόκειται για μια έκδοση "Ασφαλούς λειτουργίας" του HandBrake που δεν περιλαμβάνει υποστήριξη για κωδικοποιητές υλικού. Εάν θέλετε υποστήριξη κωδικοποιητή υλικού, πραγματοποιήστε λήψη μιας έκδοσης που δεν είναι "Ασφαλούς Λειτουργίας" από τον ιστότοπο.</value>
+    <value>Προειδοποίηση: Πρόκειται για μια έκδοση "Ασφαλούς λειτουργίας" του Ethos Media Manager που δεν περιλαμβάνει υποστήριξη για κωδικοποιητές υλικού. Εάν θέλετε υποστήριξη κωδικοποιητή υλικού, πραγματοποιήστε λήψη μιας έκδοσης που δεν είναι "Ασφαλούς Λειτουργίας" από τον ιστότοπο.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Μαύρο</value>
@@ -2466,7 +2466,7 @@ You can drag/drop or enter the text above.</value>
     <value>Η προεπιλεγμένη αυτόματη διαδρομή ονόματος δεν ήταν έγκυρη. Το {0} δεν πρέπει να είναι πριν από το {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Θέλετε να επιτρέψετε στο HandBrake να ελέγχει αυτόματα για ενημερώσεις;
+    <value>Θέλετε να επιτρέψετε στο Ethos Media Manager να ελέγχει αυτόματα για ενημερώσεις;
 
 Μπορείτε να αλλάξετε την επιλογή σας ανά πάσα στιγμή αλλάζοντας τις επιλογές στις Προτιμήσεις -&gt; Γενικά -&gt; Έλεγχος για Ενημερώσεις</value>
   </data>
@@ -2532,13 +2532,13 @@ You can drag/drop or enter the text above.</value>
     <value>Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλες τις ενσωματωμένες προεπιλογές;</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Επαναφορά όλων των ενσωματωμένων προεπιλογών στις προεπιλογές του HandBrake:</value>
+    <value>Επαναφορά όλων των ενσωματωμένων προεπιλογών στις προεπιλογές του Ethos Media Manager:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(Δεν θα γίνει επαναφορά των προεπιλογών του χρήστη)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Επαναφέρετε όλες τις ρυθμίσεις του HandBrake στις προεπιλεγμένες ρυθμίσεις:</value>
+    <value>Επαναφέρετε όλες τις ρυθμίσεις του Ethos Media Manager στις προεπιλεγμένες ρυθμίσεις:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Ενσωματωμένες προεπιλογές</value>
@@ -2556,20 +2556,20 @@ You can drag/drop or enter the text above.</value>
     <value>Αδυναμία ανάγνωσης του αρχείου ουράς.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη έκδοση του HandBrake. 
+    <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη έκδοση του Ethos Media Manager. 
 Υποστηρίζονται μόνο αρχεία ουράς από την τρέχουσα έκδοση.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Η κωδικοποίηση στο HandBrake ολοκληρώθηκε!</value>
+    <value>Η κωδικοποίηση στο Ethos Media Manager ολοκληρώθηκε!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Η ουρά στο HandBrake ολοκληρώθηκε!</value>
+    <value>Η ουρά στο Ethos Media Manager ολοκληρώθηκε!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Αυτό θα απενεργοποιήσει επίσης τις επιλογές εμφάνισης ειδοποιήσεων στη γραμμή εργασιών των Windows στην καρτέλα "Όταν τελειώσει". Ενεργοποιήστε την ξανά εάν θέλετε πάλι αυτήν τη δυνατότητα.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Αφαιρέστε το HandBrake από τον πίνακα ελέγχου ειδοποιήσεων των Windows.</value>
+    <value>Αφαιρέστε το Ethos Media Manager από τον πίνακα ελέγχου ειδοποιήσεων των Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Απεγκαταστάθηκε</value>
@@ -2631,22 +2631,22 @@ You can drag/drop or enter the text above.</value>
     <value>Προτιμά τη χρήση πολλαπλών μηχανών πολυμέσων για την επιτάχυνση μιας μεμονωμένης κωδικοποίησης όπου υποστηρίζεται. Απενεργοποιήστε για να επιτρέψετε την εξισορρόπηση φορτίου πολλαπλών παράλληλων κωδικοποιήσεων σε μηχανές πολυμέσων.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ανοίξτε το HandBrake</value>
+    <value>Ανοίξτε το Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Η υποστήριξη κωδικοποίησης υλικού έχει απενεργοποιηθεί καθώς αποτελεί συχνή αιτία προβλημάτων εκκίνησης.
-- Δοκιμάστε να επανεκκινήσετε το HandBrake.
+- Δοκιμάστε να επανεκκινήσετε το Ethos Media Manager.
 - Εάν το πρόβλημα παραμένει, μπορεί να είναι ένα παλιό πρόγραμμα οδήγησης κάρτας γραφικών (ενσωματωμένο ή διακριτό) που προκαλεί το πρόβλημα.
 Η υποστήριξη κωδικοποίησης υλικού μπορεί να ενεργοποιηθεί ξανά στις προτιμήσεις.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>Το HandBrake δεν μπόρεσε να ξεκινήσει.</value>
+    <value>Το Ethos Media Manager δεν μπόρεσε να ξεκινήσει.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Επαναφορά Ασφαλής Λειτουργία</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Επανεκκινήστε το HandBrake.</value>
+    <value>Επανεκκινήστε το Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Εξαγωγή Στατιστικών Δεδομένων Ουράς (csv)</value>
@@ -2960,7 +2960,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Run Script / Executable: </value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+    <value>Ethos Media Manager is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Add Row</value>
@@ -3041,7 +3041,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

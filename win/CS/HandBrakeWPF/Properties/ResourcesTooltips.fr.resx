@@ -306,7 +306,7 @@ Requière l'option 'débit / bitrate'. Lors de la phase d'analyse, des statiques
 VFR n'est pas compatible avec certains lecteurs.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Lorsque HandBrake a terminé la file d'attente ou l'encodage en cours, il effectuera cette action.</value>
+    <value>Lorsque Ethos Media Manager a terminé la file d'attente ou l'encodage en cours, il effectuera cette action.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Parcourir pour sélectionner un nouveau chemin de destination et un nouveau nom de fichier pour votre encodage.</value>
@@ -331,7 +331,7 @@ Remplace tous les paramètres d'encodage. Les paramètres peuvent être ajustés
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Certaines sources peuvent contenir plus d'un clip vidéo, ou une collection de titres. Les sources Blu-ray et DVD ont souvent plusieurs titres.
 
-Si vous connaissez le titre spécifique que vous souhaitez encoder, vous pouvez le saisir ici et HandBrake analysera uniquement ce titre plutôt que tous les titres du fichier source. Sinon, laissez le champ vide.</value>
+Si vous connaissez le titre spécifique que vous souhaitez encoder, vous pouvez le saisir ici et Ethos Media Manager analysera uniquement ce titre plutôt que tous les titres du fichier source. Sinon, laissez le champ vide.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Paramètres de débruitage personnalisés.

@@ -306,7 +306,7 @@ statistiche sò impiegate per fà a scelta di l’allucamentu di u flussu binari
 VFR ùn hè micca cumpatibile cù certi lettori.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Quandu a fila d’attesa o a cudificazione currente hè compia, HandBrake effettuerà st’azzione.</value>
+    <value>Quandu a fila d’attesa o a cudificazione currente hè compia, Ethos Media Manager effettuerà st’azzione.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Navigà per selezziunà un novu chjassu di destinazione è un novu nome di schedariu per a vostra cudificazione.</value>
@@ -331,7 +331,7 @@ VFR ùn hè micca cumpatibile cù certi lettori.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Certe fonti ponu cuntene più d’una video, o una cullezzione di tituli. E fonti Blu-ray è DVD anu aspessu parechji tituli.
 
-S’è vò cunniscite u titulu specificu chì vò vulete cudificà, pudete stampittallu quì è HandBrake analizerà solu stu titulu piuttostu chè tutti i tituli di u schedariu di fonte. Osinnò, lasciate viotu stu campu.</value>
+S’è vò cunniscite u titulu specificu chì vò vulete cudificà, pudete stampittallu quì è Ethos Media Manager analizerà solu stu titulu piuttostu chè tutti i tituli di u schedariu di fonte. Osinnò, lasciate viotu stu campu.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parametri persunalizati di riduzzione di trostu.

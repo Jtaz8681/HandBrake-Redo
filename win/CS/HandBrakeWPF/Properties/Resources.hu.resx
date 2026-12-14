@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Biztos vagy benne?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>A HandBrake már kódol.</value>
+    <value>A Ethos Media Manager már kódol.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>A várólistán vannak olyan feladatok, amelyeknek ugyanaz a célútvonala. Kérjük, válasszon más útvonalat ehhez a feladathoz.
@@ -243,7 +243,7 @@ Az automatikus fájlelnevezési beállításokat az "Eszközök menü -&gt; Beá
     <value>Az Előbeállítás mostantól frissült az aktuális beállításokkal.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>A HandBrake megállapította, hogy a beépített előbeállítások elavultak... Ezek az előbeállítások most frissítve lesznek.
+    <value>A Ethos Media Manager megállapította, hogy a beépített előbeállítások elavultak... Ezek az előbeállítások most frissítve lesznek.
 Az egyéni előbeállítások nem lettek frissítve, így ezeket újra létre kell hoznia törléssel és újbóli hozzáadással.
 A korábbi user_presets.xml fájlról biztonsági másolat készült.</value>
   </data>
@@ -302,7 +302,7 @@ A korábbi user_presets.xml fájlról biztonsági másolat készült.</value>
     <value>Előbeállítás verzió</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Az előbeállítás, amit megpróbál importálni, a HandBrake egy másik verziójából származik. 
+    <value>Az előbeállítás, amit megpróbál importálni, a Ethos Media Manager egy másik verziójából származik. 
  Előfordulhat, hogy nem lehet az összes értéket importálni ebből az előbeállításból. 
 
 Szeretné folytatni?</value>
@@ -311,7 +311,7 @@ Szeretné folytatni?</value>
     <value>Előbeállítás importálása nem lehetséges!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Az előbeállítás nem importálható, mivel úgy tűnik, hogy sérült vagy a HandBrake egy régebbi verziójából származik.</value>
+    <value>Az előbeállítás nem importálható, mivel úgy tűnik, hogy sérült vagy a Ethos Media Manager egy régebbi verziójából származik.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>A sorba állítás előtt először meg kell adnia a kimeneti fájl rendeltetési elérési útvonalát.</value>
@@ -332,7 +332,7 @@ Szeretné folytatni?</value>
     <value>Nem lehet olyan fájlba kódolni, amelynek elérési útja és fájlneve megegyezik a forrásfájléval. Kérjük, frissítse a célfájl nevét, hogy az ne egyezzen meg a forrásfájléval.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Az Ön rendszere megakadályozta, hogy a HandBrake elindítsa a webböngészőt.</value>
+    <value>Az Ön rendszere megakadályozta, hogy a Ethos Media Manager elindítsa a webböngészőt.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>A súgóoldalakat továbbra is elérheti, ha közvetlenül a weboldalra látogat a következő címen: https://handbrake.fr</value>
@@ -341,7 +341,7 @@ Szeretné folytatni?</value>
     <value>Nem sikerült importálni a kiválasztott előbeállítást.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Az előbeállítás lehet, hogy sérült, vagy a HandBrake régebbi verziójából származik, amely nem támogatott. 
+    <value>Az előbeállítás lehet, hogy sérült, vagy a Ethos Media Manager régebbi verziójából származik, amely nem támogatott. 
 A régebbi verziókból származó előbeállításokat újra kell készíteni az aktuális verzióban.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -357,7 +357,7 @@ Foreign Audio Preferred, else First - Ha az idegen hangsáv létezik, akkor az l
     <value>WebM felirat kompatibilitás</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>A WebM a HandBrake-ben csak az égetett feliratokat támogatja.
+    <value>A WebM a Ethos Media Manager-ben csak az égetett feliratokat támogatja.
 
 Meg kell változtatnia a feliratválasztást.
 
@@ -367,12 +367,12 @@ Ha folytatja, a nem égetett feliratok elvesznek.</value>
     <value>Nem található érvényes forrás vagy cím.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>A HandBrake nem fogja tudni kódolni a kiválasztott forrást, mivel nem talált érvényes forrást a kódolandó címekkel. Ennek az alábbi okok valamelyike lehet az oka:
+    <value>A Ethos Media Manager nem fogja tudni kódolni a kiválasztott forrást, mivel nem talált érvényes forrást a kódolandó címekkel. Ennek az alábbi okok valamelyike lehet az oka:
 
 - Az egyes forráscímek időtartama nem éri el a „Beállítások &gt; Speciális” menüpontban a „Minimális cím időtartam” küszöbértéket. 
-- A forrásfájl nem érvényes videofájl, vagy olyan formátumú, amelyet a HandBrake nem támogat.
+- A forrásfájl nem érvényes videofájl, vagy olyan formátumú, amelyet a Ethos Media Manager nem támogat.
 - Lehet, hogy nincs olvasási hozzáférése a fájlhoz, vagy egy másik alkalmazás zárolta a fájlt. 
-- A forrás másolásvédett vagy DRM-et tartalmazhat. Felhívjuk figyelmét, hogy a HandBrake nem támogatja a másolásvédelem eltávolítását.
+- A forrás másolásvédett vagy DRM-et tartalmazhat. Felhívjuk figyelmét, hogy a Ethos Media Manager nem támogatja a másolásvédelem eltávolítását.
 
 A tevékenységi napló további információkat tartalmazhat.</value>
   </data>
@@ -434,7 +434,7 @@ A tevékenységi napló további információkat tartalmazhat.</value>
     <value>A következő '{0}' művelet {1} másodperc múlva fog bekövetkezni.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Ha a probléma továbbra is fennáll, próbálja meg újraindítani a HandBrake-et.</value>
+    <value>Ha a probléma továbbra is fennáll, próbálja meg újraindítani a Ethos Media Manager-et.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Erről a hibáról nem áll rendelkezésre további információ.</value>
@@ -443,7 +443,7 @@ A tevékenységi napló további információkat tartalmazhat.</value>
     <value>Ismeretlen hiba történt.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Jelenleg nincsenek új frissítések.</value>
@@ -516,8 +516,8 @@ Ezzel a művelettel nem törlődnek kódolt fájlok.</value>
     <value>Kódolás: Menet {0} of {1},  {2:00.00}%, FPS: {3:000.0},  Átlag FPS: {4:000.0},  Hátralévő idő: {5},  Eltelt idő: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Jelenleg egy kódolás fut. A HandBrake kilépése leállítja ezt a kódolást.
-Biztosan ki akar lépni a HandBrake-ből?</value>
+    <value>Jelenleg egy kódolás fut. A Ethos Media Manager kilépése leállítja ezt a kódolást.
+Biztosan ki akar lépni a Ethos Media Manager-ből?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Kép előnézete</value>
@@ -553,7 +553,7 @@ Biztosan ki akar lépni a HandBrake-ből?</value>
     <value>Előbeállítások betöltése nem lehetséges.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>A HandBrake nem tudta betölteni az előbeállítások fájlját. Lehet, hogy a HandBrake egy régebbi, nem támogatott verziójából származik, vagy sérült. 
+    <value>A Ethos Media Manager nem tudta betölteni az előbeállítások fájlját. Lehet, hogy a Ethos Media Manager egy régebbi, nem támogatott verziójából származik, vagy sérült. 
 
 A régi előbeállítások fájlját archiváltuk:</value>
   </data>
@@ -564,7 +564,7 @@ A régi előbeállítások fájlját archiváltuk:</value>
     <value>Kevés lemezterület</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Figyelem, kevés a lemezterület. A HandBrake nem tudja befejezni ezt a kódolást, ha elfogy a hely.</value>
+    <value>Figyelem, kevés a lemezterület. A Ethos Media Manager nem tudja befejezni ezt a kódolást, ha elfogy a hely.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>{0} sor érvénytelen. Semmi sem lesz importálva.</value>
@@ -614,14 +614,14 @@ Biztosan importálni szeretné a fejezetneveket?</value>
     <value>A fejezet időtartama nem egyezik a forrás és a bemeneti fájl között</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Hiba történt a vizsgálat leállítása során. Kérjük, indítsa újra a HandBrake-et.</value>
+    <value>Hiba történt a vizsgálat leállítása során. Kérjük, indítsa újra a Ethos Media Manager-et.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>A HandBrake nem tudja frissíteni az előbeállítások fájlját egy új verzióformátumra.
+    <value>A Ethos Media Manager nem tudja frissíteni az előbeállítások fájlját egy új verzióformátumra.
 Az előre beállított fájl archiválásra kerül, és egy újat hoz létre. Újra létre kell hoznia a saját előbeállításait.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Előfordulhat, hogy a módosított beállításokat vissza kell állítani a HandBrake következő indításakor.</value>
+    <value>Előfordulhat, hogy a módosított beállításokat vissza kell állítani a Ethos Media Manager következő indításakor.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Probléma lépett fel a beállítások mentésekor.</value>
@@ -636,7 +636,7 @@ Az előre beállított fájl archiválásra kerül, és egy újat hoz létre. Ú
     <value>Nem lehet betölteni a felhasználói beállítási fájlt: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Úgy tűnik, hogy a felhasználói beállítási fájl elérhetetlen vagy sérült. Előfordulhat, hogy törölnie kell a fájlt, és hagynia kell, hogy a HandBrake hozzon létre egy újat.</value>
+    <value>Úgy tűnik, hogy a felhasználói beállítási fájl elérhetetlen vagy sérült. Előfordulhat, hogy törölnie kell a fájlt, és hagynia kell, hogy a Ethos Media Manager hozzon létre egy újat.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>A kiválasztott kimeneti könyvtár vagy nem létezik, vagy nincs engedélye fájlok írására.</value>
@@ -645,7 +645,7 @@ Az előre beállított fájl archiválásra kerül, és egy újat hoz létre. Ú
     <value>Hozzunk létre egy mappát?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>A mappa, ahová írni próbál, nem létezik. Szeretné, ha a HandBrake létrehozná a következő mappát?
+    <value>A mappa, ahová írni próbál, nem létezik. Szeretné, ha a Ethos Media Manager létrehozná a következő mappát?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -690,22 +690,22 @@ Folytatni szeretné?</value>
     <value>Nem lehet visszaállítani a várólistafájlt.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Lehet, hogy a fájl sérült, vagy a HandBrake régebbi, nem kompatibilis verziójából származik</value>
+    <value>Lehet, hogy a fájl sérült, vagy a Ethos Media Manager régebbi, nem kompatibilis verziójából származik</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>A HandBrake már kódol egy fájlt.</value>
+    <value>A Ethos Media Manager már kódol egy fájlt.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Kérjük, állítsa le az aktuális kódolást. Ha a probléma továbbra is fennáll, indítsa újra a HandBrake-et.</value>
+    <value>Kérjük, állítsa le az aktuális kódolást. Ha a probléma továbbra is fennáll, indítsa újra a Ethos Media Manager-et.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Előnézet ({0}% tényleges méret)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>A HandBrake futtatásához a Windows 10 vagy újabb kiadás 64 bites verziója szükséges.</value>
+    <value>A Ethos Media Manager futtatásához a Windows 10 vagy újabb kiadás 64 bites verziója szükséges.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>A HandBrake futtatásához Windows 10 vagy újabb kiadás szükséges. A 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 és 8.x) verziók voltak az utolsó verziók, amelyek támogatták ezeket a régebbi operációs rendszereket.</value>
+    <value>A Ethos Media Manager futtatásához Windows 10 vagy újabb kiadás szükséges. A 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 és 8.x) verziók voltak az utolsó verziók, amelyek támogatták ezeket a régebbi operációs rendszereket.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Szeretnéd folytatni a többit is?</value>
@@ -1140,7 +1140,7 @@ Tipp: A fájlfelülírási viselkedés a beállításokban szabályozható.</val
     <value>7 napnál régebbi naplófájlok törlése</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrake névjegye</value>
+    <value>Ethos Media Manager névjegye</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Továbbiak</value>
@@ -1438,7 +1438,7 @@ A VLC és az MPC-HC támogatott. Más lejátszók is dolgozhatnak, de nem érvé
     <value>Képbeállítások:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Kilépés a HandBrake-ből</value>
+    <value>Kilépés a Ethos Media Manager-ből</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Minden munka újrakezdése</value>
@@ -1696,7 +1696,7 @@ A VLC és az MPC-HC támogatott. Más lejátszók is dolgozhatnak, de nem érvé
     <value>Használja a rendszer nyelvét</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrake névjegye</value>
+    <value>Ethos Media Manager névjegye</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Vagy dobjon ide egy fájlt, fájlkészletet vagy mappát...</value>
@@ -1789,7 +1789,7 @@ A VLC és az MPC-HC támogatott. Más lejátszók is dolgozhatnak, de nem érvé
     <value>Letöltés...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>A HandBrake naplófájlkönyvtára törölve lett!</value>
+    <value>A Ethos Media Manager naplófájlkönyvtára törölve lett!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Értesítés</value>
@@ -1828,7 +1828,7 @@ A VLC és az MPC-HC támogatott. Más lejátszók is dolgozhatnak, de nem érvé
     <value>A 'Kijelölt hozzáadása a várólistához' megjelenítése az eszköztáron</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>A hardveres kódolás támogatása jelenleg le van tiltva. Ha nem a "--no-hardware" opcióval indította el a HandBrake-et, győződjön meg arról, hogy a rendszer összes grafikus adapteréhez naprakész illesztőprogramokat futtat.
+    <value>A hardveres kódolás támogatása jelenleg le van tiltva. Ha nem a "--no-hardware" opcióval indította el a Ethos Media Manager-et, győződjön meg arról, hogy a rendszer összes grafikus adapteréhez naprakész illesztőprogramokat futtat.
 
 Ez nem érinti a szoftverkódolókat.</value>
   </data>
@@ -1916,10 +1916,10 @@ Húzhatja/dobhatja vagy beírhatja a fenti szöveget.</value>
     <value>Megjegyzés: Nem minden hardveres kódoló rendelkezik extra beállításokkal. A rendszeren elérhető és támogatott összes hardveres kódoló kiválasztható lesz a videó lapon a videokódoló legördülő menüben.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>A HandBrake több befejezetlen várólistafájlt észlelt. Ezek a HandBrake futásának több példányából származnak. Szeretné visszaszerezni az összes befejezetlen feladatot?</value>
+    <value>A Ethos Media Manager több befejezetlen várólistafájlt észlelt. Ezek a Ethos Media Manager futásának több példányából származnak. Szeretné visszaszerezni az összes befejezetlen feladatot?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>A HandBrake befejezetlen elemeket észlelt a várólistán az alkalmazás legutóbbi indításakor. Szeretné ezeket helyreállítani?</value>
+    <value>A Ethos Media Manager befejezetlen elemeket észlelt a várólistán az alkalmazás legutóbbi indításakor. Szeretné ezeket helyreállítani?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Lehetséges a várólista helyreállítása</value>
@@ -2196,7 +2196,7 @@ Kérjük, válasszon egy másik előbeállítást.</value>
     <value>Beállítások visszaállítása</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Biztosan vissza akarja állítani a HandBrake alapértelmezett beállításait?</value>
+    <value>Biztosan vissza akarja állítani a Ethos Media Manager alapértelmezett beállításait?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Egyéni (nem korlátozott)</value>
@@ -2397,7 +2397,7 @@ Kérjük, válasszon egy másik előbeállítást.</value>
     <value>Hiányzó "hb.dll" fájl. Kérjük, telepítse újra.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Figyelmeztetés: Ez a HandBrake "Biztonságos módú" buildje, amely nem támogatja a hardveres kódolókat. Ha szeretné használni a hardveres kódolótámogatást, kérjük, töltsön le egy nem "Biztonságos módú" buildet a weboldalról.</value>
+    <value>Figyelmeztetés: Ez a Ethos Media Manager "Biztonságos módú" buildje, amely nem támogatja a hardveres kódolókat. Ha szeretné használni a hardveres kódolótámogatást, kérjük, töltsön le egy nem "Biztonságos módú" buildet a weboldalról.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Fekete</value>
@@ -2445,7 +2445,7 @@ Kérjük, válasszon egy másik előbeállítást.</value>
     <value>Az alapértelmezett automatikus név elérési útja nem volt érvényes. {0} nem lehet {1} előtt.</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Szeretné engedélyezni, hogy a HandBrake automatikusan ellenőrizze a frissítéseket?
+    <value>Szeretné engedélyezni, hogy a Ethos Media Manager automatikusan ellenőrizze a frissítéseket?
 
 Bármikor megváltoztathatja választását a Beállítások -&gt; Általános -&gt; Frissítések keresése menüpont beállításainak megváltoztatásával</value>
   </data>
@@ -2511,13 +2511,13 @@ Bármikor megváltoztathatja választását a Beállítások -&gt; Általános -
     <value>Biztos, hogy vissza szeretné állítani az összes beépített előbeállítást?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Az összes beépített előbeállítás visszaállítása a HandBrake alapértelmezett értékére:</value>
+    <value>Az összes beépített előbeállítás visszaállítása a Ethos Media Manager alapértelmezett értékére:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(A felhasználói előbeállítások nem kerülnek visszaállításra)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Állítsa vissza az összes HandBrake beállítást az alapértelmezettre:</value>
+    <value>Állítsa vissza az összes Ethos Media Manager beállítást az alapértelmezettre:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Beépített előbeállítások</value>
@@ -2535,20 +2535,20 @@ Bármikor megváltoztathatja választását a Beállítások -&gt; Általános -
     <value>Nem sikerült beolvasni a várólistafájlt.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>A fájl sérült lehet, vagy a HandBrake egy korábbi verziójából származhat. 
+    <value>A fájl sérült lehet, vagy a Ethos Media Manager egy korábbi verziójából származhat. 
 Csak az aktuális verzióból származó várólista fájlok támogatottak.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A HandBrake kódolása kész!</value>
+    <value>A Ethos Media Manager kódolása kész!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A HandBrake várólistája elkészült!</value>
+    <value>A Ethos Media Manager várólistája elkészült!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Ezzel a 'Ha kész' lapon a Windows tálcán megjelenő értesítéseket is letiltja. Kapcsolja be ezeket újra, ha újra aktiválni szeretné ezt a funkciót.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Távolítsa el a HandBrake-et a Windows értesítési vezérlőpultjáról.</value>
+    <value>Távolítsa el a Ethos Media Manager-et a Windows értesítési vezérlőpultjáról.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Eltávolítva</value>
@@ -2608,23 +2608,23 @@ Csak az aktuális verzióból származó várólista fájlok támogatottak.</val
     <value>Több médiamotor használatát részesíti előnyben egyetlen kódolás felgyorsításához, ahol támogatott. Tiltsa le, ha több párhuzamos kódolást szeretne engedélyezni a médiamotorok között.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake megnyitása</value>
+    <value>Ethos Media Manager megnyitása</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>A hardveres kódolás támogatása le van tiltva, mivel ez az indítási problémák gyakori oka.
-- Próbálja meg újraindítani a HandBrake-et. 
+- Próbálja meg újraindítani a Ethos Media Manager-et. 
 - Ha a probléma továbbra is fennáll, előfordulhat, hogy egy elavult (alaplapi vagy különálló) grafikus kártya-illesztőprogram okozza a problémát.
 
 A hardveres kódolás támogatása újra engedélyezhető a beállításokban.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>A HandBrake nem tudott elindulni.</value>
+    <value>A Ethos Media Manager nem tudott elindulni.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Csökkentett mód visszaállítása</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Indítsa újra a HandBrake-et.</value>
+    <value>Indítsa újra a Ethos Media Manager-et.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Várólista statisztikai adatok exportálása (csv)</value>
@@ -2938,7 +2938,7 @@ Több egyidejű kódolás engedélyezéséhez kapcsolja be a "Folyamat elkülön
     <value>Szkript futtatása / Végrehajtható program:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>A HandBrake jelenleg hordozható módban van konfigurálva. A hordozható telepítés frissítéséhez töltse le a legújabb frissítést a webhelyről.</value>
+    <value>A Ethos Media Manager jelenleg hordozható módban van konfigurálva. A hordozható telepítés frissítéséhez töltse le a legújabb frissítést a webhelyről.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Sor hozzáadása</value>
@@ -3019,7 +3019,7 @@ Több egyidejű kódolás engedélyezéséhez kapcsolja be a "Folyamat elkülön
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

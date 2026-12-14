@@ -307,7 +307,7 @@ a bitráta kiosztására vonatkozó döntések meghozatalához.</value>
 A VFR nem kompatibilis egyes lejátszókkal.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Amikor a HandBrake befejezte az aktuális várólistát vagy kódolást, végrehajtja ezt a műveletet.</value>
+    <value>Amikor a Ethos Media Manager befejezte az aktuális várólistát vagy kódolást, végrehajtja ezt a műveletet.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Tallózással válassza ki a kódolás új célelérési útját és fájlnevét.</value>
@@ -332,7 +332,7 @@ A VFR nem kompatibilis egyes lejátszókkal.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Egyes források egynél több videoklipet vagy címek gyűjteményét tartalmazhatják. A Blu-ray és DVD forrásoknak gyakran több címe van.
 
-Ha ismeri a kódolni kívánt címet, beírhatja ide, és a HandBrake csak azt a címet fogja beolvasni, nem pedig a forrásfájl összes címét. Ellenkező esetben hagyja üresen a mezőt.</value>
+Ha ismeri a kódolni kívánt címet, beírhatja ide, és a Ethos Media Manager csak azt a címet fogja beolvasni, nem pedig a forrásfájl összes címét. Ellenkező esetben hagyja üresen a mezőt.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Egyéni zajcsökkentési paraméterek.

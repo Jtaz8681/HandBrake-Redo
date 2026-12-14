@@ -180,7 +180,7 @@ namespace HandBrakeWPF.Instance
             {
                 if (count > 10)
                 {
-                    this.logService.LogMessage("Unable to connect to the HandBrake Worker instance after 10 attempts. Try disabling this option in Tools -> Preferences -> Advanced.", true);
+                    this.logService.LogMessage("Unable to connect to the Ethos Media Manager Worker instance after 10 attempts. Try disabling this option in Tools -> Preferences -> Advanced.", true);
                     if (recordedException != null)
                     {
                         this.logService.LogMessage("Error Information: " + Environment.NewLine, true);

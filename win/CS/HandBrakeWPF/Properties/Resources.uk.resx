@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Ви впевнені?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вже кодує.</value>
+    <value>Ethos Media Manager вже кодує.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>У черзі є завдання з однаковим шляхом призначення. Будь ласка, виберіть інший шлях для цього завдання.
@@ -243,7 +243,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Набір оновлено згідно з вашими поточними налаштуваннями.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake визначив, що ваші вбудовані набори застаріли… Ці набори будуть оновлені.
+    <value>Ethos Media Manager визначив, що ваші вбудовані набори застаріли… Ці набори будуть оновлені.
 Ваші користувацькі набори залишились без змін, тому вам, можливо, доведеться перестворити їх, видаливши та повторно додавши їх. 
 Створено резервну копію попередньої версії файлу user_presets.xml.</value>
   </data>
@@ -302,7 +302,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Версія набору</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Ви намагаєтеся імпортувати набір з іншої версії HandBrake. 
+    <value>Ви намагаєтеся імпортувати набір з іншої версії Ethos Media Manager. 
 Можливо не вдасться імпортувати усі значення з цього набору. 
 
 Хочете продовжити?</value>
@@ -311,7 +311,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Неможливо імпортувати набір!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Неможливо імпортувати набір, схоже він пошкоджений, або зі старішої версії HandBrake.</value>
+    <value>Неможливо імпортувати набір, схоже він пошкоджений, або зі старішої версії Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Перш ніж додати до черги, необхідно встановити шлях призначення для вихідного файлу.</value>
@@ -332,7 +332,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Ви не можете кодувати в файл, що має той самий шлях та ім'я файлу, що і вихідний файл. Оновіть ім'я файлу призначення, щоб воно не збігалось з вихідним файлом.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Ваша система не дозволила HandBrake запустити браузер.</value>
+    <value>Ваша система не дозволила Ethos Media Manager запустити браузер.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Ви все ще можете отримати доступ до сторінок довідки, безпосередньо відвідавши вебсайт за адресою: https://handbrake.fr</value>
@@ -341,7 +341,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Неможливо імпортувати вибраний набір.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Набір може бути пошкоджений, або зі старішої версії HandBrake, а це не підтримується.
+    <value>Набір може бути пошкоджений, або зі старішої версії Ethos Media Manager, а це не підтримується.
 Набори зі старіших версій необхідно створити заново в поточній версії.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -357,7 +357,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Сумісність з субтитрами WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM в HandBrake підтримує лише вбудовані субтитри.
+    <value>WebM в Ethos Media Manager підтримує лише вбудовані субтитри.
 
 Ви повинні змінити свій вибір субтитрів.
 
@@ -367,12 +367,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не знайдено дійсного джерела чи заголовків.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake не зможе кодувати вибране джерело, оскільки не знайдено дійсного джерела із заголовками для кодування. Це може бути пов'язано з однією з наступних причин:
+    <value>Ethos Media Manager не зможе кодувати вибране джерело, оскільки не знайдено дійсного джерела із заголовками для кодування. Це може бути пов'язано з однією з наступних причин:
 
 - Тривалість кожного заголовку джерела менша за порогове значення «Мінімальна тривалість заголовку» у «Параметри &gt; Додатково». 
-- Вхідний файл не є дійсним відеофайлом або має формат, який HandBrake не підтримує.
+- Вхідний файл не є дійсним відеофайлом або має формат, який Ethos Media Manager не підтримує.
 - Можливо, ви не маєте доступу на читання до файлу або інша програма заблокувала файл. 
-- Джерело може бути захищене від копіювання або містити DRM. Зверніть увагу, що HandBrake не підтримує зняття захисту від копіювання.
+- Джерело може бути захищене від копіювання або містити DRM. Зверніть увагу, що Ethos Media Manager не підтримує зняття захисту від копіювання.
 
 Журнал активності може містити додаткову інформацію.</value>
   </data>
@@ -434,7 +434,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Наступна дія '{0}' відбудеться через {1} секунди.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Якщо проблема не зникає, спробуйте перезапустити HandBrake.</value>
+    <value>Якщо проблема не зникає, спробуйте перезапустити Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Додаткової інформації про цю помилку немає.</value>
@@ -443,7 +443,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Сталася невідома помилка.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Наразі немає оновлень.</value>
@@ -516,8 +516,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Кодування: прохід {0} з {1},  {2:00.00}%, FPS: {3:000.0},  середній FPS: {4:000.0},  залишилося часу: {5},  пройшло: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Триває кодування. Вихід з HandBrake зупинить це кодування.
-Дійсно хочете вийти з HandBrake?</value>
+    <value>Триває кодування. Вихід з Ethos Media Manager зупинить це кодування.
+Дійсно хочете вийти з Ethos Media Manager?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Попередній перегляд зображення</value>
@@ -553,7 +553,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не вдалося завантажити набори.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake не вдалося завантажити файл наборів. Можливо, він зі старішої непідтримуваної версії HandBrake, або пошкоджений. 
+    <value>Ethos Media Manager не вдалося завантажити файл наборів. Можливо, він зі старішої непідтримуваної версії Ethos Media Manager, або пошкоджений. 
 
 Ваш старий файл наборів заархівовано у:</value>
   </data>
@@ -564,7 +564,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Бракує місця на диску</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Попередження, у вас мало місця на диску. HandBrake не зможе завершити це кодування, якщо у вас не вистачить місця.</value>
+    <value>Попередження, у вас мало місця на диску. Ethos Media Manager не зможе завершити це кодування, якщо у вас не вистачить місця.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Недійсний рядок {0}. Нічого не буде імпортовано.</value>
@@ -614,14 +614,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Тривалість глав не збігається у джерела та вхідного файлу</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Під час спроби зупинити сканування сталася помилка. Перезапустіть HandBrake.</value>
+    <value>Під час спроби зупинити сканування сталася помилка. Перезапустіть Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake не в змозі оновити файл наборів до формату нової версії.
+    <value>Ethos Media Manager не в змозі оновити файл наборів до формату нової версії.
 Ваш файл наборів буде заархівовано та створено новий. Вам потрібно буде заново створити власні набори.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Будь-які ваші зміни в налаштуваннях можуть бути скинути при наступних запусках HandBrake.</value>
+    <value>Будь-які ваші зміни в налаштуваннях можуть бути скинути при наступних запусках Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Виникла проблема при спробі зберегти налаштування.</value>
@@ -636,7 +636,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не вдається завантажити файл налаштувань користувача: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Здається, файл налаштувань користувача недоступний чи пошкоджений. Можливо, вам доведеться видалити цей файл, щоб HandBrake зміг створити новий.</value>
+    <value>Здається, файл налаштувань користувача недоступний чи пошкоджений. Можливо, вам доведеться видалити цей файл, щоб Ethos Media Manager зміг створити новий.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Вибраний каталог для виводу не існує, або у вас немає дозволу на запис файлів в нього.</value>
@@ -645,7 +645,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Створити папку?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Не існує папки в яку ви намагаєтеся записати. Хочете, щоб HandBrake створив її?
+    <value>Не існує папки в яку ви намагаєтеся записати. Хочете, щоб Ethos Media Manager створив її?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -690,22 +690,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не вдається відновити файл черги.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Файл може бути пошкодженим або зі старішої, несумісної версії HandBrake</value>
+    <value>Файл може бути пошкодженим або зі старішої, несумісної версії Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вже кодує файл.</value>
+    <value>Ethos Media Manager вже кодує файл.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Будь ласка, зупиніть поточне кодування. Якщо проблема не зникає – перезапустіть HandBrake.</value>
+    <value>Будь ласка, зупиніть поточне кодування. Якщо проблема не зникає – перезапустіть Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Попередній перегляд ({0}% фактичного розміру)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>Для роботи HandBrake потрібна 64-розрядна версія Windows 10 або новіша.</value>
+    <value>Для роботи Ethos Media Manager потрібна 64-розрядна версія Windows 10 або новіша.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>Для роботи HandBrake потрібна Windows 10 або новіша версія. Версії 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 і 8.x) були останніми версіями, що підтримували ці старіші операційні системи.</value>
+    <value>Для роботи Ethos Media Manager потрібна Windows 10 або новіша версія. Версії 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 і 8.x) були останніми версіями, що підтримували ці старіші операційні системи.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Хочете спробувати додати решту?</value>
@@ -1140,7 +1140,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Очищувати файли журналу старші за 7 днів</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Про HandBrake</value>
+    <value>Про Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Додатково</value>
@@ -1438,7 +1438,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Параметри зображення:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Закрити HandBrake</value>
+    <value>Закрити Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Повторіть усі завдання</value>
@@ -1696,7 +1696,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Системна мова</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Про HandBrake</value>
+    <value>Про Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Або перетягніть сюди файл, групу файлів чи папку…</value>
@@ -1789,7 +1789,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Завантаження…</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>Каталог файлів журналу HandBrake очищений!</value>
+    <value>Каталог файлів журналу Ethos Media Manager очищений!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Повідомлення</value>
@@ -1828,7 +1828,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Показувати «Додати вибране до черги» на панелі інструментів</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Підтримка апаратного кодування відключена. Якщо ви не запускали HandBrake з опцією "--no-hardware", будь ласка, переконайтесь, що ви використовуєте оновлені драйвери для всіх графічних адаптерів у цій системі.
+    <value>Підтримка апаратного кодування відключена. Якщо ви не запускали Ethos Media Manager з опцією "--no-hardware", будь ласка, переконайтесь, що ви використовуєте оновлені драйвери для всіх графічних адаптерів у цій системі.
 
 Це не вплине на жоден із програмних кодувальників.</value>
   </data>
@@ -1916,10 +1916,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Примітка: Не всі апаратні кодеки мають додаткові налаштування. Усі доступні та підтримувані апаратні кодеки у цій системі будуть доступні для вибору на вкладці «Відео» у випадаючому списку «Відеокодер».</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake виявив декілька незавершених файлів черги. Вони з декількох запущених екземплярів HandBrake. Хочете відновити всі незакінчені завдання?</value>
+    <value>Ethos Media Manager виявив декілька незавершених файлів черги. Вони з декількох запущених екземплярів Ethos Media Manager. Хочете відновити всі незакінчені завдання?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake виявив незавершені елементи в черзі з останнього запуску програми. Хочете їх відновити?</value>
+    <value>Ethos Media Manager виявив незавершені елементи в черзі з останнього запуску програми. Хочете їх відновити?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Можливе відновлення черги</value>
@@ -2196,7 +2196,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Скинути налаштування</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Дійсно хочете скинути налаштування HandBrake до стандартних?</value>
+    <value>Дійсно хочете скинути налаштування Ethos Media Manager до стандартних?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Спеціальне (без обмежень)</value>
@@ -2397,7 +2397,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Відсутній файл "hb.dll". Будь ласка, перевстановіть програму.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Попередження: зверніть увагу, що це збірка HandBrake у "Безпечному режимі", яка не включає підтримку апаратних кодувальників. Якщо ви хочете скористатися підтримкою апаратного кодувальника, завантажте з вебсайту звичайну збірку.</value>
+    <value>Попередження: зверніть увагу, що це збірка Ethos Media Manager у "Безпечному режимі", яка не включає підтримку апаратних кодувальників. Якщо ви хочете скористатися підтримкою апаратного кодувальника, завантажте з вебсайту звичайну збірку.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Чорний</value>
@@ -2445,7 +2445,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Шлях до автоматичного імені за замовчуванням був недійсним. {0} не повинно бути перед {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Ви хочете дозволити HandBrake автоматично перевіряти наявність оновлень?
+    <value>Ви хочете дозволити Ethos Media Manager автоматично перевіряти наявність оновлень?
 
 Ви можете змінити свій вибір у будь-який час, змінивши параметри в Налаштування -&gt; Загальні -&gt; Шукати оновлення</value>
   </data>
@@ -2511,13 +2511,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Ви впевнені, що хочете скинути всі вбудовані набори?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Скинути всі вбудовані набори HandBrake до стандартних:</value>
+    <value>Скинути всі вбудовані набори Ethos Media Manager до стандартних:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(Користувацькі набори не буде скинуто)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Скинути всі налаштування HandBrake до стандартних:</value>
+    <value>Скинути всі налаштування Ethos Media Manager до стандартних:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Вбудовані набори</value>
@@ -2535,20 +2535,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не вдалося прочитати файл черги.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Файл може бути пошкодженим або з старішої версії HandBrake. 
+    <value>Файл може бути пошкодженим або з старішої версії Ethos Media Manager. 
 Підтримуються лише файли черги з поточної версії.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Ваше кодування HandBrake готове!</value>
+    <value>Ваше кодування Ethos Media Manager готове!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Ваша черга на HandBrake завершена!</value>
+    <value>Ваша черга на Ethos Media Manager завершена!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Це також вимкне опції показу сповіщень на панелі завдань на вкладці "Після завершення". Увімкніть знову, якщо ви хочете знову активувати цю функцію.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Видалити HandBrake з панелі керування сповіщеннями Windows.</value>
+    <value>Видалити Ethos Media Manager з панелі керування сповіщеннями Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Видалено</value>
@@ -2608,23 +2608,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Надає перевагу використанню декількох медіа-рушіїв для пришвидшення одного кодування, якщо це підтримується. Вимкніть, щоб дозволити розподілення навантаження між кількома паралельними кодуваннями на різних медіа-рушіях.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Відкрити HandBrake</value>
+    <value>Відкрити Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Підтримка апаратного кодування була вимкнена, оскільки це поширена причина проблем із запуском.
-- Спробуйте перезапустити HandBrake. 
+- Спробуйте перезапустити Ethos Media Manager. 
 - Якщо проблема не зникне, можливо, причиною є застарілий драйвер відеокарти (вбудованої або дискретної).
 
 Підтримку апаратного кодування можна увімкнути у налаштуваннях.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake не зміг запуститися.</value>
+    <value>Ethos Media Manager не зміг запуститися.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Скидання безпечного режиму</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Будь ласка, перезавантажте HandBrake.</value>
+    <value>Будь ласка, перезавантажте Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Експорт даних статистики черги (csv)</value>
@@ -2938,7 +2938,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Запустити скрипт / виконуваний файл: </value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+    <value>Ethos Media Manager is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Add Row</value>
@@ -3019,7 +3019,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

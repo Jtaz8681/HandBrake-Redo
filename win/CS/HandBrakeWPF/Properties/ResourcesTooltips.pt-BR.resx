@@ -306,7 +306,7 @@ para tomar decisões sobre a alocação da taxa de bits.</value>
 O VFR não é compatível com alguns players.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Quando o HandBrake terminar a fila ou codificação atual, ele executará esta opção.</value>
+    <value>Quando o Ethos Media Manager terminar a fila ou codificação atual, ele executará esta opção.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Navegue para selecionar um novo caminho de destino e nome de arquivo para sua conversão.</value>
@@ -331,7 +331,7 @@ O VFR não é compatível com alguns players.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Algumas fontes podem conter mais de um clipe de vídeo ou uma coleção de títulos. As fontes de Blu-ray e DVD geralmente têm vários títulos.
 
-Se você souber o título específico que deseja converter, poderá inseri-lo aqui e o HandBrake digitalizará somente esse título em vez de todos os títulos no arquivo de origem. Caso contrário, deixe o campo em branco.</value>
+Se você souber o título específico que deseja converter, poderá inseri-lo aqui e o Ethos Media Manager digitalizará somente esse título em vez de todos os títulos no arquivo de origem. Caso contrário, deixe o campo em branco.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parâmetros personalizados de Denoise.

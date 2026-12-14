@@ -302,7 +302,7 @@ or to the left to increase encoding speed at the expense of compression efficien
 Переменная частота кадров несовместима с некоторыми проигрывателями.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Когда HandBrake закончит выполнять задания из текущей очереди,
+    <value>Когда Ethos Media Manager закончит выполнять задания из текущей очереди,
 он выполнит указанное действие.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
@@ -328,7 +328,7 @@ or to the left to increase encoding speed at the expense of compression efficien
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Некоторые источники могут содержать более одного видеоклипа или набор титров. Источники Blu-ray и DVD часто содержат несколько титров.
 
-Если вы знаете конкретные титры, которые хотите закодировать, вы можете ввести их здесь, и HandBrake будет сканировать только их вместо всех остальных титров в исходном файле. В противном случае оставьте поле пустым.</value>
+Если вы знаете конкретные титры, которые хотите закодировать, вы можете ввести их здесь, и Ethos Media Manager будет сканировать только их вместо всех остальных титров в исходном файле. В противном случае оставьте поле пустым.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Пользовательские параметры Шумодава.

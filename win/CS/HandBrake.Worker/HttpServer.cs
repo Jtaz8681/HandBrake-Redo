@@ -37,7 +37,7 @@ namespace HandBrake.Worker
             }
             catch (Exception e)
             {
-                ConsoleOutput.WriteLine("HandBrake Worker: Failed to Initialise: " + Environment.NewLine + e, ConsoleColor.Red);
+                ConsoleOutput.WriteLine("Ethos Media Manager Worker: Failed to Initialise: " + Environment.NewLine + e, ConsoleColor.Red);
             }
         }
 
@@ -127,7 +127,7 @@ namespace HandBrake.Worker
 
             if (!tokenService.IsTokenSet())
             {
-                ConsoleOutput.WriteLine("HandBrake Worker: Token has not been initialised. API Access is limited!", ConsoleColor.Red);
+                ConsoleOutput.WriteLine("Ethos Media Manager Worker: Token has not been initialised. API Access is limited!", ConsoleColor.Red);
                 Console.WriteLine(Environment.NewLine);
                 ConsoleOutput.WriteLine("API Information: ", ConsoleColor.Cyan);
                 Console.WriteLine("All calls require a 'token' in the HTTP header ");
@@ -194,9 +194,9 @@ namespace HandBrake.Worker
 
                 if (path == string.Empty)
                 {
-                    string rstr = string.Format("HandBrake Worker {0}{0}"
+                    string rstr = string.Format("Ethos Media Manager Worker {0}{0}"
                                                 + "This worker runs on localhost loopback only and is not accessible to the wider network.{0}"
-                                                + "\r\nThis feature allows processing of HandBrake jobs on a background process.{0}"
+                                                + "\r\nThis feature allows processing of Ethos Media Manager jobs on a background process.{0}"
                                                 + "\r\nThis can be enabled and disabled in \"Tools Menu -> Preferences -> Advanced -> Process Isolation\".{0}",
                         Environment.NewLine);
 
@@ -212,7 +212,7 @@ namespace HandBrake.Worker
 
                 if (!path.Equals("Version") && !tokenService.IsAuthenticated(token))
                 {
-                    string rstr = string.Format("HandBrake Worker: Access Denied to '/{0}'. The token provided in the HTTP header was not valid.", path);
+                    string rstr = string.Format("Ethos Media Manager Worker: Access Denied to '/{0}'. The token provided in the HTTP header was not valid.", path);
                     ConsoleOutput.WriteLine(rstr, ConsoleColor.Red, true);
                     byte[] buf = Encoding.UTF8.GetBytes(rstr);
                     context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
@@ -236,7 +236,7 @@ namespace HandBrake.Worker
                 }
                 else
                 {
-                    string rstr = "HandBrake Worker: The API endpoint is unknown.";
+                    string rstr = "Ethos Media Manager Worker: The API endpoint is unknown.";
                     byte[] buf = Encoding.UTF8.GetBytes(rstr);
                     context.Response.ContentLength64 = buf.Length;
                     context.Response.OutputStream.Write(buf, 0, buf.Length);

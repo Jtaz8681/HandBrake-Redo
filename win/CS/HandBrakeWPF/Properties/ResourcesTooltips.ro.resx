@@ -307,7 +307,7 @@ pentru a lua decizii privind alocarea ratei de biți.</value>
 VFR nu este compatibil cu anumite playere.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Când HandBrake a terminat coada curentă sau codarea, va efectua această acțiune.</value>
+    <value>Când Ethos Media Manager a terminat coada curentă sau codarea, va efectua această acțiune.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Răsfoiește ca să selectezi o cale nouă de destinație și un nume de fișier pentru codare.</value>
@@ -332,7 +332,7 @@ Suprascrie toate setările de codare. Setările pot fi ajustate suplimentar dup�
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Unele surse pot conține mai multe videoclipuri sau o colecție de titluri. Sursele Blu-ray și DVD au adesea mai multe titluri.
 
-Dacă știi titlul specific pe care vrei să îl codezi, îl poți introduce aici, iar HandBrake va scana doar acel titlu, nu fiecare titlu din fișierul sursă. În caz contrar, lasă câmpul necompletat.</value>
+Dacă știi titlul specific pe care vrei să îl codezi, îl poți introduce aici, iar Ethos Media Manager va scana doar acel titlu, nu fiecare titlu din fișierul sursă. În caz contrar, lasă câmpul necompletat.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parametri de reducere a zgomotului personalizați.

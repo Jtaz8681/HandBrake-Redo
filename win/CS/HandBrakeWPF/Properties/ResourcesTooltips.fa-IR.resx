@@ -309,7 +309,7 @@ to make bitrate allocation decisions.</value>
 VFR is not compatible with some players.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>When HandBrake has finished the current queue or encode it will perform this action.</value>
+    <value>When Ethos Media Manager has finished the current queue or encode it will perform this action.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Browse to select a new destination path and file name for your encode.</value>
@@ -334,7 +334,7 @@ VFR is not compatible with some players.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Some Sources may contain more than one video clip, or a collection of Titles. Blu-ray and DVD Sources often have multiple Titles.
 
-If you know the specific title you wish to encode you can enter it here and HandBrake will scan only that title rather than every title in the source file. Otherwise, leave the field blank.</value>
+If you know the specific title you wish to encode you can enter it here and Ethos Media Manager will scan only that title rather than every title in the source file. Otherwise, leave the field blank.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Custom Denoise parameters.

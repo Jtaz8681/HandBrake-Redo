@@ -94,7 +94,7 @@ namespace HandBrakeWPF.Utilities
                 }
             }
            
-            logHeader.AppendLine(string.Format("HandBrake {0}", HandBrakeVersionHelper.GetVersion()));
+            logHeader.AppendLine(string.Format("Ethos Media Manager {0}", HandBrakeVersionHelper.GetVersion()));
             logHeader.AppendLine(string.Format("OS: {0}", Environment.OSVersion));
             logHeader.AppendLine(string.Format("CPU: {0}", SystemInfo.GetCpu));
             logHeader.AppendLine(string.Format("Ram: {0} MB, ", SystemInfo.TotalPhysicalMemory));

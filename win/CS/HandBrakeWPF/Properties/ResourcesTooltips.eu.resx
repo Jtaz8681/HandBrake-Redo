@@ -306,7 +306,7 @@ bitratea esleitzeko erabakiak hartzeko.</value>
 Hau ez da erreproduktore batzuekin bateragarria.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>HandBrake-ek uneko kodetzea edo ilara amaitzen duenean ekintza hau egingo du.</value>
+    <value>Ethos Media Manager-ek uneko kodetzea edo ilara amaitzen duenean ekintza hau egingo du.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Arakatu helmuga eta izen berri bat hautatzeko fitxategiarentzat.</value>
@@ -331,7 +331,7 @@ Kodetzearen ezarpen guztiak gainidazten ditu. Ezarpenak gehiago doitu daitezke a
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Iturburu batzuek bideo fitxategi bat baino gehiago edo izenburu bilduma bat izan dezakete. Blu-ray eta DVDek askotan izenburu ugari dituzte.
 
-Kodetu nahi duzun izenburu espezifikoa ezagutzen baduzu, hemen sar dezakezu eta HandBrake-ek izenburu hori bakarrik eskaneatuko du. Bestela, utzi eremua hutsik.</value>
+Kodetu nahi duzun izenburu espezifikoa ezagutzen baduzu, hemen sar dezakezu eta Ethos Media Manager-ek izenburu hori bakarrik eskaneatuko du. Bestela, utzi eremua hutsik.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Denoise parametroak pertsonalizatu.

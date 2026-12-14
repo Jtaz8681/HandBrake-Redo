@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, SUA.</
     <value>Ești sigur(ă)?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake codifică deja.</value>
+    <value>Ethos Media Manager codifică deja.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Există sarcini în coadă cu aceeași cale de destinație. Te rugăm să alegi o cale diferită pentru această sarcină.
@@ -243,7 +243,7 @@ S-ar putea să vrei să configurezi opțiunile de denumire automată a fișierel
     <value>Presetarea a fost acum actualizată cu setările tale actuale.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake a constatat că presetările încorporate sunt învechite... Aceste presetări vor fi acum actualizate.
+    <value>Ethos Media Manager a constatat că presetările încorporate sunt învechite... Aceste presetări vor fi acum actualizate.
 Presetările personalizate nu au fost actualizate, așa că este posibil să fie nevoie să le recreezi ștergându-le și adăugându-le din nou.
 La fișierul user_presets.xml anterior a fost făcut un backup (o copie de rezervă).</value>
   </data>
@@ -302,7 +302,7 @@ La fișierul user_presets.xml anterior a fost făcut un backup (o copie de rezer
     <value>Versiunea presetării</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Presetarea pe care încerci să o importi este dintr-o altă versiune de HandBrake.
+    <value>Presetarea pe care încerci să o importi este dintr-o altă versiune de Ethos Media Manager.
 S-ar putea să nu fie posibilă importarea tuturor valorilor din această presetare.
 Vrei să continui?</value>
   </data>
@@ -310,7 +310,7 @@ Vrei să continui?</value>
     <value>Nu s-a putut importa presetarea!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Nu se poate importa presetarea deoarece pare să fie coruptă sau provine dintr-o versiune mai veche de HandBrake.</value>
+    <value>Nu se poate importa presetarea deoarece pare să fie coruptă sau provine dintr-o versiune mai veche de Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Mai întâi trebuie să setezi calea de destinație pentru fișierul de ieșire înainte să-l adaugi în coadă.</value>
@@ -331,7 +331,7 @@ Vrei să continui?</value>
     <value>Nu poți coda într-un fișier cu aceeași cale și nume de fișier ca fișierul sursă. Te rugăm să actualizezi numele fișierului destinație astfel încât să nu corespundă cu fișierul sursă.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Sistemul tău a împiedicat HandBrake să lanseze un browser web.</value>
+    <value>Sistemul tău a împiedicat Ethos Media Manager să lanseze un browser web.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Poți accesa în continuare paginile de ajutor vizitând direct site-ul web la adresa: https://handbrake.fr</value>
@@ -340,7 +340,7 @@ Vrei să continui?</value>
     <value>Nu se poate importa presetarea selectată.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Presetarea poate fi coruptă sau provine de la o versiune mai veche de HandBrake, care nu este acceptată.
+    <value>Presetarea poate fi coruptă sau provine de la o versiune mai veche de Ethos Media Manager, care nu este acceptată.
 Presetările din versiunile mai vechi trebuie recreate în versiunea actuală.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -356,7 +356,7 @@ Pista audio străină preferată, altfel prima - Dacă pista audio străină exi
     <value>Compatibilitatea subtitrărilor WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM în HandBrake acceptă doar subtitrările inscripționate pe un disc.
+    <value>WebM în Ethos Media Manager acceptă doar subtitrările inscripționate pe un disc.
 
 Ar trebui să modifici selecțiile de subtitrări.
 
@@ -366,12 +366,12 @@ Dacă continui, subtitrările neinscripționate pe disc se vor pierde.</value>
     <value>Nu s-au găsit surse sau titluri valide.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake nu va putea coda sursa selectată pentru că nu a găsită o sursă validă cu titluri de codat. Acest lucru se poate datora unuia dintre următoarele motive:
+    <value>Ethos Media Manager nu va putea coda sursa selectată pentru că nu a găsită o sursă validă cu titluri de codat. Acest lucru se poate datora unuia dintre următoarele motive:
 
 - Durata fiecărui titlu sursă este sub opțiunea prag „Durata minimă a titlului” din „Preferințe &gt; Avansat”.
-- Fișierul sursă nu este un fișier video valid sau este într-un format pe care HandBrake nu îl acceptă.
+- Fișierul sursă nu este un fișier video valid sau este într-un format pe care Ethos Media Manager nu îl acceptă.
 - Este posibil să nu ai acces de citire la fișier sau o altă aplicație să aibă un blocaj asupra fișierului.
-- Sursa poate fi protejată împotriva copierii sau poate include DRM. Te rugăm să reții că HandBrake nu acceptă eliminarea protecțiilor împotriva copierii.
+- Sursa poate fi protejată împotriva copierii sau poate include DRM. Te rugăm să reții că Ethos Media Manager nu acceptă eliminarea protecțiilor împotriva copierii.
 
 Jurnalul de activități poate conține informații suplimentare.</value>
   </data>
@@ -433,7 +433,7 @@ Jurnalul de activități poate conține informații suplimentare.</value>
     <value>Următoarea acțiune „{0}” va avea loc în {1} (de) secunde.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Dacă problema persistă, încercă să repornești HandBrake.</value>
+    <value>Dacă problema persistă, încercă să repornești Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Nu există alte informații disponibile despre această eroare.</value>
@@ -442,7 +442,7 @@ Jurnalul de activități poate conține informații suplimentare.</value>
     <value>A apărut o eroare necunoscută.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} este acum disponibil! Te rugăm să verifici site-ul web pentru notele de lansare.</value>
+    <value>Ethos Media Manager {0} este acum disponibil! Te rugăm să verifici site-ul web pentru notele de lansare.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Nu există actualizări noi în acest moment.</value>
@@ -515,8 +515,8 @@ Niciun fișier codat nu va fi șters cu această operațiune.</value>
     <value>Codificare: Fișierul {0} din {1}, {2:00.00}%, FPS: {3:000.0}, Numărul mediu de FPS-uri: {4:000.0}, Timpul rămas: {5}, Timpul scurs: {6:z\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>O codare rulează în prezent. Ieșirea din HandBrake va opri această codare.
-Ești sigur(ă) că dorești să ieși din HandBrake?</value>
+    <value>O codare rulează în prezent. Ieșirea din Ethos Media Manager va opri această codare.
+Ești sigur(ă) că dorești să ieși din Ethos Media Manager?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Previzualizează imaginea</value>
@@ -552,7 +552,7 @@ Ești sigur(ă) că dorești să ieși din HandBrake?</value>
     <value>Nu se pot încărca presetările.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake nu a putut încărca fișierul presetărilor. Este posibil să provină dintr-o versiune mai veche, neacceptată de HandBrake sau să fie corupt.
+    <value>Ethos Media Manager nu a putut încărca fișierul presetărilor. Este posibil să provină dintr-o versiune mai veche, neacceptată de Ethos Media Manager sau să fie corupt.
 
 Fișierul presetărilor vechi a fost arhivat în:</value>
   </data>
@@ -563,7 +563,7 @@ Fișierul presetărilor vechi a fost arhivat în:</value>
     <value>Spațiu redus pe disc</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Atenție, spațiul pe discul tău e insuficient. HandBrake nu va putea finaliza această codare dacă rămâi fără spațiu.</value>
+    <value>Atenție, spațiul pe discul tău e insuficient. Ethos Media Manager nu va putea finaliza această codare dacă rămâi fără spațiu.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Linia {0} este nevalidă. Nu se va importa nimic.</value>
@@ -613,14 +613,14 @@ Ești sigur(ă) că vrei să imporți numele capitolelor?</value>
     <value>Durata capitolului nu se potrivește între fișierul sursă și cel de intrare</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>A apărut o eroare la încercarea de oprire a scanării. Te rugăm să repornești HandBrake.</value>
+    <value>A apărut o eroare la încercarea de oprire a scanării. Te rugăm să repornești Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake nu poate actualiza fișierul presetărilor la un format nou.
+    <value>Ethos Media Manager nu poate actualiza fișierul presetărilor la un format nou.
 Fișierul presetat va fi arhivat și va fi creat unul nou. Va trebui să îți recreezi propriile presetări.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Orice setări pe care le-ai modificat ar putea necesita resetare data viitoare când se lansează HandBrake.</value>
+    <value>Orice setări pe care le-ai modificat ar putea necesita resetare data viitoare când se lansează Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>A apărut o problemă când s-a încercat salvarea preferințelor tale.</value>
@@ -635,7 +635,7 @@ Fișierul presetat va fi arhivat și va fi creat unul nou. Va trebui să îți r
     <value>Nu s-a putut încărca fișierul de setări al utilizatorului: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Fișierul tău de setări al utilizatorului pare a fi inaccesibil sau corupt. Este posibil să fie nevoie să ștergi fișierul și să lași HandBrake să genereze unul nou.</value>
+    <value>Fișierul tău de setări al utilizatorului pare a fi inaccesibil sau corupt. Este posibil să fie nevoie să ștergi fișierul și să lași Ethos Media Manager să genereze unul nou.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Directorul de ieșire pe care l-ai ales fie nu există, fie nu ai permisiuni de scriere a fișierelor în el.</value>
@@ -644,7 +644,7 @@ Fișierul presetat va fi arhivat și va fi creat unul nou. Va trebui să îți r
     <value>Creezi folderul (dosarul)?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Folderul (Dosarul) în care încerci să scrii nu există. Vrei ca HandBrake să creeze următorul folder (dosar)?
+    <value>Folderul (Dosarul) în care încerci să scrii nu există. Vrei ca Ethos Media Manager să creeze următorul folder (dosar)?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -689,22 +689,22 @@ Vrei să continui?</value>
     <value>Nu se poate restaura fișierul din coadă.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Fișierul poate fi corupt sau provine dintr-o versiune mai veche și incompatibilă de HandBrake.</value>
+    <value>Fișierul poate fi corupt sau provine dintr-o versiune mai veche și incompatibilă de Ethos Media Manager.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake codifică deja un fișier.</value>
+    <value>Ethos Media Manager codifică deja un fișier.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Te rugăm să oprești codarea actuală. Dacă problema persistă, te rugăm să repornești HandBrake.</value>
+    <value>Te rugăm să oprești codarea actuală. Dacă problema persistă, te rugăm să repornești Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Previzualizare ({0}% din dimensiunea actuală)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake necesită o versiune pe 64 de biți de Windows 10 sau o versiune ulterioară pentru a rula.</value>
+    <value>Ethos Media Manager necesită o versiune pe 64 de biți de Windows 10 sau o versiune ulterioară pentru a rula.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake necesită Windows 10 sau o versiune ulterioară pentru a funcționa. Versiunile 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 și 8.x) au fost ultimele versiuni care au fost compatibile cu aceste sisteme de operare mai vechi.</value>
+    <value>Ethos Media Manager necesită Windows 10 sau o versiune ulterioară pentru a funcționa. Versiunile 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 și 8.x) au fost ultimele versiuni care au fost compatibile cu aceste sisteme de operare mai vechi.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Vrei să continui încercarea de a adăuga restul?</value>
@@ -1139,7 +1139,7 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Șterge fișierele jurnal mai vechi de 7 zile</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Despre HandBrake</value>
+    <value>Despre Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avansate</value>
@@ -1437,7 +1437,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Setări pentru imagine:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Ieși din HandBrake</value>
+    <value>Ieși din Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reîncearcă toate sarcinile</value>
@@ -1695,7 +1695,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Folosește limba sistemului</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Despre HandBrake</value>
+    <value>Despre Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Sau plasează un fișier, un set de fișiere sau un folder (un dosar) aici ...</value>
@@ -1788,7 +1788,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Se descarcă...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>Directorul fișierelor jurnal din HandBrake a fost șters!</value>
+    <value>Directorul fișierelor jurnal din Ethos Media Manager a fost șters!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Notificare</value>
@@ -1827,7 +1827,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Afișează „Adaugă selecția în coadă” în bara de instrumente  (în bara de unelte)</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>Suportul pentru codarea hardware este dezactivat în prezent. Dacă nu ai pornit HandBrake cu opțiunea „--no-hardware”, te rugăm să te asiguri că folosești drivere actualizate pentru toate adaptoarele grafice din acest sistem.
+    <value>Suportul pentru codarea hardware este dezactivat în prezent. Dacă nu ai pornit Ethos Media Manager cu opțiunea „--no-hardware”, te rugăm să te asiguri că folosești drivere actualizate pentru toate adaptoarele grafice din acest sistem.
 
 Acest lucru nu va afecta niciunul dintre codoarele software.</value>
   </data>
@@ -1915,10 +1915,10 @@ Poți glisa/elibera sau introduce textul de mai sus.</value>
     <value>Notă: Nu toate codoarele hardware au preferințe suplimentare. Toate codoarele hardware disponibile și acceptate pe acest sistem vor fi disponibile pentru selectare în fila video din meniul derulant al codorului video.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake a detectat mai multe fișiere de coadă neterminate. Acestea vor proveni din mai multe instanțe ale rulării HandBrake. Dorești să recuperezi toate sarcinile neterminate?</value>
+    <value>Ethos Media Manager a detectat mai multe fișiere de coadă neterminate. Acestea vor proveni din mai multe instanțe ale rulării Ethos Media Manager. Dorești să recuperezi toate sarcinile neterminate?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake a detectat elemente neterminate în coadă de la ultima lansare a aplicației. Dorești să le recuperezi?</value>
+    <value>Ethos Media Manager a detectat elemente neterminate în coadă de la ultima lansare a aplicației. Dorești să le recuperezi?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Recuperarea cozii e posibilă</value>
@@ -2195,7 +2195,7 @@ Te rugăm să alegi o altă presetare.</value>
     <value>Resetează setările</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Ești sigur(ă) că dorești să resetezi HandBrake la setările implicite?</value>
+    <value>Ești sigur(ă) că dorești să resetezi Ethos Media Manager la setările implicite?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Personalizat (nelimitat)</value>
@@ -2396,7 +2396,7 @@ Te rugăm să alegi o altă presetare.</value>
     <value>Lipsește fișierul „hb.dll”. Te rugăm să îl reinstalezi.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Atenție: Reține că aceasta este o versiune de tip „Modul sigur” a HandBrake care nu include suport pentru codoare hardware. Dacă dorești să utilizezi suportul pentru codoare hardware, te rugăm să descarci o versiune care nu e de tip „Modul sigur” de pe site.</value>
+    <value>Atenție: Reține că aceasta este o versiune de tip „Modul sigur” a Ethos Media Manager care nu include suport pentru codoare hardware. Dacă dorești să utilizezi suportul pentru codoare hardware, te rugăm să descarci o versiune care nu e de tip „Modul sigur” de pe site.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Negru</value>
@@ -2444,7 +2444,7 @@ Te rugăm să alegi o altă presetare.</value>
     <value>Calea implicită pentru numele automat nu a fost validă. {0} nu trebuie să fie înainte de {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Vrei să-i permiți aplicației HandBrake să verifice automat actualizările?
+    <value>Vrei să-i permiți aplicației Ethos Media Manager să verifice automat actualizările?
 
 Îți poți schimba alegerea oricând, modificând opțiunile din Preferințe -&gt; General -&gt; Verifică actualizările</value>
   </data>
@@ -2510,13 +2510,13 @@ Te rugăm să alegi o altă presetare.</value>
     <value>Ești sigur(ă) că vrei să resetezi toate presetările încorporate?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Resetează toate presetările încorporate la valorile implicite HandBrake:</value>
+    <value>Resetează toate presetările încorporate la valorile implicite Ethos Media Manager:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(Presetările utilizatorului nu vor fi resetate)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Resetează toate setările HandBrake la valorile implicite:</value>
+    <value>Resetează toate setările Ethos Media Manager la valorile implicite:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Presetări încorporate</value>
@@ -2534,20 +2534,20 @@ Te rugăm să alegi o altă presetare.</value>
     <value>Nu se poate citi fișierul de coadă.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Fișierul poate fi corupt sau poate proveni de la o versiune anterioară de HandBrake.
+    <value>Fișierul poate fi corupt sau poate proveni de la o versiune anterioară de Ethos Media Manager.
 Sunt acceptate doar fișierele de coadă din versiunea curentă.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Codarea ta făcută de HandBrake e gata!</value>
+    <value>Codarea ta făcută de Ethos Media Manager e gata!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Coada ta din HandBrake e gata!</value>
+    <value>Coada ta din Ethos Media Manager e gata!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Aceasta va dezactiva și opțiunile de afișare a notificărilor din bara de activități Windows din fila „Când ai terminat”. Reactivează-le dacă dorești să reactivezi această funcție.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Elimină HandBrake din panoul de control al notificărilor Windows.</value>
+    <value>Elimină Ethos Media Manager din panoul de control al notificărilor Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Neinstalată</value>
@@ -2607,25 +2607,25 @@ Sunt acceptate doar fișierele de coadă din versiunea curentă.</value>
     <value>Preferă utilizarea mai multor motoare media pentru a accelera o singură codare, acolo unde este acceptată. Dezactiveaz-o pentru a se permite echilibrarea încărcării a mai multor codări paralele între motoarele media.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Deschide HandBrake</value>
+    <value>Deschide Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Suportul pentru codarea hardware a fost dezactivat, deoarece este o cauză frecventă a problemelor de pornire.
 
-- Te rugăm să încerci să repornești HandBrake.
+- Te rugăm să încerci să repornești Ethos Media Manager.
 
 - Dacă problema persistă, este posibil ca un driver de placă grafică învechit (integrat sau discret) să fie cauza problemei.
 
 Suportul pentru codarea hardware poate fi reactivat în preferințe.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake nu a putut porni.</value>
+    <value>Ethos Media Manager nu a putut porni.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Restează Modul sigur</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Te rugăm să repornești HandBrake.</value>
+    <value>Te rugăm să repornești Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportă datele statistice ale cozii (csv)</value>
@@ -2939,7 +2939,7 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
     <value>Executare scriptul / executabilul:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake este configurat în prezent în modul portabil. Pentru a actualiza o instalare portabilă, te rugăm să descarci cea mai recentă actualizare de pe site.</value>
+    <value>Ethos Media Manager este configurat în prezent în modul portabil. Pentru a actualiza o instalare portabilă, te rugăm să descarci cea mai recentă actualizare de pe site.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Adaugă un rând</value>
@@ -3020,7 +3020,7 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
     <value>Notele de lansare</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>Poți afla mai multe detalii despre cele mai recente modificări în HandBrake la adresa:</value>
+    <value>Poți afla mai multe detalii despre cele mai recente modificări în Ethos Media Manager la adresa:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Meniu</value>

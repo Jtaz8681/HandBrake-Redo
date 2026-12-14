@@ -191,10 +191,10 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</value>
     <value>Vulete veramente ?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake hè in corsu di cudificazione.</value>
+    <value>Ethos Media Manager hè in corsu di cudificazione.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ci sò travagli in a fila d’attesa cù u listessu chjassu di destinazione. Ci vole à sceglie un chjassu sfarente per stu travagliu.
@@ -239,7 +239,7 @@ S’ella vi piace, pudete cunfigurà l’ozzioni di numinà autumaticamente i sc
     <value>A prerigatura hè stata mudificata cù i vostri parametri attuale.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake hà determinatu chì e vostre prerigature integrate sò anticogne… Ste prerigature anu da esse rinnovate avà.
+    <value>Ethos Media Manager hà determinatu chì e vostre prerigature integrate sò anticogne… Ste prerigature anu da esse rinnovate avà.
 E vostre prerigature persunalizate ùn sò micca state mudificate ; forse ci vulerà à ricrealle, sqassendule è re-aghjunghjendule. 
 U schedariu precedente user_presets.xml hè statu accantatu.</value>
   </data>
@@ -298,7 +298,7 @@ U schedariu precedente user_presets.xml hè statu accantatu.</value>
     <value>Versione di a prerigatura</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>A prerigatura chì vo circate à impurtà vene d’una versione sfarente d’HandBrake. 
+    <value>A prerigatura chì vo circate à impurtà vene d’una versione sfarente d’Ethos Media Manager. 
  Forse ùn serà micca pussibule d’impurtà tutti i valori di sta prerigatura. 
 
 Vulete cuntinuà ?</value>
@@ -307,7 +307,7 @@ Vulete cuntinuà ?</value>
     <value>Impussibule d’impurtà a prerigatura !</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Impussibule d’impurtà a prerigatura chì pare esse alterata o vene d’una vechja versione d’HandBrake.</value>
+    <value>Impussibule d’impurtà a prerigatura chì pare esse alterata o vene d’una vechja versione d’Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Prima, ci vole à definisce u chjassu di destinazione di u schedariu d’esciuta nanzu d’aghjunghjelu à a fila d’attesa.</value>
@@ -328,7 +328,7 @@ Vulete cuntinuà ?</value>
     <value>Ùn pudete micca cudificà ver di un schedariu cù u listessu chjassu è u listessu nome chì u schedariu di a fonte. Ci vole à mudificà u nome di schedariu di destinazione per ch’ellu ùn currispondi più à u schedariu di a fonte. </value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>U vostru sistema hà impeditu à HandBrake di lancià un navigatore web.</value>
+    <value>U vostru sistema hà impeditu à Ethos Media Manager di lancià un navigatore web.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Pudete sempre accede à e pagine d’aiutu direttamente da u situ web : https://handbrake.fr</value>
@@ -337,7 +337,7 @@ Vulete cuntinuà ?</value>
     <value>Impussibule d’impurtà a prerigatura selezziunata.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Forse a prerigatura hè alterata o vene d’una vechja versione d’HandBrake, ciò ch’ùn hè micca accettatu. 
+    <value>Forse a prerigatura hè alterata o vene d’una vechja versione d’Ethos Media Manager, ciò ch’ùn hè micca accettatu. 
 E prerigature chì venenu da vechje versioni devenu esse create torna in a versione attuale.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -353,7 +353,7 @@ Audio straniera preferita, osinnò Prima traccia - A traccia audio straniera ser
     <value>Cumpatibilità di sottutituli WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM in HandBrake accetta solu i sottutituli intarsiati.
+    <value>WebM in Ethos Media Manager accetta solu i sottutituli intarsiati.
 
 Ci vuleria à cambià e vostre selezzione di sottutituli.
 
@@ -363,11 +363,11 @@ S’è vo cuntinuate, i vostri sottutituli micca intarsiati seranu persi.</value
     <value>Alcuna fonte o titulu ùn hè statu trovu.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
+    <value>Ethos Media Manager ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
 - A durata d’ogni titulu di a fonte hè più corta chì l’ozzione di sogliu « Durata minima » in « Ozzioni &gt; Espertu ». 
-- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da HandBrake.
+- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da Ethos Media Manager.
 - Forse, ùn avete micca u dirittu d’accede à u schedariu o un’altra appiecazione l’hà ammarchjunatu.
-- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì HandBrake ùn permette micca di caccià e prutezzioni contr’à a copia.
+- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì Ethos Media Manager ùn permette micca di caccià e prutezzioni contr’à a copia.
 
 U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
   </data>
@@ -429,7 +429,7 @@ U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
     <value>L’azzione seguente « {0} » si farà in {1} seconde.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>S’è u penseru cuntinueghja, pruvate di rilancià HandBrake.</value>
+    <value>S’è u penseru cuntinueghja, pruvate di rilancià Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Ùn ci hè mancu un’altra infurmazione di dispunibule per stu sbagliu.</value>
@@ -438,7 +438,7 @@ U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
     <value>Un sbagliu scunnisciutu hè accadutu.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} hè dispunibule avà. Ci vole à cunsultà u situ web per fighjà e note di versione.</value>
+    <value>Ethos Media Manager {0} hè dispunibule avà. Ci vole à cunsultà u situ web per fighjà e note di versione.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>À st’ora, ùn ci hè alcunu rinnovu recente.</value>
@@ -511,8 +511,8 @@ St’azzione ùn squasserà alcunu schedariu cudificatu.</value>
     <value>Cudificazione : Passu {0} nant’à {1},  {2:00.00}%, FPS : {3:000.0},  FPS mediana : {4:000.0},  Tempu rimanente : {5}, Trascorsu : {6:g\:oo\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Una cudificazione hè in corsu d’esecuzione. L’esce d’HandBrake pianterà sta cudificazione.
-Vulete veramente esce d’HandBrake ?</value>
+    <value>Una cudificazione hè in corsu d’esecuzione. L’esce d’Ethos Media Manager pianterà sta cudificazione.
+Vulete veramente esce d’Ethos Media Manager ?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Fighjulata di a fiura</value>
@@ -527,7 +527,7 @@ Vulete veramente esce d’HandBrake ?</value>
     <value>Impussibule di truvà u schedariu di fighjulata. U schedariu hè statu squassatu o a cudificazione hè fiascata. Fighjate u ghjurnale d’attività per sapene di più.</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>Ci hè dighjà una cudificazione video in corsu ! HandBrake pò cudificà una sola video in una volta.</value>
+    <value>Ci hè dighjà una cudificazione video in corsu ! Ethos Media Manager pò cudificà una sola video in una volta.</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>Sottutituli predefiniti</value>
@@ -548,7 +548,7 @@ Vulete veramente esce d’HandBrake ?</value>
     <value>Impussibule di caricà e prerigature.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake ùn hà micca pussutu caricà u schedariu di prerigature. Forse, hè statu creatu da una vechja versione oramai più accettata d’HandBrake o ancu alteratu. 
+    <value>Ethos Media Manager ùn hà micca pussutu caricà u schedariu di prerigature. Forse, hè statu creatu da una vechja versione oramai più accettata d’Ethos Media Manager o ancu alteratu. 
 
 U vostru vechju schedariu di prerigature hè statu archiviatu :</value>
   </data>
@@ -559,7 +559,7 @@ U vostru vechju schedariu di prerigature hè statu archiviatu :</value>
     <value>Spaziu discu debule</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Avertimentu : ùn ci hè abbastanza spaziu di discu. HandBrake ùn puderà compie sta cudificazione s’ellu ùn ci hè abbastanza spaziu di discu. </value>
+    <value>Avertimentu : ùn ci hè abbastanza spaziu di discu. Ethos Media Manager ùn puderà compie sta cudificazione s’ellu ùn ci hè abbastanza spaziu di discu. </value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>A linea {0} hè inaccetevule. Ùn ci serà nunda d’impurtatu.</value>
@@ -609,14 +609,14 @@ Da veru, vulete impurtà i nomi di capitulu ?</value>
     <value>A durata di capitulu ùn currisponde micca trà u schedariu di fonte è quella d’entrata</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Un sbagliu hè accadutu pruvendu di piantà l’analisa. Ci vole à rilancià HandBrake.</value>
+    <value>Un sbagliu hè accadutu pruvendu di piantà l’analisa. Ci vole à rilancià Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake ùn pò micca attualizà u vostru schedariu di prerigature ver di u furmatu di a nova versione.
+    <value>Ethos Media Manager ùn pò micca attualizà u vostru schedariu di prerigature ver di u furmatu di a nova versione.
 U vostru schedariu di prerigatura hà da esse archiviatu è un novu hà da esse creatu. Duverete creà torna e vostre proprie prerigature.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Forse, tutte i parametri chì vo avete cambiati duveranu esse reiniziati à u prossimu lanciu d’HandBrake.</value>
+    <value>Forse, tutte i parametri chì vo avete cambiati duveranu esse reiniziati à u prossimu lanciu d’Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Un sbagliu hè accadutu pruvendu d’arregistrà e vostre preferenze.</value>
@@ -631,7 +631,7 @@ U vostru schedariu di prerigatura hà da esse archiviatu è un novu hà da esse 
     <value>Impussibule di caricà u schedariu di i parametri persunalizati : {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>U vostru schedariu di parametri persunalizati pare esse inaccessibile o alteratu. Forse, duverete squassà u schedariu è lascià HandBrake creane un novu.</value>
+    <value>U vostru schedariu di parametri persunalizati pare esse inaccessibile o alteratu. Forse, duverete squassà u schedariu è lascià Ethos Media Manager creane un novu.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>U cartulare d’esciuta chì vo avete sceltu ùn esiste micca, o ùn avete micca u permessu di scriveci schedarii.</value>
@@ -640,7 +640,7 @@ U vostru schedariu di prerigatura hà da esse archiviatu è un novu hà da esse 
     <value>Creà u cartulare ?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>U cartulare, in quellu circate à scrive, ùn esiste micca. Vulete chì HandBrake crei quellu cartulare ?
+    <value>U cartulare, in quellu circate à scrive, ùn esiste micca. Vulete chì Ethos Media Manager crei quellu cartulare ?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -685,22 +685,22 @@ Vulete cuntinuà ? </value>
     <value>Impussibule di risturà u schedariu di fila d’attesa.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Forse u schedariu hè alteratu o vene d’una vechja versione incumpatibule d’HandBrake.</value>
+    <value>Forse u schedariu hè alteratu o vene d’una vechja versione incumpatibule d’Ethos Media Manager.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
     <value>Ci hè dighjà una cudificazione di schedariu in corsu.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Ci vole à piantà a cudificazione attuale. S’è u penseru cuntinueghja, rilanciate HandBrake.</value>
+    <value>Ci vole à piantà a cudificazione attuale. S’è u penseru cuntinueghja, rilanciate Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Fighjulata ({0}% di a dimensione attuale)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake richiede una versione 64bit di Windows 10 o ancu più recente per funziunà.</value>
+    <value>Ethos Media Manager richiede una versione 64bit di Windows 10 o ancu più recente per funziunà.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake richiede Windows 10 o una versione più recente per funziunà. E versioni 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 è 8.x) eranu l’ultime versioni à piglià in carica sti sistemi.</value>
+    <value>Ethos Media Manager richiede Windows 10 o una versione più recente per funziunà. E versioni 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 è 8.x) eranu l’ultime versioni à piglià in carica sti sistemi.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Vulete cuntinuà pruvendu d’aghjunghje u restu ?</value>
@@ -1135,7 +1135,7 @@ Indiziu : Ciò ch’ella ci vole à fà in casu di rimpiazzamentu di schedariu p
     <value>Viutà i schedarii di ghjurnale di più di 7 ghjorni</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Apprupositu d’HandBrake</value>
+    <value>Apprupositu d’Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Espertu</value>
@@ -1691,7 +1691,7 @@ VLC è MPC-HC sò accettati. D’altri lettori ponu dinù funziunà ma ùn sò m
     <value>Impiegà a lingua di u sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Apprupositu d’HandBrake</value>
+    <value>Apprupositu d’Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Osinnò depone quì, un schedariu, un inseme di schedarii o un cartulare…</value>
@@ -1823,7 +1823,7 @@ VLC è MPC-HC sò accettati. D’altri lettori ponu dinù funziunà ma ùn sò m
     <value>Affissà « Aghjunghje a selezzione » (à a fila d’attesa) nant’à a barra d’attrezzi</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>L’adopru di a cudificazione materiale hè attualmente disattivatu. S’è ùn avete micca lanciatu HandBrake cù l’ozzione « --no-hardware », assicuratevi chì voi impiegate l’ultimi piloti per tutte e carte grafiche di stu sistema.
+    <value>L’adopru di a cudificazione materiale hè attualmente disattivatu. S’è ùn avete micca lanciatu Ethos Media Manager cù l’ozzione « --no-hardware », assicuratevi chì voi impiegate l’ultimi piloti per tutte e carte grafiche di stu sistema.
 
 Què ùn affetterà micca i cudificatori d’appiecazione.</value>
   </data>
@@ -1911,10 +1911,10 @@ Pudete sguillà è depone o stampittà u testu insù.</value>
     <value>Nota : Micca tutti i cudificatori di materiale anu preferenze addiziunale. Tutti i cudificatori di materiale dispunibule è accettati nant’à stu sistema seranu dispunibule per esse selezziunati via a lista sbucinante di u cudificatore video chì si trova nant’à l’unghjetta video.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake hà trovu parechji schedarii di fila d’attesa micca compii. Quelli venenu da parechje instanze d’HandBrake. Vulete ricuperà tutti sti travagli micca compii ?</value>
+    <value>Ethos Media Manager hà trovu parechji schedarii di fila d’attesa micca compii. Quelli venenu da parechje instanze d’Ethos Media Manager. Vulete ricuperà tutti sti travagli micca compii ?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake hà trovu elementi micca compii in a fila d’attesa di l’ultima sessione di l’appiecazione. Vulete ricuperalli ?</value>
+    <value>Ethos Media Manager hà trovu elementi micca compii in a fila d’attesa di l’ultima sessione di l’appiecazione. Vulete ricuperalli ?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Ricuperazione pussibule di fila d’attesa</value>
@@ -2191,7 +2191,7 @@ Ci vole à sceglie una prerigatura sfarente.</value>
     <value>Reinizializazione di i parametri</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Da veru, vulete reinizià i parametri d’HandBrake à i so valori predefiniti ?</value>
+    <value>Da veru, vulete reinizià i parametri d’Ethos Media Manager à i so valori predefiniti ?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Persunalizatu (Micca ristrintu)</value>
@@ -2392,7 +2392,7 @@ Ci vole à sceglie una prerigatura sfarente.</value>
     <value>U schedariu « hb.dll » hè assente. Ci vole à intallà torna.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Avertimentu : Fate casu chì sta versione in « Modu assicuratu » d’HandBrake ùn cuntene micca l’accessu à i cudificatori materiale. S’è vò vulete impiegà i cudificatori materiale, ci vole à scaricà da u situ web una versione altra chì quella in « Modu assicuratu ».</value>
+    <value>Avertimentu : Fate casu chì sta versione in « Modu assicuratu » d’Ethos Media Manager ùn cuntene micca l’accessu à i cudificatori materiale. S’è vò vulete impiegà i cudificatori materiale, ci vole à scaricà da u situ web una versione altra chì quella in « Modu assicuratu ».</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Neru</value>
@@ -2440,7 +2440,7 @@ Ci vole à sceglie una prerigatura sfarente.</value>
     <value>U chjassu predefinitu di nome autumaticu ùn era micca accetevule. {0} ùn deve micca stà nanzu à {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Vulete permette à HandBrake di cuntrollà autumaticamente s’ella ci hè una nova versione ?
+    <value>Vulete permette à Ethos Media Manager di cuntrollà autumaticamente s’ella ci hè una nova versione ?
 
 Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferenze -&gt; Generale -&gt; Circà e nove versioni</value>
   </data>
@@ -2506,13 +2506,13 @@ Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferen
     <value>Da veru, vulete reinizià tutte e prerigature integrate ?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Reinizià tutte e prerigature integrate à e predefinizioni d’HandBrake :</value>
+    <value>Reinizià tutte e prerigature integrate à e predefinizioni d’Ethos Media Manager :</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(E prerigature di l’utilizatore ùn seranu micca reiniziate)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Reinizià tutti i parametri HandBrake à e so predefinizioni d’origine :</value>
+    <value>Reinizià tutti i parametri Ethos Media Manager à e so predefinizioni d’origine :</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Prerigature integrate</value>
@@ -2530,20 +2530,20 @@ Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferen
     <value>Impussibule di leghje u schedariu di fila d’attesa.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>Forse u schedariu hè alteratu o vene d’una vechja anteriore d’HandBrake.
+    <value>Forse u schedariu hè alteratu o vene d’una vechja anteriore d’Ethos Media Manager.
 Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A vostra cudificazione HandBrake hè compia !</value>
+    <value>A vostra cudificazione Ethos Media Manager hè compia !</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A vostra fila d’attesa d’HandBrake hè compia !</value>
+    <value>A vostra fila d’attesa d’Ethos Media Manager hè compia !</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Què hà da disattivà dinù l’ozzioni d’affissera di e nutificazioni in a barra di e tacche Windows nant’à l’unghjetta « Quandu hè compiu ». Attivitatele torna s’è vo vulete permette torna sta funzione.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Caccià HandBrake da u pannellu di cuntrollu di e nutificazioni Windows.</value>
+    <value>Caccià Ethos Media Manager da u pannellu di cuntrollu di e nutificazioni Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Disinstallatu</value>
@@ -2603,23 +2603,23 @@ Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
     <value>Preferisce l’impiegu di parechji mutori medià per accelerà una cudificazione unica quand’ella hè pussibule. Disattivà a pussibilità d’equilibrà e cariche di parechje cudificazioni in parallelu trà i mutori medià.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Apre HandBrake</value>
+    <value>Apre Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>L’usu di a cudificazione materiale hè statu disattivatu perchè ghjè una causa classica di i prublemi d’avviu.
-- Pruvate di rilancià HandBrake.
+- Pruvate di rilancià Ethos Media Manager.
 - S’è u prublema ùn smarisce micca, u culpevule hè forse un pilotu di carta grafica (integratu o distintu) chì hè troppu anzianu.
 
 L’usu di a cudificazione materiale pò esse attivatu torna in e preferenze.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake ùn pò micca rilanciassi.</value>
+    <value>Ethos Media Manager ùn pò micca rilanciassi.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reinizià u modu assicuratu</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Ci vole à rilancià HandBrake.</value>
+    <value>Ci vole à rilancià Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Espurtà i dati statistichi di fila d’attesa (csv)</value>
@@ -2933,7 +2933,7 @@ Per permette parechje cudificazioni simultanee, attivate st’ozzione in u listi
     <value>Lancià un scenariu o un prugramma :</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake hè cunfiguratu attualmente in modu purtavule. Per mudificà un’installazione purtavule, ci vole à scaricà l’ultima versione da u situ web.</value>
+    <value>Ethos Media Manager hè cunfiguratu attualmente in modu purtavule. Per mudificà un’installazione purtavule, ci vole à scaricà l’ultima versione da u situ web.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Aghjunghje una linea</value>
@@ -3014,7 +3014,7 @@ Per permette parechje cudificazioni simultanee, attivate st’ozzione in u listi
     <value>Annutazioni di versione</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>Si pò infurmassi apprupositu di l’ultimi cambiamenti d’HandBrake nant’à :</value>
+    <value>Si pò infurmassi apprupositu di l’ultimi cambiamenti d’Ethos Media Manager nant’à :</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Listinu</value>

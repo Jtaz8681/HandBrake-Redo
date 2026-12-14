@@ -329,7 +329,7 @@ Sovrascrivono tutte le opzioni di codifica. Le opzioni possono comunque essere m
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Alcune Sorgenti potrebbero contenere più di una clip video, oppure una collana di Titoli. Fonti da DVD o Blu-Ray spesso sono composte da vari Titoli.
 
-Se desideri codificare un Titolo specifico puoi inserirlo qui: HandBrake scansionerà solo quel Titolo invece di tutto il file sorgente. Altrimenti, lasciare lo spazio vuoto.</value>
+Se desideri codificare un Titolo specifico puoi inserirlo qui: Ethos Media Manager scansionerà solo quel Titolo invece di tutto il file sorgente. Altrimenti, lasciare lo spazio vuoto.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parametri Personalizzati di Riduzione del Rumore.

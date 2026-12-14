@@ -302,7 +302,7 @@ to make bitrate allocation decisions.</value>
 ПКЧ не е съвместима с някои плеъри.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Когато HandBrake завърши текущата опашка или кодиране, ще изпълни това действие.</value>
+    <value>Когато Ethos Media Manager завърши текущата опашка или кодиране, ще изпълни това действие.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Прелистете, за да изберете нов изходен път и име на файла за своето кодиране.</value>
@@ -327,7 +327,7 @@ to make bitrate allocation decisions.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Някои източници съдържат повече от един видеоклип или колекция от заглавия. Blu-ray и DVD източниците често имат множество заглавия.
 
-Ако знаете кое заглавие искате да кодирате, може да го въведете тук и HandBrake ще сканира само това заглавия, вместо всички заглавия в файловия източник. В противен случай, оставете това поле празно.</value>
+Ако знаете кое заглавие искате да кодирате, може да го въведете тук и Ethos Media Manager ще сканира само това заглавия, вместо всички заглавия в файловия източник. В противен случай, оставете това поле празно.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Персонализирани параметри за премахване на шум.

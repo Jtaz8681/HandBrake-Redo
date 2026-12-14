@@ -308,7 +308,7 @@ om beslissingen te nemen over bitrate-toewijzing.</value>
 VFR is niet compatibel met sommige spelers.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Deze actie wordt uitgevoerd wanneer HandBrake de huidige wachtrij of codering heeft voltooid,.</value>
+    <value>Deze actie wordt uitgevoerd wanneer Ethos Media Manager de huidige wachtrij of codering heeft voltooid,.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Bladeren om een nieuw doelpad en nieuwe bestandsnaam voor de codering te selecteren.</value>
@@ -333,7 +333,7 @@ Dit overschrijft alle coderingsinstellingen. Na het selecteren ervan kunnen de i
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Sommige bronnen kunnen meer dan één videoclip bevatten of een verzameling titels. Blu-ray- en dvd-bronnen bevatten vaak meerdere titels.
 
-Als u de specifieke titel kent die u wilt coderen, kunt u deze hier invoeren en HandBrake scant alleen die titel in plaats van elke titel in het bronbestand. Laat anders het veld leeg.</value>
+Als u de specifieke titel kent die u wilt coderen, kunt u deze hier invoeren en Ethos Media Manager scant alleen die titel in plaats van elke titel in het bronbestand. Laat anders het veld leeg.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Aangepaste parameters voor Denoise. 

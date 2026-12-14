@@ -196,10 +196,10 @@ Source maximum: кодирование всегда будет происход�
     <value>Вы уверены?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake уже кодирует.</value>
+    <value>Ethos Media Manager уже кодирует.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Есть задания в очереди с тем же путем назначения. Пожалуйста, выберите другой путь для этого задания.
@@ -244,7 +244,7 @@ Source maximum: кодирование всегда будет происход�
     <value>Шаблон обновлён с учётом ваших текущих настроек.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake обнаружил, что встроенные шаблоны устарели... Теперь они обновлены.
+    <value>Ethos Media Manager обнаружил, что встроенные шаблоны устарели... Теперь они обновлены.
 Ваши пользовательские шаблоны обновлены не были, поэтому вам, возможно, придётся создать их заново, удалив и снова добавив.
 Резервная копия файла user_presets.xml сохранена.</value>
   </data>
@@ -303,7 +303,7 @@ Source maximum: кодирование всегда будет происход�
     <value>Версия шаблона</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>Шаблон, который вы пытаетесь импортировать, относится к другой версии HandBrake.
+    <value>Шаблон, который вы пытаетесь импортировать, относится к другой версии Ethos Media Manager.
 Импортировать все значения из этого шаблона невозможно.
 
 
@@ -313,7 +313,7 @@ Source maximum: кодирование всегда будет происход�
     <value>Невозможно импортировать шаблон!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Невозможно импортировать шаблон, так как он повреждён или относится к старой версии HandBrake.</value>
+    <value>Невозможно импортировать шаблон, так как он повреждён или относится к старой версии Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Сначала вы должны указать путь назначения для выходного файла перед тем как добавлять его в очередь.</value>
@@ -334,7 +334,7 @@ Source maximum: кодирование всегда будет происход�
     <value>Невозможно кодировать файл с таким же путем и именем, как и файл, выбранный в качестве источника. Пожалуйста, обновите имя файла назначения, чтобы оно не совпадало с именем файла-источника.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>Ваша система предотвратила HandBrake от запуска веб-браузера.</value>
+    <value>Ваша система предотвратила Ethos Media Manager от запуска веб-браузера.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Вы по-прежнему сможете получить доступ к страницам справки, посетив веб-сайт по адресу: https://handbrake.fr</value>
@@ -343,7 +343,7 @@ Source maximum: кодирование всегда будет происход�
     <value>Невозможно импортировать выбранный шаблон.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>Возможно, шаблон повреждён или был создан в неподдерживаемой версии HandBrake.
+    <value>Возможно, шаблон повреждён или был создан в неподдерживаемой версии Ethos Media Manager.
 Шаблоны из старых версий должны быть созданы заново в текущей версии.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -359,7 +359,7 @@ Foreign Audio Preferred, else First - Если существует дорожк
     <value>Совместимость с WebM-субтитрами</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM поддерживает только вшитые субтитры в HandBrake.
+    <value>WebM поддерживает только вшитые субтитры в Ethos Media Manager.
 
 Необходимо изменить выбор ваших субтитров.
 
@@ -369,12 +369,12 @@ Foreign Audio Preferred, else First - Если существует дорожк
     <value>Действительный источник или заголовки не найдены.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+    <value>Ethos Media Manager will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
 
 - The duration of each source title is below the "Minimum Title Duration" threshold option in 'Preferences &gt; Advanced'. 
-- The source file is not a valid video file or is in a format that HandBrake does not support.
+- The source file is not a valid video file or is in a format that Ethos Media Manager does not support.
 - You may not have read access to the file or another application may have a lock on the file. 
-- The source may be copy protected or include DRM. Please note that HandBrake does not support the removal of copy protections.
+- The source may be copy protected or include DRM. Please note that Ethos Media Manager does not support the removal of copy protections.
 
 The Activity log may have further information.</value>
   </data>
@@ -436,7 +436,7 @@ The Activity log may have further information.</value>
     <value>Следующее действие '{0}' произойдет через '{1}' секунд.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Если проблема сохраняется, попробуйте перезапустить HandBrake</value>
+    <value>Если проблема сохраняется, попробуйте перезапустить Ethos Media Manager</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Здесь нет подробной информации об этой ошибке.</value>
@@ -445,7 +445,7 @@ The Activity log may have further information.</value>
     <value>Произошла неизвестная ошибка.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
+    <value>Ethos Media Manager {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Новых версий не обнаружено.</value>
@@ -518,8 +518,8 @@ The Activity log may have further information.</value>
     <value>Кодирование: Проход {0} из {1},  {2:00.00}%, FPS: {3:000.0},  Сред FPS: {4:000.0},  Осталось: {5},  Прошло: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>В данный момент выполняется кодирование. Выход из HandBrake остановит его.
-Вы уверены, что хотите выйти из HandBrake?</value>
+    <value>В данный момент выполняется кодирование. Выход из Ethos Media Manager остановит его.
+Вы уверены, что хотите выйти из Ethos Media Manager?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Предпросмотр изображения</value>
@@ -555,7 +555,7 @@ The Activity log may have further information.</value>
     <value>Невозможно загрузить шаблоны.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake не смог загрузить ваш файл с шаблонами. Возможно, он был создан в старой неподдерживаемой версии HandBrake или повреждён.
+    <value>Ethos Media Manager не смог загрузить ваш файл с шаблонами. Возможно, он был создан в старой неподдерживаемой версии Ethos Media Manager или повреждён.
 
 Ваш старый файл с шаблонами сохранён в: </value>
   </data>
@@ -566,7 +566,7 @@ The Activity log may have further information.</value>
     <value>Недостаточно места на диске</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Предупреждение, у вас мало места на диске. HandBrake не сможет завершить данное кодирование если у вас закончиться место на диске.</value>
+    <value>Предупреждение, у вас мало места на диске. Ethos Media Manager не сможет завершить данное кодирование если у вас закончиться место на диске.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>Строка {0} недействительна. Ничего не будет импортировано.</value>
@@ -616,14 +616,14 @@ The Activity log may have further information.</value>
     <value>Продолжительность главы не совпадает у исходного и входного файла</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>При попытке остановки сканирования была обнаружена ошибка. Пожалуйста, перезапустите HandBrake.</value>
+    <value>При попытке остановки сканирования была обнаружена ошибка. Пожалуйста, перезапустите Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake не может обновить файл с вашими шаблонами в формат новой версии.
+    <value>Ethos Media Manager не может обновить файл с вашими шаблонами в формат новой версии.
 Будет создан новый файл с шаблонами, а ваш старый – архивирован. Вам будет необходимо создать ваши шаблоны заново.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Некоторые измененные вами настройки вступят в силу при повторном запуске HandBrake.</value>
+    <value>Некоторые измененные вами настройки вступят в силу при повторном запуске Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>При попытке сохранения настроек была обнаружена ошибка.</value>
@@ -638,7 +638,7 @@ The Activity log may have further information.</value>
     <value>Невозможно загрузить пользовательский файл настроек: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Похоже, что ваш пользовательский файл настроек недоступен или поврежден. Вы можете удалить этот файл и позволить HandBrake создать новый.</value>
+    <value>Похоже, что ваш пользовательский файл настроек недоступен или поврежден. Вы можете удалить этот файл и позволить Ethos Media Manager создать новый.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>Выходная директория, которую вы выбрали, либо не существует, либо у вас недостаточно прав для записи в нее файлов.</value>
@@ -647,7 +647,7 @@ The Activity log may have further information.</value>
     <value>Создать папку?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>Папка, в которую вы собираетесь записать, не существует. Позволить HandBrake создать следующую папку?
+    <value>Папка, в которую вы собираетесь записать, не существует. Позволить Ethos Media Manager создать следующую папку?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -692,22 +692,22 @@ Encoding 1 Job</value>
     <value>Невозможно восстановить файл из очереди.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>Файл может быть поврежден или относится к старой версии HandBrake</value>
+    <value>Файл может быть поврежден или относится к старой версии Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake уже кодирует файл.</value>
+    <value>Ethos Media Manager уже кодирует файл.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Пожалуйста, остановите кодирование. Если проблема сохранится, перезапустите HandBrake.</value>
+    <value>Пожалуйста, остановите кодирование. Если проблема сохранится, перезапустите Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Предпросмотр ({0}% от настоящего размера)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>Для работы HandBrake требуется 64-разрядная версия Windows 10 или более поздняя.</value>
+    <value>Для работы Ethos Media Manager требуется 64-разрядная версия Windows 10 или более поздняя.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>Для работы HandBrake требуется Windows 10 или более поздняя версия. Версии 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 и 8.x) были последними, поддерживающими эти старые операционные системы.</value>
+    <value>Для работы Ethos Media Manager требуется Windows 10 или более поздняя версия. Версии 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 и 8.x) были последними, поддерживающими эти старые операционные системы.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Вы желаете продолжить, пытаясь добавить остальные?</value>
@@ -1142,7 +1142,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Очищать файлы журнала старше 7 дней</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>О HandBrake</value>
+    <value>О Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Расширенные</value>
@@ -1440,7 +1440,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Настройки изображения:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Выйти из HandBrake</value>
+    <value>Выйти из Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Повторить все задания</value>
@@ -1698,7 +1698,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Использовать системный язык</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>О HandBrake</value>
+    <value>О Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Или перетащите файл(ы) или папку сюда...</value>
@@ -1791,7 +1791,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Загрузка...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>Папка с журналами HandBrake была очищена!</value>
+    <value>Папка с журналами Ethos Media Manager была очищена!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Примечание</value>
@@ -1830,7 +1830,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Показать 'Добавить выбранное в очередь' на панели инструментов</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>В настоящее время поддержка аппаратного кодирования отключена. Если вы не запускали HandBrake с опцией "--no-hardware", пожалуйста, убедитесь, что у вас установлены актуальные драйверы для всех графических адаптеров в системе.
+    <value>В настоящее время поддержка аппаратного кодирования отключена. Если вы не запускали Ethos Media Manager с опцией "--no-hardware", пожалуйста, убедитесь, что у вас установлены актуальные драйверы для всех графических адаптеров в системе.
 
 Это не повлияет ни на один из программных кодировщиков.</value>
   </data>
@@ -1917,10 +1917,10 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Note: Not all hardware encoders have extra preferences. All available and supported hardware encoders on this system will be available for selection on the video tab under the video encoder dropdown.</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake обнаружил несколько незаконченных файлов в очереди. Это связано с несколькими запущенными экземплярами HandBrake. Вы хотите восстановить все незавершенные задания?</value>
+    <value>Ethos Media Manager обнаружил несколько незаконченных файлов в очереди. Это связано с несколькими запущенными экземплярами Ethos Media Manager. Вы хотите восстановить все незавершенные задания?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake обнаружил незавершенные задания в очереди с момента последнего запуска приложения. Вы хотите их восстановить?</value>
+    <value>Ethos Media Manager обнаружил незавершенные задания в очереди с момента последнего запуска приложения. Вы хотите их восстановить?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Возможно восстановление очереди</value>
@@ -2196,7 +2196,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Сбросить настройки</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Вы уверены, что хотите сбросить HandBrake к настройкам по умолчанию?</value>
+    <value>Вы уверены, что хотите сбросить Ethos Media Manager к настройкам по умолчанию?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Custom (Not Limited)</value>
@@ -2397,7 +2397,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Missing file "hb.dll". Please re-install.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Warning: Please note that this is a "Safe Mode" build of HandBrake that does not include support for hardware encoders. If you wish to use hardware encoder support, please download a non-"Safe Mode" build from the website.</value>
+    <value>Warning: Please note that this is a "Safe Mode" build of Ethos Media Manager that does not include support for hardware encoders. If you wish to use hardware encoder support, please download a non-"Safe Mode" build from the website.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Черный</value>
@@ -2445,7 +2445,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>The default auto name path was not valid. {0} must not be before {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Would you like to allow HandBrake to automatically check for updates?
+    <value>Would you like to allow Ethos Media Manager to automatically check for updates?
 
 You can change your choice at any time by changing the options in Preferences -&gt; General -&gt; Check for Updates</value>
   </data>
@@ -2517,7 +2517,7 @@ You can change your choice at any time by changing the options in Preferences -&
     <value>(Пользовательские шаблоны не будут затронуты)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Сбросить все настройки HandBrake до значений по умолчанию:</value>
+    <value>Сбросить все настройки Ethos Media Manager до значений по умолчанию:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Встроенные шаблоны</value>
@@ -2535,11 +2535,11 @@ You can change your choice at any time by changing the options in Preferences -&
     <value>Unable to read the queue file.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>The file may be corrupted or from an earlier version of HandBrake. 
+    <value>The file may be corrupted or from an earlier version of Ethos Media Manager. 
 Only queue files from the current version are supported.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Ваше кодирование в HandBrake завершено!</value>
+    <value>Ваше кодирование в Ethos Media Manager завершено!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
     <value>Ваша очередь в Handbrake обработана!</value>
@@ -2548,7 +2548,7 @@ Only queue files from the current version are supported.</value>
     <value>Это также отключит опции показа уведомлений на панели задач Windows на вкладке "По окончании". Включите их заново, если хотите снова активировать эту функцию.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Remove HandBrake from the Windows notifications control panel.</value>
+    <value>Remove Ethos Media Manager from the Windows notifications control panel.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Uninstalled</value>
@@ -2608,11 +2608,11 @@ Only queue files from the current version are supported.</value>
     <value>Prefers the use of multiple media engines to speed up a single encode where supported. Disable to allow load balancing multiple parallel encodes across media engines.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Открыть HandBrake</value>
+    <value>Открыть Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardware encoding support has been disabled as it is a common cause of start-up issues.
-- Please try restarting HandBrake. 
+- Please try restarting Ethos Media Manager. 
 - If the problem persists, it may be an out-of-date graphics card driver (onboard or discrete) that is causing the problem.
 
 Hardware encoding support can be re-enabled in preferences. </value>
@@ -2624,7 +2624,7 @@ Hardware encoding support can be re-enabled in preferences. </value>
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Пожалуйста, перезапустите HandBrake!</value>
+    <value>Пожалуйста, перезапустите Ethos Media Manager!</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Export Queue Statistics Data (csv)</value>
@@ -2938,7 +2938,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Run Script / Executable: </value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+    <value>Ethos Media Manager is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Add Row</value>
@@ -3019,7 +3019,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Release Notes</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>You can find out about the latest changes to HandBrake at:</value>
+    <value>You can find out about the latest changes to Ethos Media Manager at:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menu</value>

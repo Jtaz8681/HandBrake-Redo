@@ -66,7 +66,7 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
             <CheckBox Content="Monitoring enabled" IsChecked="{Binding MonitoringEnabled}" FontWeight="Bold" Style="{StaticResource monitorSwitch}" />
             <CheckBox Content="Dry run (decide only, never change files)" IsChecked="{Binding DryRun}" Style="{StaticResource monitorSwitch}" />
-            <CheckBox Content="Start HandBrake with Windows (minimized)" IsChecked="{Binding StartWithWindows}" Style="{StaticResource monitorSwitch}" />
+            <CheckBox Content="Start Ethos Media Manager with Windows (minimized)" IsChecked="{Binding StartWithWindows}" Style="{StaticResource monitorSwitch}" />
         </StackPanel>
 
         <!--  Backup folder and budget  -->

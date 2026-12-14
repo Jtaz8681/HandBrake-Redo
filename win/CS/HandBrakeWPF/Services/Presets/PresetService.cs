@@ -471,7 +471,7 @@ namespace HandBrakeWPF.Services.Presets
             if (this.presets.Count == 0)
             {
                 this.ServiceLogMessage("Failed to load built-in presets.");
-                throw new GeneralApplicationException("Failed to load built-in presets.", "Restarting HandBrake may resolve this issue", null);
+                throw new GeneralApplicationException("Failed to load built-in presets.", "Restarting Ethos Media Manager may resolve this issue", null);
             }
 
             // Store the changes to disk

@@ -1294,7 +1294,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The folder you are trying to write to does not exist. Would you like HandBrake to create the following folder?
+        ///   Looks up a localized string similar to The folder you are trying to write to does not exist. Would you like Ethos Media Manager to create the following folder?
         ///{0}.
         /// </summary>
         public static string DirectoryUtils_CreateFolderMsg {
@@ -1322,7 +1322,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If the problem persists, please try restarting HandBrake..
+        ///   Looks up a localized string similar to If the problem persists, please try restarting Ethos Media Manager..
         /// </summary>
         public static string ErrorViewModel_IfTheProblemPersists {
             get {
@@ -1916,7 +1916,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Would you like to allow HandBrake to automatically check for updates?
+        ///   Looks up a localized string similar to Would you like to allow Ethos Media Manager to automatically check for updates?
         ///
         ///You can change your choice at any time by changing the options in Preferences -&gt; General -&gt; Check for Updates.
         /// </summary>
@@ -2017,7 +2017,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake.
+        ///   Looks up a localized string similar to Ethos Media Manager.
         /// </summary>
         public static string HandBrake_Title {
             get {
@@ -2143,7 +2143,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake is already encoding..
+        ///   Looks up a localized string similar to Ethos Media Manager is already encoding..
         /// </summary>
         public static string Main_AlreadyEncoding {
             get {
@@ -2303,7 +2303,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The preset may be corrupted or from an older version of HandBrake which is not supported. 
+        ///   Looks up a localized string similar to The preset may be corrupted or from an older version of Ethos Media Manager which is not supported. 
         ///Presets from older versions must be re-created in the current version..
         /// </summary>
         public static string Main_PresetImportFailedSolution {
@@ -2349,7 +2349,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake has determined your built-in presets are out of date... These presets will now be updated.
+        ///   Looks up a localized string similar to Ethos Media Manager has determined your built-in presets are out of date... These presets will now be updated.
         ///Your custom presets have not been updated so you may have to re-create these by deleting and re-adding them. 
         ///The previous user_presets.xml file was backed up..
         /// </summary>
@@ -2489,10 +2489,10 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+        ///   Looks up a localized string similar to Ethos Media Manager will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
         ///
         ///- The duration of each source title is below the &quot;Minimum Title Duration&quot; threshold option in &apos;Preferences &gt; Advanced&apos;. 
-        ///- The source file is not a valid video file or is in a format that HandBrake does not support.
+        ///- The source file is not a valid video file or is in a format that Ethos Media Manager does not support.
         ///- You may not have read access to the file or another application may have a lock on the file. 
         ///- The source may be copy prot [rest of string was truncated]&quot;;.
         /// </summary>
@@ -2575,7 +2575,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your system prevented HandBrake from launching a web browser..
+        ///   Looks up a localized string similar to Your system prevented Ethos Media Manager from launching a web browser..
         /// </summary>
         public static string Main_UnableToLoadHelpMessage {
             get {
@@ -3025,7 +3025,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open HandBrake.
+        ///   Looks up a localized string similar to Open Ethos Media Manager.
         /// </summary>
         public static string MainView_OpenHandBrake {
             get {
@@ -3559,7 +3559,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warning, you are running low on disk space. HandBrake will not be able to complete this encode if you run out of space. .
+        ///   Looks up a localized string similar to Warning, you are running low on disk space. Ethos Media Manager will not be able to complete this encode if you run out of space. .
         /// </summary>
         public static string MainViewModel_LowDiskSpaceWarning {
             get {
@@ -3820,7 +3820,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your HandBrake encode is done!.
+        ///   Looks up a localized string similar to Your Ethos Media Manager encode is done!.
         /// </summary>
         public static string Notifications_EncodeDone {
             get {
@@ -3829,7 +3829,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your HandBrake queue is done!.
+        ///   Looks up a localized string similar to Your Ethos Media Manager queue is done!.
         /// </summary>
         public static string Notifications_QueueDone {
             get {
@@ -3847,7 +3847,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to About HandBrake.
+        ///   Looks up a localized string similar to About Ethos Media Manager.
         /// </summary>
         public static string Options_About {
             get {
@@ -4378,7 +4378,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can find out about the latest changes to HandBrake at:.
+        ///   Looks up a localized string similar to You can find out about the latest changes to Ethos Media Manager at:.
         /// </summary>
         public static string Options_ReleaseNotesDesc {
             get {
@@ -4839,7 +4839,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hardware encoding support is currently disabled. If you did not start HandBrake with the &quot;--no-hardware&quot; option, please make sure you are running up-to-date drivers for all graphics adaptors in this system.
+        ///   Looks up a localized string similar to Hardware encoding support is currently disabled. If you did not start Ethos Media Manager with the &quot;--no-hardware&quot; option, please make sure you are running up-to-date drivers for all graphics adaptors in this system.
         ///
         ///This will not impact any of the software encoders..
         /// </summary>
@@ -4886,7 +4886,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake&apos;s Log file directory has been cleared!.
+        ///   Looks up a localized string similar to Ethos Media Manager&apos;s Log file directory has been cleared!.
         /// </summary>
         public static string OptionsView_LogsCleared {
             get {
@@ -4931,7 +4931,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remove HandBrake from the Windows notifications control panel..
+        ///   Looks up a localized string similar to Remove Ethos Media Manager from the Windows notifications control panel..
         /// </summary>
         public static string OptionsView_NotificationRemovalText {
             get {
@@ -5048,7 +5048,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reset all built-in presets to HandBrake defaults:.
+        ///   Looks up a localized string similar to Reset all built-in presets to Ethos Media Manager defaults:.
         /// </summary>
         public static string OptionsView_ResetBuildInPresets {
             get {
@@ -5075,7 +5075,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please restart HandBrake..
+        ///   Looks up a localized string similar to Please restart Ethos Media Manager..
         /// </summary>
         public static string OptionsView_ResetSafeModeMessage {
             get {
@@ -5084,7 +5084,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reset all HandBrake settings back to defaults:.
+        ///   Looks up a localized string similar to Reset all Ethos Media Manager settings back to defaults:.
         /// </summary>
         public static string OptionsView_ResetSettingsToDefaults {
             get {
@@ -5102,7 +5102,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warning: Please note that this is a &quot;Safe Mode&quot; build of HandBrake that does not include support for hardware encoders. If you wish to use hardware encoder support, please download a non-&quot;Safe Mode&quot; build from the website..
+        ///   Looks up a localized string similar to Warning: Please note that this is a &quot;Safe Mode&quot; build of Ethos Media Manager that does not include support for hardware encoders. If you wish to use hardware encoder support, please download a non-&quot;Safe Mode&quot; build from the website..
         /// </summary>
         public static string OptionsView_SafeMode {
             get {
@@ -5237,7 +5237,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake {0} is now Available! Please check the website for release notes..
+        ///   Looks up a localized string similar to Ethos Media Manager {0} is now Available! Please check the website for release notes..
         /// </summary>
         public static string OptionsViewModel_NewUpdate {
             get {
@@ -5255,7 +5255,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website..
+        ///   Looks up a localized string similar to Ethos Media Manager is currently configured in portable mode. To update a portable install, please download the latest update from the website..
         /// </summary>
         public static string OptionsViewModel_PortableMode {
             get {
@@ -5282,7 +5282,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Are you sure you wish to reset HandBrake to default settings?.
+        ///   Looks up a localized string similar to Are you sure you wish to reset Ethos Media Manager to default settings?.
         /// </summary>
         public static string OptionsViewModel_ResetHandBrakeQuestion {
             get {
@@ -5337,7 +5337,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake requires a 64bit version of Windows 10 or later to run..
+        ///   Looks up a localized string similar to Ethos Media Manager requires a 64bit version of Windows 10 or later to run..
         /// </summary>
         public static string OsBitnessWarning {
             get {
@@ -5346,7 +5346,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake requires Windows 10 or later to run. Version 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 and 8.x) were the last versions to support these older operating systems..
+        ///   Looks up a localized string similar to Ethos Media Manager requires Windows 10 or later to run. Version 0.9.9 (XP), 0.10.5 (Vista), 1.3.3 (7 and 8.x) were the last versions to support these older operating systems..
         /// </summary>
         public static string OsVersionWarning {
             get {
@@ -5949,7 +5949,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The preset you are trying to import is from a different version of HandBrake. 
+        ///   Looks up a localized string similar to The preset you are trying to import is from a different version of Ethos Media Manager. 
         /// It may not be possible to import all the values from this preset. 
         ///
         ///Do you wish to proceed?.
@@ -5970,7 +5970,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to import the preset as it appears to be corrupted or from an older version of HandBrake..
+        ///   Looks up a localized string similar to Unable to import the preset as it appears to be corrupted or from an older version of Ethos Media Manager..
         /// </summary>
         public static string Preset_UnableToImport_Message {
             get {
@@ -6127,7 +6127,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake is unable to upgrade your presets file to a new version format.
+        ///   Looks up a localized string similar to Ethos Media Manager is unable to upgrade your presets file to a new version format.
         ///Your preset file will be archived and new one created. You will need to re-create your own presets..
         /// </summary>
         public static string Presets_PresetForceReset {
@@ -6202,7 +6202,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake was unable to load your presets file. It may have been from an older unsupported version of HandBrake or corrupted. 
+        ///   Looks up a localized string similar to Ethos Media Manager was unable to load your presets file. It may have been from an older unsupported version of Ethos Media Manager or corrupted. 
         ///
         ///Your old presets file was archived to:.
         /// </summary>
@@ -6303,7 +6303,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake is already encoding a file..
+        ///   Looks up a localized string similar to Ethos Media Manager is already encoding a file..
         /// </summary>
         public static string Queue_AlreadyEncoding {
             get {
@@ -6312,7 +6312,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please stop the current encode. If the problem persists, please restart HandBrake..
+        ///   Looks up a localized string similar to Please stop the current encode. If the problem persists, please restart Ethos Media Manager..
         /// </summary>
         public static string Queue_AlreadyEncodingSolution {
             get {
@@ -6321,7 +6321,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake has detected multiple unfinished queue files. These will be from multiple instances of HandBrake running. Would you like to recover all unfinished jobs?.
+        ///   Looks up a localized string similar to Ethos Media Manager has detected multiple unfinished queue files. These will be from multiple instances of Ethos Media Manager running. Would you like to recover all unfinished jobs?.
         /// </summary>
         public static string Queue_RecoverQueueQuestionPlural {
             get {
@@ -6330,7 +6330,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake has detected unfinished items on the queue from the last time the application was launched. Would you like to recover these?.
+        ///   Looks up a localized string similar to Ethos Media Manager has detected unfinished items on the queue from the last time the application was launched. Would you like to recover these?.
         /// </summary>
         public static string Queue_RecoverQueueQuestionSingular {
             get {
@@ -6366,7 +6366,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file may be corrupted or from an older incompatible version of HandBrake.
+        ///   Looks up a localized string similar to The file may be corrupted or from an older incompatible version of Ethos Media Manager.
         /// </summary>
         public static string Queue_UnableToRestoreFileExtended {
             get {
@@ -7172,7 +7172,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file may be corrupted or from an earlier version of HandBrake. 
+        ///   Looks up a localized string similar to The file may be corrupted or from an earlier version of Ethos Media Manager. 
         ///Only queue files from the current version are supported..
         /// </summary>
         public static string QueueViewModel_ImportFailSolution {
@@ -7389,7 +7389,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An error occurred when trying to stop the scan. Please restart HandBrake..
+        ///   Looks up a localized string similar to An error occurred when trying to stop the scan. Please restart Ethos Media Manager..
         /// </summary>
         public static string ScanService_ScanStopFailed {
             get {
@@ -7398,7 +7398,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Any settings you changed may need to be reset the next time HandBrake launches..
+        ///   Looks up a localized string similar to Any settings you changed may need to be reset the next time Ethos Media Manager launches..
         /// </summary>
         public static string SettingService_SaveErrorReset {
             get {
@@ -7515,8 +7515,8 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An Encode is currently running. Exiting HandBrake will stop this encode.
-        ///Are you sure you wish to exit HandBrake?.
+        ///   Looks up a localized string similar to An Encode is currently running. Exiting Ethos Media Manager will stop this encode.
+        ///Are you sure you wish to exit Ethos Media Manager?.
         /// </summary>
         public static string ShellViewModel_CanClose {
             get {
@@ -7525,7 +7525,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to About HandBrake.
+        ///   Looks up a localized string similar to About Ethos Media Manager.
         /// </summary>
         public static string SourceSelection_AboutHandBrake {
             get {
@@ -7714,7 +7714,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HandBrake was unable to start..
+        ///   Looks up a localized string similar to Ethos Media Manager was unable to start..
         /// </summary>
         public static string Startup_UnableToStart {
             get {
@@ -7724,7 +7724,7 @@ namespace HandBrakeWPF.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Hardware encoding support has been disabled as it is a common cause of start-up issues.
-        ///- Please try restarting HandBrake. 
+        ///- Please try restarting Ethos Media Manager. 
         ///- If the problem persists, it may be an out-of-date graphics card driver (onboard or discrete) that is causing the problem.
         ///
         ///Hardware encoding support can be re-enabled in preferences. .
@@ -8041,7 +8041,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to WebM in HandBrake only supports burned subtitles.
+        ///   Looks up a localized string similar to WebM in Ethos Media Manager only supports burned subtitles.
         ///
         ///You should change your subtitle selections.
         ///
@@ -8571,7 +8571,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your user settings file appears to be inaccessible or corrupted. You may have to delete the file and let HandBrake generate a new one..
+        ///   Looks up a localized string similar to Your user settings file appears to be inaccessible or corrupted. You may have to delete the file and let Ethos Media Manager generate a new one..
         /// </summary>
         public static string UserSettings_UnableToLoadSolution {
             get {
@@ -8948,7 +8948,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Quit HandBrake.
+        ///   Looks up a localized string similar to Quit Ethos Media Manager.
         /// </summary>
         public static string WhenDone_QuitHandBrake {
             get {

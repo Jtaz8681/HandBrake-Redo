@@ -306,7 +306,7 @@ to make bitrate allocation decisions.</value>
 Το VFR δεν είναι συμβατό με ορισμένες συσκευές αναπαραγωγής.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Όταν το HandBrake ολοκληρώσει την τρέχουσα ουρά ή κωδικοποίηση, θα εκτελέσει αυτήν την ενέργεια.</value>
+    <value>Όταν το Ethos Media Manager ολοκληρώσει την τρέχουσα ουρά ή κωδικοποίηση, θα εκτελέσει αυτήν την ενέργεια.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Περιηγηθείτε για να επιλέξετε μια νέα διαδρομή προορισμού και όνομα αρχείου για κωδικοποίηση.</value>
@@ -331,7 +331,7 @@ to make bitrate allocation decisions.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Ορισμένες πηγές ενδέχεται να περιέχουν περισσότερα από ένα βίντεο κλιπ ή μια συλλογή τίτλων. Οι πηγές Blu-ray και DVD έχουν συχνά πολλούς τίτλους.
 
-Εάν γνωρίζετε τον συγκεκριμένο τίτλο που θέλετε να κωδικοποιήσετε, μπορείτε να τον εισάγετε εδώ και το HandBrake θα σαρώσει μόνο αυτόν τον τίτλο και όχι κάθε τίτλο στο αρχείο προέλευσης. Διαφορετικά, αφήστε το πεδίο κενό.</value>
+Εάν γνωρίζετε τον συγκεκριμένο τίτλο που θέλετε να κωδικοποιήσετε, μπορείτε να τον εισάγετε εδώ και το Ethos Media Manager θα σαρώσει μόνο αυτόν τον τίτλο και όχι κάθε τίτλο στο αρχείο προέλευσης. Διαφορετικά, αφήστε το πεδίο κενό.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Προσαρμοσμένες παράμετροι Denoise (Απενεργοποίηση Θορύβου).

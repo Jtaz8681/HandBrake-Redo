@@ -193,10 +193,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>您确定吗？</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake 已在进行编码。</value>
+    <value>Ethos Media Manager 已在进行编码。</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>队列中有目标路径相同的任务。请为此任务选择一个不同的路径。
@@ -241,7 +241,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>此预设已使用您当前的设置进行了更新。</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake 检测到您的内置预设已过时，程序将对这些预设进行更新。
+    <value>Ethos Media Manager 检测到您的内置预设已过时，程序将对这些预设进行更新。
 您的自定义预设未被更新，因此您可能需要通过删除并重新添加来重新创建这些预设。
 旧版的 user_presets.xml 文件已被备份。</value>
   </data>
@@ -300,7 +300,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>预设版本</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>您尝试导入的预设来自不同版本的 HandBrake。
+    <value>您尝试导入的预设来自不同版本的 Ethos Media Manager。
 可能无法从此预设中导入所有值。
 
 您想要继续吗？</value>
@@ -309,7 +309,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法导入预设！</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>无法导入预设，因为它似乎已损坏或来自旧版的 HandBrake。</value>
+    <value>无法导入预设，因为它似乎已损坏或来自旧版的 Ethos Media Manager。</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>在添加到队列之前，必须先为输出文件设置目标路径。</value>
@@ -330,7 +330,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>您不能将文件编码到与源文件具有相同路径和文件名的目标文件中。请更改目标文件名，使其与源文件不同。</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>您的系统阻止了 HandBrake 启动网页浏览器。</value>
+    <value>您的系统阻止了 Ethos Media Manager 启动网页浏览器。</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>您仍然可以直接访问网站的帮助页面：https://handbrake.fr</value>
@@ -339,7 +339,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法导入所选预设。</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>预设可能已损坏，或者来自不受支持的旧版 HandBrake。
+    <value>预设可能已损坏，或者来自不受支持的旧版 Ethos Media Manager。
 必须在当前版本中重新创建来自旧版的预设。</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
@@ -355,7 +355,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>WebM 字幕兼容性</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>HandBrake 仅支持内嵌字幕到 WebM 格式。
+    <value>Ethos Media Manager 仅支持内嵌字幕到 WebM 格式。
 
 您应该更改您选择的字幕。
 
@@ -365,12 +365,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>找不到有效的源文件或标题。</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake 无法对所选源文件进行编码，因为它没有找到具有可编码标题的有效源文件。这可能是由以下原因之一导致的：
+    <value>Ethos Media Manager 无法对所选源文件进行编码，因为它没有找到具有可编码标题的有效源文件。这可能是由以下原因之一导致的：
 
 - 每个源媒体的标题时长小于“首选项 -&gt; 高级”中“最小标题时长”的阈值。
-- 源媒体不是有效的视频文件，或者其格式不受 HandBrake 支持。
+- 源媒体不是有效的视频文件，或者其格式不受 Ethos Media Manager 支持。
 - 您可能没有该文件的读取权限，或者另一个应用程序可能已锁定该文件。
-- 源文件可能有拷贝保护机制或包含数字版权管理 (DRM)。请注意，HandBrake 不支持移除拷贝保护。
+- 源文件可能有拷贝保护机制或包含数字版权管理 (DRM)。请注意，Ethos Media Manager 不支持移除拷贝保护。
 
 活动日志里可能包含更多信息。</value>
   </data>
@@ -432,7 +432,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>以下操作“{0}”将在 {1} 秒内执行。</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>如果问题仍然存在，请尝试重新启动 HandBrake。</value>
+    <value>如果问题仍然存在，请尝试重新启动 Ethos Media Manager。</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>没有关于此错误的更多信息。</value>
@@ -441,7 +441,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>发生未知错误。</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} 已经推出！请查看网站的发行说明。</value>
+    <value>Ethos Media Manager {0} 已经推出！请查看网站的发行说明。</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>目前没有新版软件可供更新。</value>
@@ -514,8 +514,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>正在编码：第 {0} 阶段，共 {1} 阶段，{2:00.00}%，帧率：{3:000.0}，平均帧率：{4:000.0}，剩余时间：{5}，已用时间：{6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>一个编码任务正在运行中。退出 HandBrake 将会停止此编码任务。
-您确定要退出 HandBrake 吗？</value>
+    <value>一个编码任务正在运行中。退出 Ethos Media Manager 将会停止此编码任务。
+您确定要退出 Ethos Media Manager 吗？</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>图片预览</value>
@@ -551,7 +551,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法加载预设。</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake 无法加载您的预设文件。该文件可能来自旧版 HandBrake 或已损坏。
+    <value>Ethos Media Manager 无法加载您的预设文件。该文件可能来自旧版 Ethos Media Manager 或已损坏。
 
 您的旧预设文件已归档至：</value>
   </data>
@@ -562,7 +562,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>磁盘空间不足</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>警告：您的磁盘空间不足。如果空间耗尽，HandBrake 将无法完成此次编码任务。</value>
+    <value>警告：您的磁盘空间不足。如果空间耗尽，Ethos Media Manager 将无法完成此次编码任务。</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>第 {0} 行无效。将不会导入任何内容。</value>
@@ -609,14 +609,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>源文件和输入文件的章节时长不匹配</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>尝试停止扫描时发生了错误。请重启 HandBrake。</value>
+    <value>尝试停止扫描时发生了错误。请重启 Ethos Media Manager。</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake 无法将您的预设文件升级到新版本格式。
+    <value>Ethos Media Manager 无法将您的预设文件升级到新版本格式。
 您的预设文件将被归档，新的预设文件已被创建。您需要重新创建自己的预设。</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>您更改过的所有设置可能会在下次 HandBrake 启动时被重置。</value>
+    <value>您更改过的所有设置可能会在下次 Ethos Media Manager 启动时被重置。</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>尝试保存您的首选项时出现了问题。</value>
@@ -631,7 +631,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法加载用户设置文件：{0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>您的用户设置文件似乎无法访问或已损坏。您可能需要删除该文件，让 HandBrake 可以重新生成一个新的用户设置文件。</value>
+    <value>您的用户设置文件似乎无法访问或已损坏。您可能需要删除该文件，让 Ethos Media Manager 可以重新生成一个新的用户设置文件。</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>您选择的输出目录不存在，或者您没有向该目录写入文件的权限。</value>
@@ -640,7 +640,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>创建文件夹？</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>您尝试写入的文件夹不存在。您想要 HandBrake 创建以下文件夹吗？
+    <value>您尝试写入的文件夹不存在。您想要 Ethos Media Manager 创建以下文件夹吗？
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -685,22 +685,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法恢复队列文件。</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>该文件可能已损坏，或者来自 HandBrake 较旧的不兼容版本。</value>
+    <value>该文件可能已损坏，或者来自 Ethos Media Manager 较旧的不兼容版本。</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake 已经在编码一个文件。</value>
+    <value>Ethos Media Manager 已经在编码一个文件。</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>请停止当前的编码任务。如果问题仍然存在，请重新启动 HandBrake。</value>
+    <value>请停止当前的编码任务。如果问题仍然存在，请重新启动 Ethos Media Manager。</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>预览 ({0}% 实际大小)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake 需要运行在 64 位的 Windows 10 或更高版本的操作系统上。</value>
+    <value>Ethos Media Manager 需要运行在 64 位的 Windows 10 或更高版本的操作系统上。</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake 需要 Windows 10 或更高版本才能运行。0.9.9 版 (支持 XP)、0.10.5 版 (支持 Vista)、1.3.3 版 (支持 7 和 8.x) 分别是支持这些较旧操作系统的最终版本。</value>
+    <value>Ethos Media Manager 需要 Windows 10 或更高版本才能运行。0.9.9 版 (支持 XP)、0.10.5 版 (支持 Vista)、1.3.3 版 (支持 7 和 8.x) 分别是支持这些较旧操作系统的最终版本。</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>您想要继续尝试添加剩余内容吗？</value>
@@ -1135,7 +1135,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>清除 7 天前的日志文件</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>关于 HandBrake</value>
+    <value>关于 Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>高级</value>
@@ -1433,7 +1433,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>图像设置：</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>退出 HandBrake</value>
+    <value>退出 Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>重试全部任务</value>
@@ -1691,7 +1691,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>使用系统语言</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>关于 HandBrake</value>
+    <value>关于 Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>或将文件或文件夹拖放到此处...</value>
@@ -1784,7 +1784,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>正在下载...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>HandBrake 的日志文件目录已被清除！</value>
+    <value>Ethos Media Manager 的日志文件目录已被清除！</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>注意</value>
@@ -1823,7 +1823,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>在工具栏中显示“添加选中到队列”</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>硬件编码支持当前已禁用。如果您未使用“--no-hardware”选项启动 HandBrake，请确保此系统中所有显卡的驱动程序均为最新版本。
+    <value>硬件编码支持当前已禁用。如果您未使用“--no-hardware”选项启动 Ethos Media Manager，请确保此系统中所有显卡的驱动程序均为最新版本。
 
 这不会对影响软件编码器的工作。</value>
   </data>
@@ -1911,10 +1911,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>注意：并非所有硬件编码器都有额外的设置选项。此系统上所有可用且受支持的硬件编码器都将在视频标签页的视频编码器下拉菜单中可供选择。</value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake 检测到多个未完成的队列文件。这些文件来自多个正在运行的 HandBrake 实例。您想要恢复所有未完成的任务吗？</value>
+    <value>Ethos Media Manager 检测到多个未完成的队列文件。这些文件来自多个正在运行的 Ethos Media Manager 实例。您想要恢复所有未完成的任务吗？</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake 检测到上次启动应用程序时的队列中有未完成的项目。您想要恢复这些项目吗？</value>
+    <value>Ethos Media Manager 检测到上次启动应用程序时的队列中有未完成的项目。您想要恢复这些项目吗？</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>有可恢复的队列</value>
@@ -2191,7 +2191,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>重置设置</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>您确定要将 HandBrake 重置为默认设置吗？</value>
+    <value>您确定要将 Ethos Media Manager 重置为默认设置吗？</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>自定义 (不限制)</value>
@@ -2392,7 +2392,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>缺少“hb.dll”文件。请重新安装应用程序。</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>警告：请注意，这是 HandBrake 的“安全模式”构建版本，不包含对硬件编码器的支持。如果您想要使用硬件编码器支持，请从网站下载非“安全模式”的构建版本。</value>
+    <value>警告：请注意，这是 Ethos Media Manager 的“安全模式”构建版本，不包含对硬件编码器的支持。如果您想要使用硬件编码器支持，请从网站下载非“安全模式”的构建版本。</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>黑色</value>
@@ -2440,7 +2440,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>默认的自动名称路径无效。{0} 不能在 {1} 前面</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>您想让 HandBrake 自动检查更新吗？
+    <value>您想让 Ethos Media Manager 自动检查更新吗？
 
 您可以在“首选项 -&gt; 常规 -&gt; 检查更新“中更改设置。</value>
   </data>
@@ -2506,13 +2506,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>您确定要重置所有内置预设吗？</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>重置所有内置预设为 HandBrake 的默认值。</value>
+    <value>重置所有内置预设为 Ethos Media Manager 的默认值。</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(用户预设不会被重置)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>重置所有 HandBrake 设置为默认值：</value>
+    <value>重置所有 Ethos Media Manager 设置为默认值：</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>内置预设</value>
@@ -2530,20 +2530,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>无法读取队列文件</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>该文件可能已损坏或来自 HandBrake 的早期版本。
+    <value>该文件可能已损坏或来自 Ethos Media Manager 的早期版本。
 仅支持当前版本的队列文件。</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake 编码任务已完成！</value>
+    <value>Ethos Media Manager 编码任务已完成！</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake 队列已完成！</value>
+    <value>Ethos Media Manager 队列已完成！</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>这也将禁用 "完成时" 标签页上的“显示 Windows 任务栏通知”选项。如果您想重新激活此功能，请重新启用这些选项。</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>从 Windows 通知控制面板中移除 HandBrake。</value>
+    <value>从 Windows 通知控制面板中移除 Ethos Media Manager。</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>已卸载</value>
@@ -2603,23 +2603,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>在支持的情况下，优先使用多个媒体引擎来加速单个编码任务。禁用此选项会把多个并发编码任务平均分配到所有媒体引擎。</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>打开 HandBrake</value>
+    <value>打开 Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>硬件编码支持已被禁用，因为这是导致启动问题的常见原因。
-- 请尝试重新启动 HandBrake。
+- 请尝试重新启动 Ethos Media Manager。
 - 如果问题仍然存在，可能是过时的显卡驱动程序 (集成显卡或独立显卡) 导致了该问题。
 
 硬件编码支持可以在首选项中重新启用。</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake 无法启动。</value>
+    <value>Ethos Media Manager 无法启动。</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>重置安全模式</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>请重新启动 HandBrake。</value>
+    <value>请重新启动 Ethos Media Manager。</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>导出队列统计数据 (csv)</value>
@@ -2933,7 +2933,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>运行脚本 / 可执行文件：</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake 当前已配置为免安装模式。要更新免安装模式的软件，请从网站下载最新版本的软件包。</value>
+    <value>Ethos Media Manager 当前已配置为免安装模式。要更新免安装模式的软件，请从网站下载最新版本的软件包。</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>添加行</value>
@@ -3014,7 +3014,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>发行说明</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>您可以在以下网址了解 HandBrake 的最新变化：</value>
+    <value>您可以在以下网址了解 Ethos Media Manager 的最新变化：</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>菜单</value>

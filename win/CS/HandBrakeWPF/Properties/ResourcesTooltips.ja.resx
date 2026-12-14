@@ -306,7 +306,7 @@ FFMpegとTheoraのスケールはより直線的です。
 いくつかのプレイヤーには対応していません。</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>HandBrakeが現在のキューやエンコードを完了した時にこのアクションを実行します。</value>
+    <value>Ethos Media Managerが現在のキューやエンコードを完了した時にこのアクションを実行します。</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>エンコード用に保存先パスとファイル名を参照して選択してください。</value>

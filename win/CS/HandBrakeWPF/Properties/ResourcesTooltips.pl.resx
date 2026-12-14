@@ -307,7 +307,7 @@ do podejmowania decyzji o alokacji przepływności.</value>
 VFR nie jest kompatybilny z niektórymi odtwarzaczami.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Gdy HandBrake zakończy bieżącą kolejkę lub zakoduje, wykona tę akcję.</value>
+    <value>Gdy Ethos Media Manager zakończy bieżącą kolejkę lub zakoduje, wykona tę akcję.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Przeglądaj, aby wybrać nową ścieżkę docelową i nazwę pliku do kodowania.</value>
@@ -332,7 +332,7 @@ Zastępuje wszystkie ustawienia kodowania. Ustawienia można dalej dostosowywać
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Niektóre źródła mogą zawierać więcej niż jeden klip wideo lub zbiór tytułów. Źródła Blu-ray i DVD często mają wiele tytułów.
 
-Jeśli znasz konkretny tytuł, który chcesz zakodować, możesz go tutaj wprowadzić, a HandBrake zeskanuje tylko ten tytuł, a nie każdy tytuł w pliku źródłowym. W przeciwnym razie pozostaw to pole puste.</value>
+Jeśli znasz konkretny tytuł, który chcesz zakodować, możesz go tutaj wprowadzić, a Ethos Media Manager zeskanuje tylko ten tytuł, a nie każdy tytuł w pliku źródłowym. W przeciwnym razie pozostaw to pole puste.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Niestandardowe parametry odszumiania.

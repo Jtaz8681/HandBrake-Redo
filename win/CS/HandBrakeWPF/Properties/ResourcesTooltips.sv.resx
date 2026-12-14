@@ -309,7 +309,7 @@ för bitfrekvensen.</value>
 VFR är inte kompatibel med vissa uppspelare.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>När HandBrake har färdigställt den aktuella kön eller kodning så kommer denna åtgärd att genomföras.</value>
+    <value>När Ethos Media Manager har färdigställt den aktuella kön eller kodning så kommer denna åtgärd att genomföras.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Bläddra för att välja en ny målsökväg och filnamn för din kodning.</value>
@@ -334,7 +334,7 @@ VFR är inte kompatibel med vissa uppspelare.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Vissa källor kan innehålla fler än ett videoklipp, eller en samling titlar. Blu-ray och dvd-källor har ofta flera titlar.
 
-Om du vet den specifika titeln som du önskar att koda så kan du ange den här och HandBrake kommer att läsa in endast den istället för varenda titel i källfilen. Lämna detta fält tomt om du inte vet.</value>
+Om du vet den specifika titeln som du önskar att koda så kan du ange den här och Ethos Media Manager kommer att läsa in endast den istället för varenda titel i källfilen. Lämna detta fält tomt om du inte vet.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Anpassade parametrar för Denoise.

@@ -306,7 +306,7 @@ bit hızı tahsis kararları vermek için kullanılır.</value>
 VFR bazı oynatıcılarla uyumlu değil.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>HandBrake mevcut sıra görevini tamamladığında veya kodlama bittiğinde burada belirtilen işlemi gerçekleştirecek.</value>
+    <value>Ethos Media Manager mevcut sıra görevini tamamladığında veya kodlama bittiğinde burada belirtilen işlemi gerçekleştirecek.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Kodlamanız için yeni bir hedef yolu ve dosya adı seçmek üzere göz atın.</value>
@@ -331,7 +331,7 @@ Tüm kodlama ayarlarını geçersiz kılar. Bir ön ayar seçildikten sonra ayar
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Bazı Kaynaklar birden fazla video klip veya bir Başlık koleksiyonu içerebilir. Blu-ray ve DVD Kaynaklarında genellikle birden fazla Başlık bulunur.
 
-Kodlamak istediğiniz bir başlığı biliyorsanız, buraya girebilirsiniz ve HandBrake kaynak dosyadaki tüm başlıkları inceleme yerine yalnızca o başlığı inceleyecektir. Aksi takdirde, alanı boş bırakın.</value>
+Kodlamak istediğiniz bir başlığı biliyorsanız, buraya girebilirsiniz ve Ethos Media Manager kaynak dosyadaki tüm başlıkları inceleme yerine yalnızca o başlığı inceleyecektir. Aksi takdirde, alanı boş bırakın.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Özel  Gürültü Giderme Parametreleri.

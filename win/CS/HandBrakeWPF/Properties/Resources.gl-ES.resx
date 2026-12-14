@@ -184,10 +184,10 @@ Deberías recibir unha copia da Licenza Pública Xeral de GNU xunto con este pro
     <value>Estás certo?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>Ethos Media Manager</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake xa está codificando.</value>
+    <value>Ethos Media Manager xa está codificando.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hai tarefas na cola co mesmo camiño de destino. Por favor, elixe un camiño diferente para esta tarefa.
@@ -232,7 +232,7 @@ Pode que queiras configurar as opcións de nomeado automático de ficheiros no "
     <value>O predefinido actualizouse agora cos teus axustes actuais.</value>
   </data>
   <data name="Main_PresetUpdateNotification" xml:space="preserve">
-    <value>HandBrake determinou que os teus predefinidos incorporados están desactualizados... Estes predefinidos actualizaranse agora. Os teus predefinidos personalizados non foron actualizados, así que pode que teñas que recrealos eliminándoos e volvéndoos engadir. O ficheiro anterior user_presets.xml foi gardado como copia de seguridade.</value>
+    <value>Ethos Media Manager determinou que os teus predefinidos incorporados están desactualizados... Estes predefinidos actualizaranse agora. Os teus predefinidos personalizados non foron actualizados, así que pode que teñas que recrealos eliminándoos e volvéndoos engadir. O ficheiro anterior user_presets.xml foi gardado como copia de seguridade.</value>
   </data>
   <data name="Main_QueueFinished" xml:space="preserve">
     <value>Cola Rematada</value>
@@ -289,7 +289,7 @@ Pode que queiras configurar as opcións de nomeado automático de ficheiros no "
     <value>Versión do predefinido</value>
   </data>
   <data name="Preset_OldVersion_Message" xml:space="preserve">
-    <value>O predefinido que estás intentando importar é dunha versión diferente de HandBrake. 
+    <value>O predefinido que estás intentando importar é dunha versión diferente de Ethos Media Manager. 
 Pode que non sexa posible importar todos os valores deste predefinido.
 
 Desexas continuar?</value>
@@ -298,7 +298,7 @@ Desexas continuar?</value>
     <value>Imposible importar o predefinido!</value>
   </data>
   <data name="Preset_UnableToImport_Message" xml:space="preserve">
-    <value>Imposible importar o predefinido, xa que parece estar corrompido ou é dunha versión anterior de HandBrake.</value>
+    <value>Imposible importar o predefinido, xa que parece estar corrompido ou é dunha versión anterior de Ethos Media Manager.</value>
   </data>
   <data name="Main_SetDestination" xml:space="preserve">
     <value>Debes primeiro establecer o camiño de destino para o ficheiro de saída antes de engadilo á cola.</value>
@@ -319,7 +319,7 @@ Desexas continuar?</value>
     <value>Non podes codificar a un ficheiro co mesmo camiño e nome que o ficheiro de orixe. Actualiza o nome do ficheiro de destino para que non coincida co ficheiro de orixe.</value>
   </data>
   <data name="Main_UnableToLoadHelpMessage" xml:space="preserve">
-    <value>O teu sistema impediu que HandBrake abrira un navegador web.</value>
+    <value>O teu sistema impediu que Ethos Media Manager abrira un navegador web.</value>
   </data>
   <data name="Main_UnableToLoadHelpSolution" xml:space="preserve">
     <value>Aínda podes acceder ás páxinas de axuda visitando o sitio web directamente en: https://handbrake.fr</value>
@@ -328,7 +328,7 @@ Desexas continuar?</value>
     <value>Non se pode importar a predefinición escollida.</value>
   </data>
   <data name="Main_PresetImportFailedSolution" xml:space="preserve">
-    <value>A predefinición pode estar corrompida ou ser dunha versión anterior de HandBrake que non é compatible. As predefinicións de versións anteriores deben ser re-creadas na versión actual.</value>
+    <value>A predefinición pode estar corrompida ou ser dunha versión anterior de Ethos Media Manager que non é compatible. As predefinicións de versións anteriores deben ser re-creadas na versión actual.</value>
   </data>
   <data name="Video_EncoderExtraArgsTooltip" xml:space="preserve">
     <value>Argumentos adicionais avanzados que se poden pasar ao codificador de vídeo.</value>
@@ -343,7 +343,7 @@ Pista de son externa preferida, senón a primeira - Se existe a pista de son ext
     <value>Compatibilidade de subtítulos WebM</value>
   </data>
   <data name="Subtitles_WebmSubtitleIncompatibilityError" xml:space="preserve">
-    <value>WebM en HandBrake só admite subtítulos incorporados.
+    <value>WebM en Ethos Media Manager só admite subtítulos incorporados.
 
 Mensaxe de advertencia:
 Debes cambiar as túas escollas de subtítulos. Se continúas, os teus subtítulos non incorporados perderanse.</value>
@@ -352,12 +352,12 @@ Debes cambiar as túas escollas de subtítulos. Se continúas, os teus subtítul
     <value>Non se atopou ningunha fonte ou título válido.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake non poderá codificar a fonte escollida, xa que non atopou unha fonte válida con títulos para codificar. Isto pode deberse a unha das seguintes razóns:
+    <value>Ethos Media Manager non poderá codificar a fonte escollida, xa que non atopou unha fonte válida con títulos para codificar. Isto pode deberse a unha das seguintes razóns:
 
 - A duración de cada título da fonte está por debaixo do límite de "Duración mínima do título" na opción de 'Preferencias &gt; Avanzado'.
-- O ficheiro da fonte non é un ficheiro de vídeo válido ou está nun formato que HandBrake non soporta.
+- O ficheiro da fonte non é un ficheiro de vídeo válido ou está nun formato que Ethos Media Manager non soporta.
 - Pode que non teñas acceso de lectura ao ficheiro ou que outra aplicación teña un bloqueo sobre o ficheiro.
-- A fonte pode estar protexida contra copias ou incluír DRM. Por favor, nota que HandBrake non soporta a eliminación de proteccións contra copias.
+- A fonte pode estar protexida contra copias ou incluír DRM. Por favor, nota que Ethos Media Manager non soporta a eliminación de proteccións contra copias.
 
 O rexistro de actividade pode ter máis información.</value>
   </data>
@@ -419,7 +419,7 @@ O rexistro de actividade pode ter máis información.</value>
     <value>A seguinte acción '{0}' ocorrerá en {1} segundos.</value>
   </data>
   <data name="ErrorViewModel_IfTheProblemPersists" xml:space="preserve">
-    <value>Se o problema persiste, por favor, intenta reiniciar HandBrake.</value>
+    <value>Se o problema persiste, por favor, intenta reiniciar Ethos Media Manager.</value>
   </data>
   <data name="ErrorViewModel_NoFurtherInformation" xml:space="preserve">
     <value>Non hai información adicional dispoñible sobre este erro.</value>
@@ -428,7 +428,7 @@ O rexistro de actividade pode ter máis información.</value>
     <value>Ocorreu un Erro Descoñecido</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>HandBrake {0} xa está dispoñible! Consulta o sitio web para ver as notas da versión.</value>
+    <value>Ethos Media Manager {0} xa está dispoñible! Consulta o sitio web para ver as notas da versión.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Non hai novas actualizacións neste intre.</value>
@@ -501,8 +501,8 @@ Ningún ficheiro codificado será eliminado con esta operación.</value>
     <value>Codificación: Pasada {0} de {1}, {2:00.00}%, FPS: {3:00.00}%, FPS medio: {4:000.0}, Tempo restante: {5}, Tempo transcorrido: {6:d\:hh\:mm\:ss}</value>
   </data>
   <data name="ShellViewModel_CanClose" xml:space="preserve">
-    <value>Hai unha codificación en curso. Saír de HandBrake deterá esta codificación.
-Estás certo de que desexas saír de HandBrake?</value>
+    <value>Hai unha codificación en curso. Saír de Ethos Media Manager deterá esta codificación.
+Estás certo de que desexas saír de Ethos Media Manager?</value>
   </data>
   <data name="StaticPreviewViewModel_Title" xml:space="preserve">
     <value>Vista previa da imaxe</value>
@@ -517,7 +517,7 @@ Estás certo de que desexas saír de HandBrake?</value>
     <value>Non se puido atopar o ficheiro de vista previa. Ou o ficheiro foi eliminado ou a codificación fallou. Consulta o rexistro de actividade para obter máis detalles.</value>
   </data>
   <data name="StaticPreviewViewModel_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake xa está codificando un vídeo! Só se pode codificar un ficheiro á vez.</value>
+    <value>Ethos Media Manager xa está codificando un vídeo! Só se pode codificar un ficheiro á vez.</value>
   </data>
   <data name="SubtitlesViewModel_SubDefaults" xml:space="preserve">
     <value>Subtítulos predeterminados</value>
@@ -538,7 +538,7 @@ Estás certo de que desexas saír de HandBrake?</value>
     <value>Non se poden cargar as predefinicións.</value>
   </data>
   <data name="PresetService_UnableToLoadPresets" xml:space="preserve">
-    <value>HandBrake non puido cargar o teu ficheiro de predefinicións. Pode ser dunha versión anterior non compatible de HandBrake ou estar corrompido.
+    <value>Ethos Media Manager non puido cargar o teu ficheiro de predefinicións. Pode ser dunha versión anterior non compatible de Ethos Media Manager ou estar corrompido.
 
 O teu antigo ficheiro de predefinicións foi arquivado en:</value>
   </data>
@@ -549,7 +549,7 @@ O teu antigo ficheiro de predefinicións foi arquivado en:</value>
     <value>Espazo en disco insuficiente</value>
   </data>
   <data name="MainViewModel_LowDiskSpaceWarning" xml:space="preserve">
-    <value>Aviso: Estás quedando sen espazo no disco. HandBrake non poderá completar esta codificación se te quedas sen espazo.</value>
+    <value>Aviso: Estás quedando sen espazo no disco. Ethos Media Manager non poderá completar esta codificación se te quedas sen espazo.</value>
   </data>
   <data name="ChaptersViewModel_UnableToImportChaptersMalformedLineMsg" xml:space="preserve">
     <value>A liña {0} é inválida. Non se importará nada.</value>
@@ -597,14 +597,14 @@ Estás certo de que desexas importar os nomes dos capítulos?</value>
     <value>A duración dos capítulos non coincide entre o medio de orixe e o ficheiro de entrada</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Produciuse un erro ao tentar deter a exploración. Por favor, reinicia HandBrake.</value>
+    <value>Produciuse un erro ao tentar deter a exploración. Por favor, reinicia Ethos Media Manager.</value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
-    <value>HandBrake non pode actualizar o teu ficheiro de predefinicións ao novo formato de versión.
+    <value>Ethos Media Manager non pode actualizar o teu ficheiro de predefinicións ao novo formato de versión.
 O teu ficheiro de predefinicións será arquivado e crearase un novo. Terás que voltar crear as túas propias predefinicións.</value>
   </data>
   <data name="SettingService_SaveErrorReset" xml:space="preserve">
-    <value>Calquera configuración que mudaras pode precisar ser restablecida a próxima vez que se inicie HandBrake.</value>
+    <value>Calquera configuración que mudaras pode precisar ser restablecida a próxima vez que se inicie Ethos Media Manager.</value>
   </data>
   <data name="UserSettings_AnErrorOccurred" xml:space="preserve">
     <value>Produciuse un problema ao tentar gardar as túas preferencias.</value>
@@ -619,7 +619,7 @@ O teu ficheiro de predefinicións será arquivado e crearase un novo. Terás que
     <value>Non se pode cargar o ficheiro de configuración de usuario: {0}</value>
   </data>
   <data name="UserSettings_UnableToLoadSolution" xml:space="preserve">
-    <value>Parece que o teu ficheiro de configuración de usuario non é accesible ou está corrompido. É posible que teñas que eliminar o ficheiro e permitir que HandBrake xere un novo.</value>
+    <value>Parece que o teu ficheiro de configuración de usuario non é accesible ou está corrompido. É posible que teñas que eliminar o ficheiro e permitir que Ethos Media Manager xere un novo.</value>
   </data>
   <data name="Main_NoPermissionsOrMissingDirectory" xml:space="preserve">
     <value>O directorio de saída que escolliches ou non existe, ou non tes permisos para escribir ficheiros nel.</value>
@@ -628,7 +628,7 @@ O teu ficheiro de predefinicións será arquivado e crearase un novo. Terás que
     <value>Crear cartafol?</value>
   </data>
   <data name="DirectoryUtils_CreateFolderMsg" xml:space="preserve">
-    <value>O cartafol no que estás tentando escribir non existe. Queres que HandBrake cree o seguinte cartafol?
+    <value>O cartafol no que estás tentando escribir non existe. Queres que Ethos Media Manager cree o seguinte cartafol?
 {0}</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDir" xml:space="preserve">
@@ -673,22 +673,22 @@ Desexas continuar?</value>
     <value>Non se pode restaurar o ficheiro da cola.</value>
   </data>
   <data name="Queue_UnableToRestoreFileExtended" xml:space="preserve">
-    <value>O ficheiro pode estar corrompido ou ser dunha versión anterior non compatible de HandBrake</value>
+    <value>O ficheiro pode estar corrompido ou ser dunha versión anterior non compatible de Ethos Media Manager</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake xa está codificando un ficheiro.</value>
+    <value>Ethos Media Manager xa está codificando un ficheiro.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
-    <value>Por favor, detén a codificación actual. Se o problema persiste, reinicia HandBrake.</value>
+    <value>Por favor, detén a codificación actual. Se o problema persiste, reinicia Ethos Media Manager.</value>
   </data>
   <data name="StaticPreviewView_Title" xml:space="preserve">
     <value>Vista previa ({0}% do tamaño real)</value>
   </data>
   <data name="OsBitnessWarning" xml:space="preserve">
-    <value>HandBrake require unha versión de 64 bits de Windows 10 ou posterior para funcionar.</value>
+    <value>Ethos Media Manager require unha versión de 64 bits de Windows 10 ou posterior para funcionar.</value>
   </data>
   <data name="OsVersionWarning" xml:space="preserve">
-    <value>HandBrake require Windows 10 ou posterior para funcionar. As versións 0.9.9 (XP), 0.10.5 (Vista) e 1.3.3 (7 e 8.x) foron as últimas en soportar estes sistemas operativos máis antigos.</value>
+    <value>Ethos Media Manager require Windows 10 ou posterior para funcionar. As versións 0.9.9 (XP), 0.10.5 (Vista) e 1.3.3 (7 e 8.x) foron as últimas en soportar estes sistemas operativos máis antigos.</value>
   </data>
   <data name="Main_ContinueAddingToQueue" xml:space="preserve">
     <value>Desexas continuar intentando engadir o resto?</value>
@@ -1125,7 +1125,7 @@ Suxestión: O comportamento de sobrescritura de ficheiros pódese controlar nas 
     <value>Limpar os arquivos de log con máis de 7 días</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Acerca de HandBrake</value>
+    <value>Acerca de Ethos Media Manager</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avanzado</value>
@@ -1423,7 +1423,7 @@ VLC e MPC-HC son compatibles. Outros reproductores tamén poden funcionar, pero 
     <value>Configuración da imaxe:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Saír de HandBrake</value>
+    <value>Saír de Ethos Media Manager</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintentar todas as tarefas</value>
@@ -1681,7 +1681,7 @@ VLC e MPC-HC son compatibles. Outros reproductores tamén poden funcionar, pero 
     <value>Usa a lingua do sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Acerca de HandBrake</value>
+    <value>Acerca de Ethos Media Manager</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Ou solta un ficheiro, conxunto de ficheiros ou cartafol aquí ...</value>
@@ -1774,7 +1774,7 @@ VLC e MPC-HC son compatibles. Outros reproductores tamén poden funcionar, pero 
     <value>Descargando...</value>
   </data>
   <data name="OptionsView_LogsCleared" xml:space="preserve">
-    <value>O directorio de ficheiros de rexistro de HandBrake foi borrado!</value>
+    <value>O directorio de ficheiros de rexistro de Ethos Media Manager foi borrado!</value>
   </data>
   <data name="OptionsView_Notice" xml:space="preserve">
     <value>Aviso</value>
@@ -1813,7 +1813,7 @@ VLC e MPC-HC son compatibles. Outros reproductores tamén poden funcionar, pero 
     <value>Amosar 'Engadir escolla á cola' na barra de ferramentas</value>
   </data>
   <data name="OptionsView_HardwareDetectFailed" xml:space="preserve">
-    <value>O soporte de codificación por hardware está actualmente desactivado. Se non iniciaches HandBrake coa opción “--no-hardware”, asegúrate de que estás executando os controladores actualizados para todos os adaptadores gráficos deste sistema.
+    <value>O soporte de codificación por hardware está actualmente desactivado. Se non iniciaches Ethos Media Manager coa opción “--no-hardware”, asegúrate de que estás executando os controladores actualizados para todos os adaptadores gráficos deste sistema.
 
 Isto non afectará a ningún dos codificadores de software.</value>
   </data>
@@ -1902,10 +1902,10 @@ Podes arrastrar soltar ou introducir o texto de arriba.</value>
  </value>
   </data>
   <data name="Queue_RecoverQueueQuestionPlural" xml:space="preserve">
-    <value>HandBrake detectou varios ficheiros de cola non rematados. Estes provirán de múltiples instancias de HandBrake en execución. Queres recuperar todas as tarefas non rematadas?</value>
+    <value>Ethos Media Manager detectou varios ficheiros de cola non rematados. Estes provirán de múltiples instancias de Ethos Media Manager en execución. Queres recuperar todas as tarefas non rematadas?</value>
   </data>
   <data name="Queue_RecoverQueueQuestionSingular" xml:space="preserve">
-    <value>HandBrake detectou elementos inacabados na cola desde a última vez que se lanzou a aplicación. Queres recuperalos?</value>
+    <value>Ethos Media Manager detectou elementos inacabados na cola desde a última vez que se lanzou a aplicación. Queres recuperalos?</value>
   </data>
   <data name="Queue_RecoveryPossible" xml:space="preserve">
     <value>Recuperación da cola posible</value>
@@ -2182,7 +2182,7 @@ Por favor, elixe un predefinido diferente.</value>
     <value>Restablecer configuracións</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrakeQuestion" xml:space="preserve">
-    <value>Estás certo de que queres restablecer HandBrake aos axustes predeterminados?</value>
+    <value>Estás certo de que queres restablecer Ethos Media Manager aos axustes predeterminados?</value>
   </data>
   <data name="PaddingMode_Custom" xml:space="preserve">
     <value>Personalizado (sen limitacións)</value>
@@ -2383,7 +2383,7 @@ Por favor, elixe un predefinido diferente.</value>
     <value>Ficheiro "hb.dll" faltante. Por favor, reinstala.</value>
   </data>
   <data name="OptionsView_SafeMode" xml:space="preserve">
-    <value>Aviso: Por favor, ten en conta que esta é unha versión "Modo Seguro" de HandBrake que non inclúe soporte para codificadores de hardware. Se desexas utilizar o soporte para codificadores de hardware, por favor, descarga unha versión non "Modo Seguro" desde o sitio web.</value>
+    <value>Aviso: Por favor, ten en conta que esta é unha versión "Modo Seguro" de Ethos Media Manager que non inclúe soporte para codificadores de hardware. Se desexas utilizar o soporte para codificadores de hardware, por favor, descarga unha versión non "Modo Seguro" desde o sitio web.</value>
   </data>
   <data name="PadColour_Black" xml:space="preserve">
     <value>Negro</value>
@@ -2431,7 +2431,7 @@ O último directorio utilizado para esta xanela foi restablecido para previr err
     <value>O camiño predeterminado do nome automático non era válido. {0} non debe estar antes de {1}</value>
   </data>
   <data name="FirstRun_EnableUpdateCheck" xml:space="preserve">
-    <value>Gustaríache permitir que HandBrake comprobe automaticamente se hai actualizacións?
+    <value>Gustaríache permitir que Ethos Media Manager comprobe automaticamente se hai actualizacións?
 
 Podes cambiar a túa escolla en calquer intre modificando as opcións en Preferencias -&gt; Xeral -&gt; Comprobar se hai actualizacións.</value>
   </data>
@@ -2497,13 +2497,13 @@ Podes cambiar a túa escolla en calquer intre modificando as opcións en Prefere
     <value>Estás certo de que queres restablecer todas as predefinicións incorporadas?</value>
   </data>
   <data name="OptionsView_ResetBuildInPresets" xml:space="preserve">
-    <value>Restablecer todas as predefinicións incorporadas as predeterminadas de HandBrake:</value>
+    <value>Restablecer todas as predefinicións incorporadas as predeterminadas de Ethos Media Manager:</value>
   </data>
   <data name="OptionsView_ResetBuildInPresetsNotice" xml:space="preserve">
     <value>(As predefinicións de usuario non serán restablecidas)</value>
   </data>
   <data name="OptionsView_ResetSettingsToDefaults" xml:space="preserve">
-    <value>Restablecer todas as configuracións de HandBrake as predeterminadas:</value>
+    <value>Restablecer todas as configuracións de Ethos Media Manager as predeterminadas:</value>
   </data>
   <data name="Options_BuiltInPresets" xml:space="preserve">
     <value>Predefinicións incorporadas</value>
@@ -2521,20 +2521,20 @@ Podes cambiar a túa escolla en calquer intre modificando as opcións en Prefere
     <value>Non se pode ler o ficheiro da cola.</value>
   </data>
   <data name="QueueViewModel_ImportFailSolution" xml:space="preserve">
-    <value>O ficheiro pode estar corrompido ou ser dunha versión anterior de HandBrake.
+    <value>O ficheiro pode estar corrompido ou ser dunha versión anterior de Ethos Media Manager.
 Só se soportan ficheiros de cola da versión actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A túa codificación de HandBrake rematou!</value>
+    <value>A túa codificación de Ethos Media Manager rematou!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A túa cola de HandBrake rematou!</value>
+    <value>A túa cola de Ethos Media Manager rematou!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Isto tamén desactivará as opcións de amosar notificacións da barra de tarefas de Windows na lapela 'Cando remate'. Rehabilita estas opcións se desexas volver activar esta función.</value>
   </data>
   <data name="OptionsView_NotificationRemovalText" xml:space="preserve">
-    <value>Suprimir HandBrake do panel de control de notificacións de Windows.</value>
+    <value>Suprimir Ethos Media Manager do panel de control de notificacións de Windows.</value>
   </data>
   <data name="OptionsView_UninstallMessageBoxHeader" xml:space="preserve">
     <value>Desinstalado</value>
@@ -2594,23 +2594,23 @@ Só se soportan ficheiros de cola da versión actual.</value>
     <value>Prefire o uso de múltiples motores multimedia para acelerar unha única codificación onde sexa compatible. Desactiva para permitir a distribución da carga en múltiples codificacións paralelas a través de motores multimedia.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Abrir HandBrake</value>
+    <value>Abrir Ethos Media Manager</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>O soporte de codificación por hardware foi desactivado, xa que é unha causa común de problemas ao iniciar.
 
-Por favor, tenta reiniciar HandBrake.
+Por favor, tenta reiniciar Ethos Media Manager.
 Se o problema persiste, pode que se trate dun controlador da tarxeta gráfica desactualizado (integrado ou discreto) que está causando o problema.
 O soporte de codificación por hardware pode volver a activarse nas preferencias.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake non puido iniciar.</value>
+    <value>Ethos Media Manager non puido iniciar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Restablecer o Modo Seguro</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Por favor, reinicia HandBrake.</value>
+    <value>Por favor, reinicia Ethos Media Manager.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportar datos estatísticos da cola (csv)</value>
@@ -2925,7 +2925,7 @@ Para permitir múltiples codificacións simultáneas, activa "Aillamento de proc
     <value>Executa Guión / Executábel:</value>
   </data>
   <data name="OptionsViewModel_PortableMode" xml:space="preserve">
-    <value>HandBrake está actualmente configurado en modo portátil. Para actualizar unha instalación portátil, descargue a última actualización dende o sitio web.</value>
+    <value>Ethos Media Manager está actualmente configurado en modo portátil. Para actualizar unha instalación portátil, descargue a última actualización dende o sitio web.</value>
   </data>
   <data name="MetaData_Add" xml:space="preserve">
     <value>Engadir Fila</value>
@@ -3006,7 +3006,7 @@ Para permitir múltiples codificacións simultáneas, activa "Aillamento de proc
     <value>Notas da versión</value>
   </data>
   <data name="Options_ReleaseNotesDesc" xml:space="preserve">
-    <value>Podes consultar os últimos trocos de HandBrake en:</value>
+    <value>Podes consultar os últimos trocos de Ethos Media Manager en:</value>
   </data>
   <data name="PresetUiType_Menu" xml:space="preserve">
     <value>Menú</value>

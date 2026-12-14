@@ -289,7 +289,7 @@ A opción 'Taxa de bits' é un requisito previo. Durante as pasadas de análise,
 VFR non é compatible con algúns reproductores.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Cando HandBrake remate a cola ou codificación actual, realizará esta acción.</value>
+    <value>Cando Ethos Media Manager remate a cola ou codificación actual, realizará esta acción.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Navega para escoller un novo camiño de destino e nome de ficheiro para a túa codificación.</value>
@@ -314,7 +314,7 @@ Substitúe todas as configuracións de codificación. As configuracións poden s
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Algunhas fontes poden conter máis dun clip de vídeo ou unha colección de títulos. As fontes de Blu-ray e DVD adoitan ter múltiples títulos.
 
-Se sabes o título específico que desexas codificar, pódelo introducir aquí e HandBrake escaneará só ese título en vez de todos os títulos do ficheiro de fonte. Doutra banda, deixa o campo en branco.</value>
+Se sabes o título específico que desexas codificar, pódelo introducir aquí e Ethos Media Manager escaneará só ese título en vez de todos os títulos do ficheiro de fonte. Doutra banda, deixa o campo en branco.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parámetros personalizados de Eliminar ruído.

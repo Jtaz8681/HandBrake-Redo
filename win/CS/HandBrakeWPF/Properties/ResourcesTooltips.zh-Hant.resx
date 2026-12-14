@@ -294,7 +294,7 @@ FFMpeg 及 Theora 的尺度較線性，且沒有非破壞性壓縮模式。</val
 某些播放器可能無法支援。</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>當 HandBrake 完成目前的佇列或編碼，將執行此動作。</value>
+    <value>當 Ethos Media Manager 完成目前的佇列或編碼，將執行此動作。</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>瀏覽並選取輸出檔案的路徑及檔名。</value>
@@ -319,7 +319,7 @@ FFMpeg 及 Theora 的尺度較線性，且沒有非破壞性壓縮模式。</val
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>有些來源可能包含多個影片片段或標題。藍光光碟及 DVD 來源常有多個標題。
 
-您可以指定欲編碼的標題名稱。此欄位為空時 HandBrake 才會掃描來源檔中的所有標題。</value>
+您可以指定欲編碼的標題名稱。此欄位為空時 Ethos Media Manager 才會掃描來源檔中的所有標題。</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>自訂的降噪參數。

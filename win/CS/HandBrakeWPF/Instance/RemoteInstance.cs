@@ -305,7 +305,7 @@ namespace HandBrakeWPF.Instance
                 catch (Exception exc)
                 {
                     startRequested = false;
-                    this.ServiceLogMessage("Unable to start job. HandBrake was unable to communicate with the worker process. This may be getting blocked by security software. Try running without process isolation. See Tools Menu -> Preferences -> Advanced." + Environment.NewLine + exc.ToString());
+                    this.ServiceLogMessage("Unable to start job. Ethos Media Manager was unable to communicate with the worker process. This may be getting blocked by security software. Try running without process isolation. See Tools Menu -> Preferences -> Advanced." + Environment.NewLine + exc.ToString());
                     this.EncodeCompleted?.Invoke(sender: this, e: new EncodeCompletedEventArgs(4));
                     return;
                 }

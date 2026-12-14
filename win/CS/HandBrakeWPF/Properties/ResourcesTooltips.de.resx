@@ -305,7 +305,7 @@ Zuweisungen der Bitrate zu treffen.</value>
 VFR ist nicht kompatibel mit manchen Abspielgeräten.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Sobald HandBrake die momentane Warteschlange oder Encodierung beendet hat wird diese Aktion ausgeführt.</value>
+    <value>Sobald Ethos Media Manager die momentane Warteschlange oder Encodierung beendet hat wird diese Aktion ausgeführt.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Navigieren, um einen neuen Zielpfad und Dateinamen für die Encodierung auszuwählen.</value>
@@ -330,7 +330,7 @@ VFR ist nicht kompatibel mit manchen Abspielgeräten.</value>
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Einige Quellen können mehr als einen Videoclip oder eine Sammlung von Titeln enthalten. Blu-ray- und DVD-Quellen haben oft mehrere Titel.
 
-Wenn Sie den spezifischen Titel kennen, den Sie encodieren möchten, können Sie ihn hier eingeben und HandBrake wird nur diesen Titel und nicht alle Titel in der Quelldatei einlesen. Andernfalls lassen Sie das Feld leer.</value>
+Wenn Sie den spezifischen Titel kennen, den Sie encodieren möchten, können Sie ihn hier eingeben und Ethos Media Manager wird nur diesen Titel und nicht alle Titel in der Quelldatei einlesen. Andernfalls lassen Sie das Feld leer.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Eigene Entrauschparameter.

@@ -81,12 +81,12 @@ namespace HandBrake.Worker
 
             if (!TokenService.IsTokenSet())
             {
-                ConsoleOutput.WriteLine("# HandBrake Worker", ConsoleColor.DarkYellow);
+                ConsoleOutput.WriteLine("# Ethos Media Manager Worker", ConsoleColor.DarkYellow);
                 ConsoleOutput.WriteLine("*** Please note, this application should not be run standalone. To run the GUI, please use 'HandBrake.exe' *** ", ConsoleColor.Red);
                 Console.WriteLine();
             }
 
-            ConsoleOutput.WriteLine("Worker: Starting HandBrake Engine ...", ConsoleColor.White, true);
+            ConsoleOutput.WriteLine("Worker: Starting Ethos Media Manager Engine ...", ConsoleColor.White, true);
             if (parentProcessId != -1)
             {
                 ConsoleOutput.WriteLine(string.Format("Worker: Parent Process Id {0}", parentProcessId), ConsoleColor.White, true);
