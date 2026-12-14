@@ -93,6 +93,9 @@ namespace HandBrake.App.Core.Library.Safety
 
             // FIX(wave-3 review): nested backup roots of two libraries (D:\Backups and D:\Backups\B) describe the same bytes.
             // Shortest first, then skip any root that lies under an already accepted root.
+            // FIX(wave-3 re-review): ... but only under an accepted root that can actually be enumerated. The measurement fails
+            // open (counts zero) for a root it cannot list, so folding a readable inner root under an unreadable outer one hid
+            // the inner root's bytes as well; such an inner root is measured on its own.
             distinct.Sort((a, b) => a.Length.CompareTo(b.Length));
             List<string> outermost = new List<string>();
             foreach (string root in distinct)
@@ -100,7 +103,7 @@ namespace HandBrake.App.Core.Library.Safety
                 bool nested = false;
                 foreach (string accepted in outermost)
                 {
-                    if (IsNestedUnder(root, accepted))
+                    if (IsNestedUnder(root, accepted) && CanEnumerate(accepted))
                     {
                         nested = true;
                         break;
@@ -154,6 +157,28 @@ namespace HandBrake.App.Core.Library.Safety
         {
             string prefix = Path.EndsInDirectorySeparator(accepted) ? accepted : accepted + Path.DirectorySeparatorChar;
             return root.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// FIX(wave-3 re-review): whether the root's own directory can be opened for listing. The first MoveNext forces the open
+        /// (the enumerator is lazy), so an unreadable root (POSIX mode without read permission, a revoked share) is detected
+        /// here and is then not used as a fold target. Never throws.
+        /// </summary>
+        private static bool CanEnumerate(string root)
+        {
+            try
+            {
+                using (IEnumerator<string> entries = Directory.EnumerateFiles(root).GetEnumerator())
+                {
+                    entries.MoveNext();
+                }
+
+                return true;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                return false;
+            }
         }
     }
 }

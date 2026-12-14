@@ -533,12 +533,13 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (minor, fail-open direction): the nested-root fold is purely lexical. An outer root that cannot be enumerated
-        /// (mode 011: listable no, traversable yes) counts as zero by design, and the inner root folded under it is never measured
-        /// although it is perfectly readable. Expected (correct): the inner root's bytes. Observed: 0.
+        /// Wave 3 re-review fix (was OBSERVED, minor, fail-open direction): the nested-root fold was purely lexical. An outer root
+        /// that cannot be enumerated (mode 011: listable no, traversable yes) counts as zero by design, and the inner root folded
+        /// under it was never measured although it was perfectly readable. A root now folds only under an accepted root whose
+        /// enumeration probe succeeds; otherwise it is measured on its own.
         /// </summary>
         [Fact]
-        public void Meter_Unreadable_Outer_Root_Hides_A_Readable_Inner_Root_Observed()
+        public void Meter_Unreadable_Outer_Root_Does_Not_Hide_A_Readable_Inner_Root()
         {
             if (OperatingSystem.IsWindows() || IsRootOnLinux())
             {
@@ -558,13 +559,17 @@ namespace HandBrake.Tests.Library.Attack
 
                 Assert.Equal(100L, BackupSpaceMeter.MeasureUsedBytes(new[] { inner }));   // alone: measured
                 Assert.Equal(0L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer }));      // alone: fails open, counts as zero (by design)
-                Assert.Equal(0L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, inner })); // OBSERVED: the readable inner root is hidden by the fold
-                this.output.WriteLine("executed as uid " + geteuid() + ": outer+inner measured 0 bytes, expected 100");
+                Assert.Equal(100L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, inner })); // the readable inner root is measured on its own
+                Assert.Equal(100L, BackupSpaceMeter.MeasureUsedBytes(new[] { inner, outer })); // whatever the order
+                this.output.WriteLine("executed as uid " + geteuid() + ": outer+inner measured 100 bytes");
             }
             finally
             {
                 File.SetUnixFileMode(outer, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             }
+
+            // Readable again: the fold applies and the bytes are counted exactly once.
+            Assert.Equal(100L, BackupSpaceMeter.MeasureUsedBytes(new[] { outer, inner }));
         }
 
         /// <summary>
