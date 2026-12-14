@@ -538,7 +538,10 @@ namespace HandBrakeWPF.Services.Library
             }
 
             LibraryJournal journal = this.journals[library.Id];
-            int inFlight = journal.Jobs.Count(j => j.State == JobState.Queued || j.State == JobState.Verifying || j.State == JobState.Replacing);
+
+            // Only jobs that hold an encode-queue task (or are being verified/replaced) count against MaxQueuedJobs: a Queued
+            // job without a QueueTaskId is in the pool waiting for this very handover and must not block it.
+            int inFlight = QueueHandoffRules.CountInFlight(journal);
             if (inFlight >= library.MaxQueuedJobs)
             {
                 return;
