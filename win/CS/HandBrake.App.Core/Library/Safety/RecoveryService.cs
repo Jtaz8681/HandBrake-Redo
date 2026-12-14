@@ -21,7 +21,9 @@ namespace HandBrake.App.Core.Library.Safety
     ///  - Replacing + source still present -> nothing moved yet, mark Failed.
     ///  - Queued/Verifying/Discovered with an interrupted encode -> remove OUR temp file, clear QueueTaskId,
     ///    requeue (max 3 attempts) or Review.
-    ///  - AwaitingBackupSpace -> nothing failed; keep the verified temp, clear QueueTaskId, back to Queued, no attempt bump.
+    ///  - AwaitingBackupSpace -> nothing failed; KEEP the state, keep the verified temp, verification and attempt count,
+    ///    clear QueueTaskId, and only go to Review when the verified temp is gone. Never Queued: the queue handoff
+    ///    re-encodes a Queued job and would orphan the verified output (plan B9 step 4 / B7 step 0).
     /// Only files ending in ".hbpart" at a journal-recorded temp path are ever deleted here.
     /// </summary>
     public static class RecoveryService
@@ -42,8 +44,11 @@ namespace HandBrake.App.Core.Library.Safety
 
                     case JobState.Queued:
                     case JobState.Verifying:
-                    case JobState.AwaitingBackupSpace:
                         RecoverInterrupted(job, nowUtc, log, report);
+                        break;
+
+                    case JobState.AwaitingBackupSpace:
+                        RecoverAwaitingBackupSpace(job, nowUtc, log);
                         break;
                 }
             }
@@ -146,18 +151,26 @@ namespace HandBrake.App.Core.Library.Safety
             return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
         }
 
-        private static void RecoverInterrupted(LibraryJob job, DateTime nowUtc, Action<string> log, RecoveryReport report)
+        private static void RecoverAwaitingBackupSpace(LibraryJob job, DateTime nowUtc, Action<string> log)
         {
-            if (job.State == JobState.AwaitingBackupSpace)
+            // A job parked here holds a VERIFIED output for an external condition. It must keep that state across restarts
+            // with its .hbpart temp intact: never through RecoverInterrupted (deletes temps, re-encodes) and never parked
+            // as Queued without a QueueTaskId (the queue handoff re-encodes such jobs and orphans the verified temp).
+            // The monitor's RetryAwaitingBackupSpace performs the replace once space allows.
+            job.QueueTaskId = null;
+            if (string.IsNullOrEmpty(job.TempOutputPath) || !File.Exists(job.TempOutputPath))
             {
-                // Nothing failed: the output is verified and was only waiting for backup space. Keep it exactly where it is
-                // and go back to Queued so the next cycle re-runs the replace step; this is not an encoding attempt.
-                job.QueueTaskId = null;
-                job.Transition(JobState.Queued, "Resumed after restart; the backup space limit will be re-checked before replacing.", nowUtc);
-                report.Requeued++;
+                job.Transition(JobState.Review, "The verified output disappeared while waiting for backup space.", nowUtc);
+                log?.Invoke("Verified output of " + job.SourcePath + " disappeared while waiting for backup space; sent to review.");
                 return;
             }
 
+            job.History.Add(new JobEvent { TimestampUtc = nowUtc, State = job.State, Message = "Still waiting for backup space after restart." });
+            log?.Invoke("Still waiting for backup space after restart: " + job.SourcePath);
+        }
+
+        private static void RecoverInterrupted(LibraryJob job, DateTime nowUtc, Action<string> log, RecoveryReport report)
+        {
             // Only ever remove a temp file we created (recorded in the journal with our suffix).
             if (!string.IsNullOrEmpty(job.TempOutputPath) && job.TempOutputPath.EndsWith(".hbpart", StringComparison.OrdinalIgnoreCase) && File.Exists(job.TempOutputPath))
             {
