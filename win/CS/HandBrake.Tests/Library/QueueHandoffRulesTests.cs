@@ -1,6 +1,7 @@
 namespace HandBrake.Tests.Library
 {
     using System;
+    using System.IO;
 
     using HandBrake.App.Core.Library;
     using HandBrake.App.Core.Library.Journal;
@@ -9,6 +10,8 @@ namespace HandBrake.Tests.Library
 
     public class QueueHandoffRulesTests
     {
+        private const int MaxProbeFailures = 3;
+
         private static LibraryJob Job(LibraryJournal journal, string name, JobState state, string queueTaskId = null)
         {
             LibraryJob job = journal.Add(new ScannedFile(@"Z:\L\" + name, name, 1, DateTime.UtcNow), "p", DateTime.UtcNow);
@@ -125,6 +128,58 @@ namespace HandBrake.Tests.Library
             Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\Sub\M.mkv"));
             Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, null));
             Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(null, a, @"Z:\L\M.mkv"));
+        }
+
+        // ---------------------------------------------------------------- preempted / timed-out title scans wait, capped (wave 5 re-review minor 2)
+
+        [Fact]
+        public void Probe_Failures_Wait_Until_The_Limit_Then_Review()
+        {
+            // A busy, preempted or timed-out title scan is not a verdict on the file: the job waits (Discovered) for
+            // MaxProbeFailures - 1 cycles, then goes to Review so it cannot block the library's handover forever.
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob job = Job(journal, "M.mkv", JobState.Discovered);
+
+            Assert.Equal(3, QueueHandoffRules.MaxProbeFailures);
+            Assert.Equal(MaxProbeFailures, QueueHandoffRules.MaxProbeFailures);
+            Assert.False(QueueHandoffRules.ProbeFailuresExhausted(job));            // a fresh job has never failed
+            for (int failures = 1; failures < QueueHandoffRules.MaxProbeFailures; failures++)
+            {
+                job.ProbeFailures = failures;
+                Assert.False(QueueHandoffRules.ProbeFailuresExhausted(job));
+            }
+
+            job.ProbeFailures = QueueHandoffRules.MaxProbeFailures;
+            Assert.True(QueueHandoffRules.ProbeFailuresExhausted(job));
+            job.ProbeFailures = QueueHandoffRules.MaxProbeFailures + 5;
+            Assert.True(QueueHandoffRules.ProbeFailuresExhausted(job));
+            Assert.False(QueueHandoffRules.ProbeFailuresExhausted(null));
+        }
+
+        [Fact]
+        public void Probe_Failures_Survive_A_Restart_And_Older_Journals_Start_At_Zero()
+        {
+            // The count must persist across restarts, otherwise an unscannable file waits forever (each start resets it).
+            string dir = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"));
+            LibraryJournalStore store = new LibraryJournalStore(dir);
+            Guid lib = Guid.NewGuid();
+            LibraryJournal journal = new LibraryJournal(lib);
+            LibraryJob job = Job(journal, "M.mkv", JobState.Discovered);
+            job.ProbeFailures = 2;
+            store.Save(journal);
+
+            LibraryJob loaded = Assert.Single(store.Load(lib).Jobs);
+            Assert.Equal(2, loaded.ProbeFailures);
+            Assert.False(QueueHandoffRules.ProbeFailuresExhausted(loaded));   // one more chance after the restart
+            loaded.ProbeFailures++;
+            Assert.True(QueueHandoffRules.ProbeFailuresExhausted(loaded));
+
+            // A journal written before the field existed has no ProbeFailures: the job starts counting at zero.
+            Guid old = Guid.NewGuid();
+            File.WriteAllText(store.GetJournalPath(old), "{\"SchemaVersion\":1,\"Jobs\":[{\"Id\":\"x\",\"RelativePath\":\"a.mkv\"}]}");
+            LibraryJob oldJob = Assert.Single(store.Load(old).Jobs);
+            Assert.Equal(0, oldJob.ProbeFailures);
+            Assert.False(QueueHandoffRules.ProbeFailuresExhausted(oldJob));
         }
     }
 }

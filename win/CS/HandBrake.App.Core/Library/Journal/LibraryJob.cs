@@ -97,6 +97,14 @@ namespace HandBrake.App.Core.Library.Journal
         public int Attempt { get; set; }
 
         /// <summary>
+        /// How many times in a row the title scan right before queueing could not scan the file (the shared scanner was
+        /// busy, the probe was preempted by the user's own scan, or it timed out). The job waits and is re-evaluated by
+        /// the next scan; from <see cref="QueueHandoffRules.MaxProbeFailures"/> on it goes to Review, because it is the
+        /// oldest waiting job and would otherwise hold back every other file of the library.
+        /// </summary>
+        public int ProbeFailures { get; set; }
+
+        /// <summary>
         /// Set by the monitor's Stop() when the application was closed while this job's encode was running, so the next
         /// start's recovery requeues the job without spending an attempt (an ordinary close is not a failed encode).
         /// </summary>

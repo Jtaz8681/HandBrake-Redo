@@ -433,18 +433,36 @@ namespace HandBrakeWPF.Services.Library
             DateTime now = this.clock.UtcNow;
             foreach (LibraryJournal journal in this.journals.Values.ToList())
             {
-                foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.Queued && !string.IsNullOrEmpty(j.QueueTaskId)).ToList())
+                // Under the journal's lock: a scan cycle that outlives Stop() adds to journal.Jobs under the same lock, and
+                // an enumeration racing that add throws.
+                lock (journal)
                 {
-                    string taskId = job.QueueTaskId;
-                    bool encoding = this.QueueHas(t => string.Equals(t.TaskId, taskId, StringComparison.OrdinalIgnoreCase)
-                                                       && (t.Status == QueueItemStatus.InProgress || t.Status == QueueItemStatus.Paused));
-                    if (!encoding)
+                    foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.Queued && !string.IsNullOrEmpty(j.QueueTaskId)).ToList())
                     {
-                        continue;
-                    }
+                        string taskId = job.QueueTaskId;
+                        bool running = this.QueueHas(t => string.Equals(t.TaskId, taskId, StringComparison.OrdinalIgnoreCase)
+                                                          && (t.Status == QueueItemStatus.InProgress || t.Status == QueueItemStatus.Paused));
 
-                    job.StoppedAtShutdown = true;
-                    job.History.Add(new JobEvent { TimestampUtc = now, State = job.State, Message = "Encode stopped by the application closing; resumed after restart." });
+                        // A task that was still Waiting never encoded a frame: the close removed it from the queue before
+                        // it started, which must not cost an attempt either (three ordinary closes with a paused queue
+                        // would otherwise send the job to Review).
+                        bool waiting = !running && this.QueueHas(t => string.Equals(t.TaskId, taskId, StringComparison.OrdinalIgnoreCase)
+                                                                      && t.Status == QueueItemStatus.Waiting);
+                        if (!running && !waiting)
+                        {
+                            continue;
+                        }
+
+                        job.StoppedAtShutdown = true;
+                        job.History.Add(new JobEvent
+                        {
+                            TimestampUtc = now,
+                            State = job.State,
+                            Message = running
+                                ? "Encode stopped by the application closing; resumed after restart."
+                                : "Queued by the monitor and removed by the application closing before it started; resumed after restart.",
+                        });
+                    }
                 }
             }
         }
@@ -744,10 +762,11 @@ namespace HandBrakeWPF.Services.Library
 
             if (QueueHandoffRules.IsSourceActiveElsewhere(this.journals.Values, journal, next.SourcePath))
             {
-                next.Transition(JobState.Skipped, "Handled by another library.", this.clock.UtcNow);
-                next.CompletedUtc = this.clock.UtcNow;
-                this.journalStore.Save(journal);
-                this.log.LogMessage("Library Monitor: " + next.SourcePath + " is handled by another library; skipped here.");
+                // Not this file's verdict: another library (an overlapping root the validator refuses, but a journal may
+                // still hold one) is encoding it right now. The job stays Discovered and is re-evaluated once that job
+                // ends: the next cycle then sees a changed file (re-decided by the scan) or a free source (handed over).
+                next.StatusMessage = "Handled by another library for now; re-evaluated once that job ends.";
+                this.log.LogMessage("Library Monitor: " + next.SourcePath + " is handled by another library; waiting.");
                 return;
             }
 
@@ -804,7 +823,21 @@ namespace HandBrakeWPF.Services.Library
 
             if (title == null)
             {
-                next.Transition(JobState.Review, "Could not scan the file for encoding.", this.clock.UtcNow);
+                // Not a verdict on the file: the shared scanner was busy, the probe was preempted by the user's own scan
+                // or it timed out. The job stays Discovered and the next cycle tries again. Capped, because the handover
+                // serves the oldest waiting job first and one unscannable file would otherwise block the whole library.
+                next.ProbeFailures++;
+                if (QueueHandoffRules.ProbeFailuresExhausted(next))
+                {
+                    next.Transition(JobState.Review, "Could not scan the file for encoding " + next.ProbeFailures + " times in a row (the scanner was busy, preempted or timed out); manual attention needed.", this.clock.UtcNow);
+                    this.log.LogMessage("Library Monitor: " + next.SourcePath + " could not be scanned for encoding " + next.ProbeFailures + " times; Review.");
+                }
+                else
+                {
+                    next.StatusMessage = "Could not scan the file for encoding right now (probe busy, preempted or timed out); re-evaluated next scan.";
+                    this.log.LogMessage("Library Monitor: " + next.SourcePath + ": " + next.StatusMessage);
+                }
+
                 this.journalStore.Save(journal);
                 return;
             }
@@ -855,6 +888,7 @@ namespace HandBrakeWPF.Services.Library
             next.ExpectedSubtitleTracks = built.ExpectedSubtitleTracks;
             next.ExpectSameResolution = built.ExpectSameResolution;
             next.StoppedAtShutdown = false;   // a fresh handover: the flag only describes the previous encode
+            next.ProbeFailures = 0;           // scanned and handed over: the next wait starts counting again
             next.Transition(JobState.Queued, "Added to the encode queue.", queuedUtc);
             this.journalStore.Save(journal);
 
@@ -1326,6 +1360,7 @@ namespace HandBrakeWPF.Services.Library
             job.QueueTaskId = null;
             job.TempOutputPath = null;
             job.Verification = new VerificationResult();
+            job.ProbeFailures = 0;   // a user retry starts with a fresh scan budget
             if (!File.Exists(job.SourcePath) || !JournalIndex.IsProcessed(journal, new ScannedFile(job.SourcePath, job.RelativePath, job.SourceSize, job.SourceLastWriteUtc)))
             {
                 job.Transition(JobState.Discovered, "Retry requested; waiting for the next scan.", this.clock.UtcNow);

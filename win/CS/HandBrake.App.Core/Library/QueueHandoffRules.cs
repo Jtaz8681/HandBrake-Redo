@@ -14,6 +14,19 @@ namespace HandBrake.App.Core.Library
     public static class QueueHandoffRules
     {
         /// <summary>
+        /// Consecutive failed title scans (scanner busy, probe preempted or timed out) after which a waiting job goes to
+        /// Review instead of waiting for the next scan: the handover always serves the oldest waiting job first, so one
+        /// file that can never be scanned would block the whole library.
+        /// </summary>
+        public const int MaxProbeFailures = 3;
+
+        /// <summary>True when the job's title scan failed too often and a human must look at the file.</summary>
+        public static bool ProbeFailuresExhausted(LibraryJob job)
+        {
+            return job != null && job.ProbeFailures >= MaxProbeFailures;
+        }
+
+        /// <summary>
         /// A job holds one of the library's <c>MaxQueuedJobs</c> slots only while it owns an encode-queue task or is being
         /// verified/replaced. A Queued job WITHOUT a QueueTaskId is in the pool waiting for its handover (what
         /// ReconcileQueue and RecoveryService.RecoverInterrupted produce): counting it would make a re-queued job block its
