@@ -8,6 +8,7 @@ namespace HandBrake.Wpf.Tests.Library
     using HandBrakeWPF.Services.Encode;
     using HandBrakeWPF.Services.Encode.Model;
     using HandBrakeWPF.Services.Encode.Model.Models;
+    using HandBrakeWPF.Services.Library;
     using HandBrakeWPF.Services.Presets.Model;
     using HandBrakeWPF.Services.Scan.Model;
 
@@ -93,7 +94,7 @@ namespace HandBrake.Wpf.Tests.Library
             BuiltEncodeTask built = new LibraryEncodeTaskBuilder(new TrackSelectionService()).Build(new LibraryDefinition(), preset, title, @"Z:\L\a.hbpart");
 
             Assert.Equal(2, built.Task.SubtitleTracks.Count);   // the Foreign Audio Search pseudo-track plus the real subtitle
-            Assert.True(built.Task.SubtitleTracks.Any(t => t.SourceTrack != null && t.SourceTrack.IsFakeForeignAudioScanTrack && !t.Burned));
+            Assert.Contains(built.Task.SubtitleTracks, t => t.SourceTrack != null && t.SourceTrack.IsFakeForeignAudioScanTrack && !t.Burned);
             Assert.Equal(1, built.ExpectedSubtitleTracks);
         }
     }
