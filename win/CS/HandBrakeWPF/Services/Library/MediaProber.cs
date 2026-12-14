@@ -59,7 +59,23 @@ namespace HandBrakeWPF.Services.Library
                         }
 
                         TaskCompletionSource<ProbedMedia> tcs = new TaskCompletionSource<ProbedMedia>(TaskCreationOptions.RunContinuationsAsynchronously);
-                        this.scan.Scan(new List<string> { path }, 0, (ok, source) => tcs.TrySetResult(this.Map(ok, source)));
+                        // The callback runs on the scan thread: a mapping failure must become "unknown", never an unhandled
+                        // exception that would take the whole GUI down.
+                        this.scan.Scan(
+                            new List<string> { path },
+                            0,
+                            (ok, source) =>
+                            {
+                                try
+                                {
+                                    tcs.TrySetResult(this.Map(ok, source));
+                                }
+                                catch (Exception e)
+                                {
+                                    this.log.LogMessage("Probe map failed: " + e.Message);
+                                    tcs.TrySetResult(null);
+                                }
+                            });
 
                         Task completed = await Task.WhenAny(tcs.Task, Task.Delay(timeout, cts.Token)).ConfigureAwait(false);
                         if (completed != tcs.Task)

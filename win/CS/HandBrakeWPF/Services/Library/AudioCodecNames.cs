@@ -8,8 +8,12 @@ namespace HandBrakeWPF.Services.Library
         /// <summary>libhb reports linear PCM as FFPCM16 / FFPCM24 (and the passthru PCM bit); all are "lpcm".</summary>
         private const int LpcmMask = (int)(NativeConstants.HB_ACODEC_FFPCM16 | NativeConstants.HB_ACODEC_FFPCM24 | NativeConstants.HB_ACODEC_PCM);
 
+        /// <summary>ALAC: the scan reports HB_ACODEC_FFALAC for every ALAC input; FFALAC24 is the 24-bit encoder id, accepted too so a preset codec id resolves the same way.</summary>
+        private const int AlacMask = (int)(NativeConstants.HB_ACODEC_FFALAC | NativeConstants.HB_ACODEC_FFALAC24);
+
         public static string FromHbCodec(int codec)
         {
+            if ((codec & AlacMask) != 0) return "alac";
             if ((codec & NativeConstants.HB_ACODEC_FFTRUEHD) != 0) return "truehd";
             if ((codec & NativeConstants.HB_ACODEC_DCA_HD) != 0) return "dtshd";
             if ((codec & NativeConstants.HB_ACODEC_DCA) != 0) return "dts";

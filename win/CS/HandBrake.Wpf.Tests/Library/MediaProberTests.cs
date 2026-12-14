@@ -44,13 +44,6 @@ namespace HandBrake.Wpf.Tests.Library
             public void Dispose() { }
         }
 
-        private static Source SourceWith(Title title)
-        {
-            Source source = new Source();
-            source.Titles.Add(title);
-            return source;
-        }
-
         private static Title Title(string codec, double seconds, params int[] audioCodecs)
         {
             Title t = new Title { SourcePath = @"Z:\L\M.mkv", TitleNumber = 1, VideoCodec = codec, Duration = TimeSpan.FromSeconds(seconds), MainTitle = true };
