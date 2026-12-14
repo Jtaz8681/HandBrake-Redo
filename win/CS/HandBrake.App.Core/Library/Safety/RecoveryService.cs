@@ -21,6 +21,7 @@ namespace HandBrake.App.Core.Library.Safety
     ///  - Replacing + source still present -> nothing moved yet, mark Failed.
     ///  - Queued/Verifying/Discovered with an interrupted encode -> remove OUR temp file, clear QueueTaskId,
     ///    requeue (max 3 attempts) or Review.
+    ///  - AwaitingBackupSpace -> nothing failed; keep the verified temp, clear QueueTaskId, back to Queued, no attempt bump.
     /// Only files ending in ".hbpart" at a journal-recorded temp path are ever deleted here.
     /// </summary>
     public static class RecoveryService
@@ -41,6 +42,7 @@ namespace HandBrake.App.Core.Library.Safety
 
                     case JobState.Queued:
                     case JobState.Verifying:
+                    case JobState.AwaitingBackupSpace:
                         RecoverInterrupted(job, nowUtc, log, report);
                         break;
                 }
@@ -146,6 +148,16 @@ namespace HandBrake.App.Core.Library.Safety
 
         private static void RecoverInterrupted(LibraryJob job, DateTime nowUtc, Action<string> log, RecoveryReport report)
         {
+            if (job.State == JobState.AwaitingBackupSpace)
+            {
+                // Nothing failed: the output is verified and was only waiting for backup space. Keep it exactly where it is
+                // and go back to Queued so the next cycle re-runs the replace step; this is not an encoding attempt.
+                job.QueueTaskId = null;
+                job.Transition(JobState.Queued, "Resumed after restart; the backup space limit will be re-checked before replacing.", nowUtc);
+                report.Requeued++;
+                return;
+            }
+
             // Only ever remove a temp file we created (recorded in the journal with our suffix).
             if (!string.IsNullOrEmpty(job.TempOutputPath) && job.TempOutputPath.EndsWith(".hbpart", StringComparison.OrdinalIgnoreCase) && File.Exists(job.TempOutputPath))
             {

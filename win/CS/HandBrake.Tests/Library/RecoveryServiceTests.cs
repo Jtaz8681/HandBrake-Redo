@@ -127,5 +127,26 @@ namespace HandBrake.Tests.Library
             Assert.Equal(JobState.Completed, job.State);
             Assert.Equal(0, changes);
         }
+
+        [Fact]
+        public void AwaitingBackupSpace_Resumes_As_Queued_Keeps_Temp_And_Does_Not_Bump_Attempt()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string temp = Path.Combine(lib.Root, "M.mkv.hbpart");
+            File.WriteAllText(temp, "verified-output");
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob job = Job(journal, lib, "M.mkv", 4, DateTime.UtcNow);
+            job.State = JobState.AwaitingBackupSpace; job.QueueTaskId = null; job.TempOutputPath = temp; job.Attempt = 1;
+            job.Verification.Passed = true;
+
+            RecoveryReport report = RecoveryService.Recover(journal, DateTime.UtcNow, s => { });
+
+            Assert.Equal(JobState.Queued, job.State);
+            Assert.Equal(temp, job.TempOutputPath);                       // the verified output is kept for the replace retry
+            Assert.Equal("verified-output", File.ReadAllText(temp));
+            Assert.Equal(1, job.Attempt);                                   // nothing failed: no attempt bump
+            Assert.Null(job.QueueTaskId);
+            Assert.Equal(1, report.Requeued);
+        }
     }
 }
