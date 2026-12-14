@@ -57,6 +57,12 @@ namespace HandBrakeWPF.Services.Library
                     File.Move(this.SettingsPath, this.SettingsPath + ".corrupt-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss"));
                     return new MonitorSettings();
                 }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    // Locked (sharing violation) or access denied: the file is merely unreadable right now, so never move or
+                    // replace it. The monitor stays off (defaults) until the file can be read again.
+                    return new MonitorSettings();
+                }
             }
         }
 

@@ -42,5 +42,28 @@ namespace HandBrake.Wpf.Tests.Library
             LibrarySettingsStore store = new LibrarySettingsStore(dir);
             Assert.False(store.Load().Enabled);
         }
+
+        [Fact]
+        public void Locked_Settings_File_Returns_Defaults_And_Keeps_The_File()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "libraries.json");
+            const string original = "{\"SchemaVersion\":1,\"Enabled\":true,\"DryRun\":false,\"StartWithWindows\":false,\"DefaultBackupRootPath\":\"\",\"BackupLimitGb\":0,\"Libraries\":[]}";
+            File.WriteAllText(path, original);
+            LibrarySettingsStore store = new LibrarySettingsStore(dir);
+
+            using (FileStream held = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            {
+                MonitorSettings locked = store.Load();               // sharing violation must not throw
+                Assert.False(locked.Enabled);                       // monitor off
+                Assert.False(locked.DryRun);
+                Assert.Empty(locked.Libraries);
+                Assert.Single(Directory.GetFiles(dir));             // not renamed away as ".corrupt-*"
+            }
+
+            Assert.Equal(original, File.ReadAllText(path));         // byte-for-byte untouched
+            Assert.True(store.Load().Enabled);                      // readable again once the lock is released
+        }
     }
 }
