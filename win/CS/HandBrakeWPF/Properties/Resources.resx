@@ -1752,6 +1752,12 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
   <data name="MainView_ImportFromFile" xml:space="preserve">
     <value>_Import from file</value>
   </data>
+  <data name="MainView_LibraryMonitor" xml:space="preserve">
+    <value>Library _Monitor</value>
+  </data>
+  <data name="MainView_LibraryMonitorTip" xml:space="preserve">
+    <value>Watch folders and convert every file to a preset. Nothing is replaced before the output is verified; the original goes to a backup folder.</value>
+  </data>
   <data name="MainView_PreferencesMenu" xml:space="preserve">
     <value>_Preferences</value>
   </data>

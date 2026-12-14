@@ -106,6 +106,11 @@
                             <Image Width="16" Source="{Binding Converter={StaticResource themeConverter}, ConverterParameter='Activity.png'}" />
                         </MenuItem.Icon>
                     </MenuItem>
+                    <MenuItem Header="{x:Static Properties:Resources.MainView_LibraryMonitor}" Command="{Binding RelayCommand}" CommandParameter="OpenLibraryMonitor">
+                        <MenuItem.Icon>
+                            <Image Width="16" Source="{Binding Converter={StaticResource themeConverter}, ConverterParameter='Folder.png'}" />
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <Separator />
                     <MenuItem Header="{Binding  ShowHideMenuText}" Command="{Binding RelayCommand}" CommandParameter="ShowHideMenu" />
                     <Separator />
@@ -398,6 +403,23 @@
                                 <Run Text="{x:Static Properties:Resources.MainView_ActivityLog}"/>
                                 <LineBreak/>
                                 <Run Text="Ctrl + L" FontStyle="Italic"/>
+                            </TextBlock>
+                        </Button.ToolTip>
+                    </Button>
+
+                    <Button Name="LibraryMonitor" AutomationProperties.Name="{x:Static Properties:Resources.MainView_LibraryMonitor}" Command="{Binding RelayCommand}" CommandParameter="OpenLibraryMonitor">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="32"
+                               Height="32"
+                               SnapsToDevicePixels="True"
+                               Source="{Binding Converter={StaticResource themeConverter}, ConverterParameter='Folder.png'}"/>
+                            <Label Margin="2,0,0,0"
+                               VerticalAlignment="Center"
+                               Content="{x:Static Properties:Resources.MainView_LibraryMonitor}"/>
+                        </StackPanel>
+                        <Button.ToolTip>
+                            <TextBlock>
+                                <Run Text="{x:Static Properties:Resources.MainView_LibraryMonitorTip}"/>
                             </TextBlock>
                         </Button.ToolTip>
                     </Button>

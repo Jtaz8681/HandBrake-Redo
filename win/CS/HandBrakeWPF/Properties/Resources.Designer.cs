@@ -2944,6 +2944,24 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Library _Monitor.
+        /// </summary>
+        public static string MainView_LibraryMonitor {
+            get {
+                return ResourceManager.GetString("MainView_LibraryMonitor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Watch folders and convert every file to a preset. Nothing is replaced before the output is verified; the original goes to a backup folder..
+        /// </summary>
+        public static string MainView_LibraryMonitorTip {
+            get {
+                return ResourceManager.GetString("MainView_LibraryMonitorTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to iPod 5G Support.
         /// </summary>
         public static string MainView_iPod5G {

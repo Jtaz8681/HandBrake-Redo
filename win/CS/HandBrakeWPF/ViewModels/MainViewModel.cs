@@ -1021,6 +1021,14 @@ namespace HandBrakeWPF.ViewModels
             WindowHelper.ShowWindow<IQueueViewModel, QueueView>(this.windowManager);
         }
 
+        /// <summary>
+        /// Open the Library Monitor window (or re-activate it when it is already open).
+        /// </summary>
+        public void OpenLibraryMonitor()
+        {
+            WindowHelper.ShowWindow<ILibraryMonitorViewModel, LibraryMonitorView>(this.windowManager);
+        }
+
         public void OpenPreviewWindow()
         {
             if (!string.IsNullOrEmpty(this.CurrentTask.Source) && !this.StaticPreviewViewModel.IsOpen)
