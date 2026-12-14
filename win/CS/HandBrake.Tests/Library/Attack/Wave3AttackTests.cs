@@ -568,27 +568,38 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (minor): the fold builds its prefix as accepted + DirectorySeparatorChar. For a ROOT path (a backup drive
-        /// "E:\" or a share "\\nas\backup\") .NET's TrimEndingDirectorySeparator keeps the trailing separator (PathInternal.IsRoot),
-        /// so the prefix becomes "E\\" and no root can ever be nested under a drive / share root: "E:\Backups" is measured again.
-        /// Demonstrated here with the one root this OS has ("/" -> "//"), the Windows strings follow the same code path.
+        /// Wave 3 re-review fix (was OBSERVED): the fold built its prefix as accepted + DirectorySeparatorChar. For a ROOT path (a backup
+        /// drive "E:\" or a share "\\nas\backup") .NET's TrimEndingDirectorySeparator keeps the trailing separator (PathInternal.IsRoot),
+        /// so the prefix became "E\\" and no root could ever be nested under a drive / share root: "E:\Backups" was measured again.
+        /// The prefix is now the root itself when it already ends in a separator. The Windows strings are only meaningful to
+        /// Path.EndsInDirectorySeparator on Windows (only there is "\" a separator), so they are asserted there; the "/" root of
+        /// this OS takes the same code path and is asserted everywhere.
         /// </summary>
         [Fact]
-        public void Meter_Root_Prefix_For_A_Drive_Or_Share_Root_Gets_A_Double_Separator_Observed()
+        public void Meter_Root_Prefix_For_A_Drive_Or_Share_Root_Folds_Nested_Roots()
         {
-            using TempLibrary lib = new TempLibrary();
-            string root = Path.GetPathRoot(lib.Root);                              // "C:\" on Windows, "/" on Linux
-            string normalised = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
-            string foldPrefix = normalised + Path.DirectorySeparatorChar;            // exactly what BackupSpaceMeter builds
+            if (OperatingSystem.IsWindows())
+            {
+                // The plain strings the plan names. Before the fix the prefix was "C\\" + "\" and a share root's likewise, so
+                // neither ever folded anything and "C:\Backups" was measured next to "C:\".
+                Assert.True(BackupSpaceMeter.IsNestedUnder("C:\\Backups", "C:\\"), "a drive root must fold its children");
+                Assert.True(BackupSpaceMeter.IsNestedUnder("c:\\backups\\library-b", "C:\\"), "whatever the case");
+                Assert.True(BackupSpaceMeter.IsNestedUnder("\\\\server\\share\\library-b", "\\\\server\\share\\"), "a share root must fold its children");
+                Assert.False(BackupSpaceMeter.IsNestedUnder("D:\\Backups", "C:\\"), "another drive is not nested");
+                Assert.True(BackupSpaceMeter.IsNestedUnder("C:\\Backups\\B", "C:\\Backups"), "an ordinary folder keeps folding");
+                Assert.False(BackupSpaceMeter.IsNestedUnder("C:\\Backups2", "C:\\Backups"), "a prefix sibling is still not nested");
+                return;
+            }
 
-            this.output.WriteLine("root=" + root + " normalised=" + normalised + " foldPrefix=" + foldPrefix);
-            Assert.Equal(root, normalised);                                          // a root keeps its trailing separator ...
-            Assert.True(Path.EndsInDirectorySeparator(normalised));                  // ... so the prefix carries a double separator ...
-            Assert.False((root + "Backups").StartsWith(foldPrefix, StringComparison.OrdinalIgnoreCase));   // ... and nothing is ever "nested" under it
+            string root = Path.GetPathRoot(Path.GetTempPath());                     // "/" on this OS: the one root it has
+            this.output.WriteLine("root=" + root + " normalised=" + Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)));
+            Assert.Equal("/", root);
+            Assert.Equal("/", Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)));    // a root keeps its trailing separator ...
+            Assert.True(Path.EndsInDirectorySeparator(root));                               // ... so appending another one doubles it
 
-            // Sanity: the same expression works for an ordinary folder.
-            string folder = Path.Combine(lib.Root, "backups");
-            Assert.True((folder + Path.DirectorySeparatorChar + "b").StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase));
+            Assert.True(BackupSpaceMeter.IsNestedUnder(root + "Backups", root), "the file-system root must fold its children");   // was: prefix "//"
+            Assert.True(BackupSpaceMeter.IsNestedUnder("/backups/library-b", "/backups"));      // an ordinary folder keeps folding ...
+            Assert.False(BackupSpaceMeter.IsNestedUnder("/backups2", "/backups"));              // ... and a prefix sibling is still not nested
         }
 
         // ================================================================== 5. BackupRetention: failed deletes leave a trace, dry run stays inert

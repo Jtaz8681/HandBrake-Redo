@@ -100,7 +100,7 @@ namespace HandBrake.App.Core.Library.Safety
                 bool nested = false;
                 foreach (string accepted in outermost)
                 {
-                    if (root.StartsWith(accepted + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    if (IsNestedUnder(root, accepted))
                     {
                         nested = true;
                         break;
@@ -141,6 +141,19 @@ namespace HandBrake.App.Core.Library.Safety
             }
 
             return total;
+        }
+
+        /// <summary>
+        /// FIX(wave-3 re-review): whether <paramref name="root"/> lies under the already accepted root <paramref name="accepted"/>
+        /// and must therefore be folded into it. The prefix is the accepted root itself when it already ends in a directory
+        /// separator: a ROOT path (a backup drive "E:\", a share "\\nas\backup\") keeps its trailing separator through
+        /// normalisation (Path.TrimEndingDirectorySeparator does not trim a root), so appending another one produced "E\\",
+        /// which matched nothing, and "E:\Backups" was measured a second time next to "E:\".
+        /// </summary>
+        public static bool IsNestedUnder(string root, string accepted)
+        {
+            string prefix = Path.EndsInDirectorySeparator(accepted) ? accepted : accepted + Path.DirectorySeparatorChar;
+            return root.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
         }
     }
 }
