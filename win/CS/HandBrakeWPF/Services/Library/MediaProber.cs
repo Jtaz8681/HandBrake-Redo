@@ -1,0 +1,127 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="MediaProber.cs" company="HandBrake Project (https://handbrake.fr)">
+//   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
+// </copyright>
+// <summary>
+//   Probes a media file through the shared scan service for the Library Monitor.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace HandBrakeWPF.Services.Library
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading;
+    using System.Threading.Tasks;
+
+    using HandBrake.App.Core.Library.Decisions;
+
+    using HandBrakeWPF.Services.Library.Interfaces;
+    using HandBrakeWPF.Services.Logging.Interfaces;
+    using HandBrakeWPF.Services.Scan.Interfaces;
+    using HandBrakeWPF.Services.Scan.Model;
+
+    public sealed class MediaProber : IMediaProber
+    {
+        /// <summary>IScan is a process-wide singleton: one probe at a time, and never on top of the user's own scan.</summary>
+        private static readonly SemaphoreSlim Gate = new SemaphoreSlim(1, 1);
+
+        private readonly IScan scan;
+
+        private readonly ILog log;
+
+        public MediaProber(IScan scan, ILog log)
+        {
+            this.scan = scan;
+            this.log = log;
+        }
+
+        public ProbedMedia Probe(string path, TimeSpan timeout)
+        {
+            CancellationTokenSource cts = new CancellationTokenSource();
+            Task<ProbedMedia> work = Task.Run(
+                async () =>
+                {
+                    await Gate.WaitAsync(cts.Token).ConfigureAwait(false);
+                    try
+                    {
+                        // Yield to a user-initiated scan instead of queueing behind it silently.
+                        DateTime giveUp = DateTime.UtcNow + timeout;
+                        while (this.scan.IsScanning && DateTime.UtcNow < giveUp)
+                        {
+                            await Task.Delay(TimeSpan.FromSeconds(2), cts.Token).ConfigureAwait(false);
+                        }
+
+                        if (this.scan.IsScanning)
+                        {
+                            return null;
+                        }
+
+                        TaskCompletionSource<ProbedMedia> tcs = new TaskCompletionSource<ProbedMedia>(TaskCreationOptions.RunContinuationsAsynchronously);
+                        this.scan.Scan(new List<string> { path }, 0, (ok, source) => tcs.TrySetResult(this.Map(ok, source)));
+
+                        Task completed = await Task.WhenAny(tcs.Task, Task.Delay(timeout, cts.Token)).ConfigureAwait(false);
+                        if (completed != tcs.Task)
+                        {
+                            try { this.scan.Cancel(); } catch (Exception e) { this.log.LogMessage("Probe cancel failed: " + e.Message); }
+                            return null;
+                        }
+
+                        return await tcs.Task.ConfigureAwait(false);
+                    }
+                    finally
+                    {
+                        Gate.Release();
+                    }
+                },
+                cts.Token);
+
+            try
+            {
+                return work.WaitAsync(timeout.Add(TimeSpan.FromSeconds(5))).GetAwaiter().GetResult();
+            }
+            catch (Exception e) when (e is AggregateException || e is OperationCanceledException || e is TimeoutException)
+            {
+                // A probe that could not complete within its budget is simply "unknown".
+                return null;
+            }
+            finally
+            {
+                cts.Cancel();
+                cts.Dispose();
+            }
+        }
+
+        /// <summary>Public so the mapping can be unit tested without a scan.</summary>
+        public ProbedMedia Map(bool ok, Source source)
+        {
+            if (!ok || source == null || source.Titles == null || source.Titles.Count == 0)
+            {
+                return null;
+            }
+
+            Title main = source.Titles.FirstOrDefault(t => t.MainTitle) ?? source.Titles.OrderByDescending(t => t.Duration).First();
+            ProbedMedia media = new ProbedMedia
+            {
+                VideoCodec = main.VideoCodec,
+                DurationSeconds = main.Duration.TotalSeconds,
+                Width = main.Resolution?.Width ?? 0,
+                Height = main.Resolution?.Height ?? 0,
+                TitleCount = source.Titles.Count,
+            };
+
+            foreach (Audio audio in main.AudioTracks ?? new List<Audio>())
+            {
+                media.Audio.Add(new ProbedTrack { Codec = AudioCodecNames.FromHbCodec(audio.Codec), LanguageCode = audio.LanguageCode, ChannelLayout = audio.ChannelLayout });
+            }
+
+            foreach (Subtitle subtitle in main.Subtitles ?? new List<Subtitle>())
+            {
+                media.Subtitles.Add(new ProbedTrack { LanguageCode = subtitle.LanguageCode });
+            }
+
+            return media;
+        }
+    }
+}
