@@ -1018,7 +1018,11 @@ namespace HandBrake.Tests.Library.Attack
             Assert.Empty(Directory.GetFiles(lib.Root, "*.corrupt-*"));
         }
 
-        /// <summary>Real run whose delete fails (backup folder made read-only as a non-root user): Failed++, the backup is intact, BackupDeletedUtc stays null. OBSERVED: the failure is only logged, not recorded in History.</summary>
+        /// <summary>
+        /// Real run whose delete fails (backup folder made read-only as a non-root user): Failed++, the backup is intact,
+        /// BackupDeletedUtc stays null, and the failure is recorded in the job's History (Wave 3 fix: it used to be a log line
+        /// only, so the journal kept no trace of a backup that should have been gone).
+        /// </summary>
         [Fact]
         public void Retention_Real_Run_With_A_Failing_Delete_Reports_Failed_And_Keeps_The_Backup_NonRoot()
         {
@@ -1043,8 +1047,13 @@ namespace HandBrake.Tests.Library.Attack
                 Assert.Equal(1, report.Failed);
                 Assert.Equal(Original, File.ReadAllText(job.BackupPath));
                 Assert.Null(job.BackupDeletedUtc);
-                Assert.Equal(eventsBefore, job.History.Count);                   // OBSERVED: a failed delete leaves no journal trace, only a log line
-                this.output.WriteLine("executed as uid " + geteuid() + ": the read-only backup folder made backup.Delete() fail (Failed=" + report.Failed + ")");
+                Assert.Equal(eventsBefore + 1, job.History.Count);               // the failed delete leaves a journal trace
+                JobEvent failure = job.History[job.History.Count - 1];
+                Assert.Equal(JobState.Completed, failure.State);
+                Assert.Equal(now, failure.TimestampUtc);
+                Assert.StartsWith("Backup retention: the backup could not be deleted (", failure.Message);
+                Assert.EndsWith(").", failure.Message);
+                this.output.WriteLine("executed as uid " + geteuid() + ": the read-only backup folder made backup.Delete() fail (Failed=" + report.Failed + "): " + failure.Message);
             }
             finally
             {
@@ -1054,6 +1063,7 @@ namespace HandBrake.Tests.Library.Attack
             Assert.Equal(1, BackupRetention.DeleteAll(journal, now, false, s => { }).Deleted);   // works once the folder is writable again
             Assert.False(File.Exists(job.BackupPath));
             Assert.Equal(now, job.BackupDeletedUtc);
+            Assert.Equal(eventsBefore + 2, job.History.Count);                   // ... and that success is the only other event
         }
 
         // ------------------------------------------------------------------ 8. RecoveryService AwaitingBackupSpace branch

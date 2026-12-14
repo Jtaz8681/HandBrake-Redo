@@ -94,7 +94,7 @@ namespace HandBrake.App.Core.Library.Safety
             if (string.IsNullOrEmpty(job.FinalOutputPath) || job.OutputSize <= 0 || !ExistsWithSize(job.FinalOutputPath, job.OutputSize))
             {
                 report.Suspicious++;
-                Record(job, nowUtc, dryRun, "Backup retention skipped: the converted output is not in place; the backup is the only remaining copy.");
+                RecordHistory(job, nowUtc, dryRun, "Backup retention skipped: the converted output is not in place; the backup is the only remaining copy.");
                 return false;
             }
 
@@ -102,7 +102,7 @@ namespace HandBrake.App.Core.Library.Safety
             {
                 // FIX(review): something else occupies the path; never treat it as "already deleted".
                 report.Suspicious++;
-                Record(job, nowUtc, dryRun, "Backup retention skipped: a folder occupies the backup path; it was not touched.");
+                RecordHistory(job, nowUtc, dryRun, "Backup retention skipped: a folder occupies the backup path; it was not touched.");
                 return false;
             }
 
@@ -114,7 +114,7 @@ namespace HandBrake.App.Core.Library.Safety
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             {
                 report.Suspicious++;
-                Record(job, nowUtc, dryRun, "Backup retention skipped: the backup path could not be inspected (" + e.Message + ").");
+                RecordHistory(job, nowUtc, dryRun, "Backup retention skipped: the backup path could not be inspected (" + e.Message + ").");
                 return false;
             }
 
@@ -126,7 +126,7 @@ namespace HandBrake.App.Core.Library.Safety
                 {
                     job.BackupDeletedUtc = nowUtc;
                 }
-                Record(job, nowUtc, dryRun, "Backup retention: the backup is already gone; it is no longer tracked.");
+                RecordHistory(job, nowUtc, dryRun, "Backup retention: the backup is already gone; it is no longer tracked.");
                 return false;
             }
 
@@ -137,7 +137,7 @@ namespace HandBrake.App.Core.Library.Safety
             {
                 // Something other than our original is at that path. Never delete it.
                 report.Suspicious++;
-                Record(job, nowUtc, dryRun, "Backup retention skipped: file size or modification time differs from the recorded original.");
+                RecordHistory(job, nowUtc, dryRun, "Backup retention skipped: file size or modification time differs from the recorded original.");
                 return false;
             }
 
@@ -159,13 +159,16 @@ namespace HandBrake.App.Core.Library.Safety
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
                 report.Failed++;
+                // FIX(wave-3 review): a backup that should be gone but is still there must leave a trace in the journal,
+                // not only in the log: the next Clean run reports it again and the UI shows why it is still there.
+                RecordHistory(job, nowUtc, dryRun, "Backup retention: the backup could not be deleted (" + e.Message + ").");
                 log?.Invoke("Could not delete backup " + job.BackupPath + ": " + e.Message);
                 return false;
             }
         }
 
         /// <summary>History events are journal writes too: skipped during a dry run so that it stays side-effect free.</summary>
-        private static void Record(LibraryJob job, DateTime nowUtc, bool dryRun, string message)
+        private static void RecordHistory(LibraryJob job, DateTime nowUtc, bool dryRun, string message)
         {
             if (dryRun)
             {
