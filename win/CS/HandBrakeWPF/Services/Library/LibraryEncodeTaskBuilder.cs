@@ -71,7 +71,9 @@ namespace HandBrakeWPF.Services.Library
                 ContainerExtension = task.OutputFormat.ToString().ToLowerInvariant(),
                 VideoEncoderShortName = task.VideoEncoder?.ShortName,
                 ExpectedAudioTracks = task.AudioTracks.Count(t => t.ScannedTrack != null),
-                ExpectedSubtitleTracks = task.SubtitleTracks.Count(t => !t.Burned),
+                // libhb only materialises the Foreign Audio Search pseudo-track when it finds forced subtitles, so it is never an
+                // expectation. Under-counting is safe: the OutputVerifier treats extra output tracks as a warning, not a failure.
+                ExpectedSubtitleTracks = task.SubtitleTracks.Count(t => !t.Burned && !(t.SourceTrack?.IsFakeForeignAudioScanTrack ?? false)),
                 ExpectSameResolution = PresetKeepsResolution(preset.Task),
             };
 

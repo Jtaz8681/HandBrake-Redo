@@ -77,5 +77,24 @@ namespace HandBrake.Wpf.Tests.Library
             BuiltEncodeTask built = new LibraryEncodeTaskBuilder(new TrackSelectionService()).Build(new LibraryDefinition(), preset, Title(), @"Z:\L\a.hbpart");
             Assert.False(built.ExpectSameResolution);
         }
+
+        [Fact]
+        public void Expected_Subtitle_Count_Ignores_The_Foreign_Audio_Search_Pseudo_Track()
+        {
+            Preset preset = Preset();
+            preset.SubtitleTrackBehaviours.AddForeignAudioScanTrack = true;
+            preset.SubtitleTrackBehaviours.SelectedBehaviour = HandBrakeWPF.Model.Subtitles.SubtitleBehaviourModes.AllMatching;
+            preset.SubtitleTrackBehaviours.SelectedBurnInBehaviour = HandBrakeWPF.Model.Subtitles.SubtitleBurnInBehaviourModes.None;
+            preset.SubtitleTrackBehaviours.SelectedLanguages.Add(HandBrake.Interop.Interop.HandBrakeLanguagesHelper.AnyLanguage);
+
+            Title title = Title();
+            title.Subtitles.Add(new Subtitle { TrackNumber = 1, Language = "English", LanguageCode = "eng", SubtitleType = SubtitleType.UTF8Sub });
+
+            BuiltEncodeTask built = new LibraryEncodeTaskBuilder(new TrackSelectionService()).Build(new LibraryDefinition(), preset, title, @"Z:\L\a.hbpart");
+
+            Assert.Equal(2, built.Task.SubtitleTracks.Count);   // the Foreign Audio Search pseudo-track plus the real subtitle
+            Assert.True(built.Task.SubtitleTracks.Any(t => t.SourceTrack != null && t.SourceTrack.IsFakeForeignAudioScanTrack && !t.Burned));
+            Assert.Equal(1, built.ExpectedSubtitleTracks);
+        }
     }
 }
