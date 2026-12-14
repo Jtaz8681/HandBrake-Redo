@@ -35,6 +35,13 @@ namespace HandBrake.Interop.Interop
         private Timer encodePollTimer;
         private bool disposed;
 
+        /// <summary>
+        /// Set by <see cref="StopScan"/> before hb_scan_stop: the poll timer's callback may already be running on a pool
+        /// thread (Timer.Stop does not wait for it), and it must not touch the handle again once the instance is being
+        /// stopped and disposed. Reset by <see cref="StartScan"/>.
+        /// </summary>
+        private volatile bool stopping;
+
         private JsonState lastProgressJson;
         private readonly object progressJsonLockObj = new object();
         private EncodeProgressEventArgs lastEncodeProgress = null;
@@ -153,6 +160,7 @@ namespace HandBrake.Interop.Interop
         public void StartScan(List<string> paths, int previewCount, TimeSpan minDuration, TimeSpan maxDuration, int titleIndex, List<string> excludedExtensions, int hwDecode, bool keepDuplicateTitles)
         {
             this.PreviewCount = previewCount;
+            this.stopping = false;
 
             // File Exclusions
             NativeList excludedExtensionsNative = null;
@@ -200,6 +208,8 @@ namespace HandBrake.Interop.Interop
         /// </summary>
         public void StopScan()
         {
+            // Flag first: a poll callback that has already started reads it before it touches the handle.
+            this.stopping = true;
             this.scanPollTimer.Stop();
             HBFunctions.hb_scan_stop(this.Handle);
         }
@@ -418,6 +428,13 @@ namespace HandBrake.Interop.Interop
         /// </summary>
         private void PollScanProgress(NativeList exclusionList)
         {
+            if (this.stopping)
+            {
+                // StopScan() ran while this callback was queued or running: the handle is about to be closed. The scan's
+                // owner (LibScan.Stop) completes the scan itself; nothing is raised from here.
+                return;
+            }
+
             JsonState state = null;
             lock (this.progressJsonLockObj)
             {

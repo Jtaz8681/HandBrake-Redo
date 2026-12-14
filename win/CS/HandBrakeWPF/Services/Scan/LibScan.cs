@@ -55,6 +55,12 @@ namespace HandBrakeWPF.Services.Scan
         private bool isCancelled = false;
 
         /// <summary>
+        /// Backs <see cref="IsScanning"/>. Volatile: MediaProber's gate polls the flag from pool threads while the scan
+        /// poll timer writes it, so every reader sees the latest value without a lock.
+        /// </summary>
+        private volatile bool isScanning;
+
+        /// <summary>
         /// Background scan state (a Library Monitor probe). While it runs, <see cref="instance"/> is the probe's own
         /// short-lived instance and <see cref="userInstance"/> parks the GUI's preview context (the open source), which is
         /// put back when the probe ends. Nothing a background scan does is visible to the GUI.
@@ -79,7 +85,11 @@ namespace HandBrakeWPF.Services.Scan
 
         public event ScanProgressStatus ScanStatusChanged;
 
-        public bool IsScanning { get; private set; }
+        public bool IsScanning
+        {
+            get => this.isScanning;
+            private set => this.isScanning = value;
+        }
 
         /// <summary>
         /// Scan a Source Path.
@@ -462,6 +472,8 @@ namespace HandBrakeWPF.Services.Scan
             // background probe's callback runs exactly once whichever side gets there first.
             Action<bool, Source> postAction = Interlocked.Exchange(ref this.postScanOperation, null);
 
+            // The instance this scan reads; hoisted so the finally block unhooks from the same one.
+            IScanInstance completed = null;
             try
             {
                 bool cancelled = this.isCancelled;
@@ -469,7 +481,7 @@ namespace HandBrakeWPF.Services.Scan
 
                 // Process into internal structures. A background scan reads ITS instance: a concurrent Stop may already
                 // have put the GUI's instance back into this.instance.
-                IScanInstance completed = background ? this.backgroundInstance : this.instance;
+                completed = background ? this.backgroundInstance : this.instance;
                 Source sourceData = null;
                 if (completed?.Titles != null)
                 {
@@ -513,7 +525,13 @@ namespace HandBrakeWPF.Services.Scan
             finally
             {
                 this.IsScanning = false;
-                var handBrakeInstance = this.instance;
+
+                // Unhook from the instance THIS scan used. For a background probe that is its own instance: a concurrent
+                // Stop() (cancel, timeout, a preempting user scan) may already have put the GUI's preview instance back into
+                // this.instance, and unhooking from that one would leave the probe's handlers attached to a disposed
+                // instance while silently detaching the GUI's own handlers. When Stop() ran first, the probe instance is
+                // gone (null): Stop() already unhooked and disposed it.
+                IScanInstance handBrakeInstance = background ? completed : this.instance;
                 if (handBrakeInstance != null)
                 {
                     handBrakeInstance.ScanProgress -= this.InstanceScanProgress;
@@ -611,6 +629,26 @@ namespace HandBrakeWPF.Services.Scan
                 catch (Exception e)
                 {
                     this.ServiceLogMessage("Unable to Dispose of the background scan instance: " + e);
+                }
+            }
+
+            // The application is shutting down: no scan is in progress any more, whatever the poll timer does next.
+            this.IsScanning = false;
+
+            if (probe != null)
+            {
+                // A probe still running at shutdown: its caller (MediaProber) waits on the callback. Complete it exactly
+                // once with (false, null), the contract Stop() honours, so a shutdown during a probe never leaves a probe
+                // waiting on a TaskCompletionSource whose scan instance no longer exists. The callback is taken atomically
+                // for the same reason as in Stop(): whichever side gets there first, it runs once.
+                Action<bool, Source> callback = Interlocked.Exchange(ref this.postScanOperation, null);
+                try
+                {
+                    callback?.Invoke(false, null);
+                }
+                catch (Exception exc)
+                {
+                    this.ServiceLogMessage("Background scan callback failed: " + exc);
                 }
             }
 
