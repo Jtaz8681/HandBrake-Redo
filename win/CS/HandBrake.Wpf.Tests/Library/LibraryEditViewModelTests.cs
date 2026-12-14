@@ -55,6 +55,53 @@ namespace HandBrake.Wpf.Tests.Library
         }
 
         [Fact]
+        public void Unticking_Unlimited_Reannounces_Depth_And_Restores_The_Last_Number()
+        {
+            // The text box binds Depth. The switch used to reset MaxDepth without re-announcing Depth, so the box kept
+            // showing the typed value (3) while Save stored 0.
+            LibraryEditViewModel vm = new LibraryEditViewModel(null, null);
+            int depthAnnouncements = 0;
+            vm.PropertyChanged += (s, e) => { if (e.PropertyName == nameof(LibraryEditViewModel.Depth)) depthAnnouncements++; };
+
+            vm.UnlimitedDepth = false;
+            vm.Depth = 3;
+            int before = depthAnnouncements;
+
+            vm.UnlimitedDepth = true;
+            Assert.Equal(-1, vm.Definition.MaxDepth);
+            Assert.Equal(0, vm.Depth);                                       // the box now shows 0, not 3
+            Assert.Equal(1, depthAnnouncements - before);                    // the switch re-announced Depth
+
+            vm.UnlimitedDepth = false;
+            Assert.Equal(3, vm.Depth);                                       // and the last number comes back
+            Assert.Equal(3, vm.Definition.MaxDepth);
+            Assert.Equal(2, depthAnnouncements - before);                    // once per switch
+        }
+
+        [Fact]
+        public void Editing_An_Existing_Depth_Remembers_It_Across_An_Unlimited_Toggle()
+        {
+            LibraryDefinition live = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies", MaxDepth = 2 };
+
+            LibraryEditViewModel vm = new LibraryEditViewModel(null, null, live);
+            Assert.False(vm.UnlimitedDepth);
+            vm.UnlimitedDepth = true;
+            vm.UnlimitedDepth = false;
+
+            Assert.Equal(2, vm.Definition.MaxDepth);
+        }
+
+        [Fact]
+        public void Editing_Copies_The_Schema_Version()
+        {
+            // Saving through the dialog used to rewrite the definition with SchemaVersion 1 whatever was stored.
+            LibraryDefinition live = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies", PresetName = "Fast 1080p30" };
+            live.SchemaVersion = 7;
+
+            Assert.Equal(7, new LibraryEditViewModel(null, null, live).Definition.SchemaVersion);
+        }
+
+        [Fact]
         public void List_Texts_Split_On_Semicolon_Comma_And_Whitespace()
         {
             LibraryEditViewModel vm = new LibraryEditViewModel(null, null);

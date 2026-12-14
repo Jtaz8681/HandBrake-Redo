@@ -32,6 +32,9 @@ namespace HandBrakeWPF.ViewModels
         private string validationText = string.Empty;
         private bool unlimitedDepth;
 
+        /// <summary>The last non-negative depth the user set: what *Unlimited* gives back when it is unticked.</summary>
+        private int lastDepth;
+
         public LibraryEditViewModel(IPresetService presets, ILibraryMonitorService monitor, LibraryDefinition existing = null)
         {
             this.Definition = existing != null ? CopyOf(existing) : new LibraryDefinition();
@@ -42,6 +45,7 @@ namespace HandBrakeWPF.ViewModels
             }
 
             this.unlimitedDepth = this.Definition.MaxDepth < 0;
+            this.lastDepth = this.unlimitedDepth ? 0 : this.Definition.MaxDepth;
             this.PresetNames = PresetNamesOf(presets);
             this.Title = existing == null ? "Add library" : "Edit library '" + this.Definition.Name + "'";
         }
@@ -104,11 +108,14 @@ namespace HandBrakeWPF.ViewModels
                 }
                 else if (this.Definition.MaxDepth < 0)
                 {
-                    this.Definition.MaxDepth = 0;
+                    this.Definition.MaxDepth = this.lastDepth;
                 }
 
+                // Depth changes with the switch (0 while unlimited, the last number otherwise): re-announce it, or the
+                // bound text box keeps showing the previously typed value (e.g. 3) while Save stores 0.
                 this.NotifyOfPropertyChange(() => this.UnlimitedDepth);
                 this.NotifyOfPropertyChange(() => this.CanSetDepth);
+                this.NotifyOfPropertyChange(() => this.Depth);
             }
         }
 
@@ -122,6 +129,10 @@ namespace HandBrakeWPF.ViewModels
                 if (!this.unlimitedDepth)
                 {
                     this.Definition.MaxDepth = value;
+                    if (value >= 0)
+                    {
+                        this.lastDepth = value;
+                    }
                 }
             }
         }
@@ -191,6 +202,7 @@ namespace HandBrakeWPF.ViewModels
             return new LibraryDefinition
             {
                 Id = existing.Id,
+                SchemaVersion = existing.SchemaVersion,
                 Name = existing.Name,
                 RootPath = existing.RootPath,
                 MaxDepth = existing.MaxDepth,
