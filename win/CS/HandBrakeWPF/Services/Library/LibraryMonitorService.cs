@@ -11,6 +11,7 @@
 namespace HandBrakeWPF.Services.Library
 {
     using System;
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
@@ -67,11 +68,13 @@ namespace HandBrakeWPF.Services.Library
 
         private readonly SemaphoreSlim cycleGate = new SemaphoreSlim(1, 1);
 
-        private readonly Dictionary<Guid, LibraryJournal> journals = new Dictionary<Guid, LibraryJournal>();
+        // Written by Start/SaveLibrary/RemoveLibrary/ScanNow (UI thread) and read by the timer callback and the scan
+        // cycles (pool threads): concurrent collections, never an unsynchronized Dictionary enumeration race.
+        private readonly ConcurrentDictionary<Guid, LibraryJournal> journals = new ConcurrentDictionary<Guid, LibraryJournal>();
 
-        private readonly Dictionary<Guid, DateTime> nextScanUtc = new Dictionary<Guid, DateTime>();
+        private readonly ConcurrentDictionary<Guid, DateTime> nextScanUtc = new ConcurrentDictionary<Guid, DateTime>();
 
-        private readonly Dictionary<Guid, DateTime> lastRetentionUtc = new Dictionary<Guid, DateTime>();
+        private readonly ConcurrentDictionary<Guid, DateTime> lastRetentionUtc = new ConcurrentDictionary<Guid, DateTime>();
 
         private Timer timer;
 
@@ -276,7 +279,7 @@ namespace HandBrakeWPF.Services.Library
                 }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
                 {
-                    this.journals.Remove(library.Id);
+                    this.journals.TryRemove(library.Id, out LibraryJournal _);
                     this.log.LogMessage("Library Monitor: library '" + library.Name + "' is skipped this session; its journal could not be loaded or recovered: " + e.Message);
                     continue;
                 }
@@ -304,10 +307,13 @@ namespace HandBrakeWPF.Services.Library
             this.timer?.Dispose();
             this.timer = null;
 
-            // Let a running cycle finish (it re-checks `started` between probes); never hang a shutdown on a probe.
-            if (this.cycleGate.Wait(TimeSpan.FromSeconds(10)))
+            // Never make the UI thread wait on a scan cycle: the cycle may itself be blocked in a Dispatcher.Invoke for the
+            // queue, which would be a guaranteed hang at exit. A cycle that is still running finishes on its own: it
+            // re-checks `started` before every side effect (and inside the UI-dispatched queue Add), and every journal was
+            // saved before every side effect, so nothing is lost by not waiting.
+            if (this.cycleGate.CurrentCount == 0)
             {
-                this.cycleGate.Release();
+                this.log.LogMessage("Library Monitor: a scan cycle is still running; it finishes on its own (journals are saved before every side effect).");
             }
 
             this.FlushAll();
@@ -319,6 +325,20 @@ namespace HandBrakeWPF.Services.Library
         // ---------------------------------------------------------------- scan cycle
 
         private void OnTimer()
+        {
+            // A System.Threading.Timer callback must never let an exception out: it is unhandled on a pool thread and
+            // terminates the process.
+            try
+            {
+                this.RunDueScans();
+            }
+            catch (Exception e)
+            {
+                this.log.LogMessage("Library Monitor: timer tick failed: " + e);
+            }
+        }
+
+        private void RunDueScans()
         {
             if (!this.started || !this.IsEnabled)
             {
@@ -581,6 +601,11 @@ namespace HandBrakeWPF.Services.Library
 
             // Re-scan the single file so the title (and its tracks) are what the encode really uses.
             Title title = this.ScanSingleTitle(next.SourcePath);
+            if (!this.HandOffAllowed)
+            {
+                return; // the scan may have taken minutes: Stop() or a switch flipped meanwhile, nothing is queued
+            }
+
             if (title == null)
             {
                 next.Transition(JobState.Review, "Could not scan the file for encoding.", this.clock.UtcNow);
@@ -592,6 +617,10 @@ namespace HandBrakeWPF.Services.Library
             if (next.SourceProbe == null)
             {
                 next.SourceProbe = this.prober.Probe(next.SourcePath, TimeSpan.FromMinutes(10));
+                if (!this.HandOffAllowed)
+                {
+                    return;
+                }
             }
 
             string temp = LibraryPaths.TempOutputPath(next.SourcePath, ContainerExtension(preset.Task), File.Exists);
@@ -604,6 +633,12 @@ namespace HandBrakeWPF.Services.Library
             {
                 next.Transition(JobState.Review, "Could not build the encode job: " + e.Message, this.clock.UtcNow);
                 this.journalStore.Save(journal);
+                return;
+            }
+
+            // Last check before the journal says Queued: a cycle that outlives Stop() must not hand anything over.
+            if (!this.HandOffAllowed)
+            {
                 return;
             }
 
@@ -632,25 +667,33 @@ namespace HandBrakeWPF.Services.Library
             bool added = false;
             string addError = null;
             bool queueWasEmptyAndIdle = false;
-            ThreadHelper.OnUIThread(() =>
+            try
             {
-                if (!this.started || !this.IsEnabled || this.IsDryRun)
+                ThreadHelper.OnUIThread(() =>
                 {
-                    addError = "the monitor was stopped";
-                    return;
-                }
+                    if (!this.HandOffAllowed)
+                    {
+                        addError = "the monitor was stopped";
+                        return;
+                    }
 
-                queueWasEmptyAndIdle = this.QueueIsEmpty() && !this.queue.IsProcessing && !this.queue.IsPaused;
-                try
-                {
-                    this.queue.Add(task);
-                    added = true;
-                }
-                catch (Exception e)
-                {
-                    addError = e.Message;
-                }
-            });
+                    queueWasEmptyAndIdle = this.QueueIsEmpty() && !this.queue.IsProcessing && !this.queue.IsPaused;
+                    try
+                    {
+                        this.queue.Add(task);
+                        added = true;
+                    }
+                    catch (Exception e)
+                    {
+                        addError = e.Message;
+                    }
+                });
+            }
+            catch (Exception e)
+            {
+                // The dispatcher is gone (application shutting down): the task was not added.
+                addError = "the UI thread was unavailable: " + e.Message;
+            }
 
             if (!added)
             {
@@ -672,17 +715,31 @@ namespace HandBrakeWPF.Services.Library
             // Started on the UI thread too (ClearCancelledAndErrorJobs removes from the collection), and never after Stop().
             if (queueWasEmptyAndIdle)
             {
-                ThreadHelper.OnUIThread(() =>
+                try
                 {
-                    if (!this.started || !this.IsEnabled || this.IsDryRun)
+                    ThreadHelper.OnUIThread(() =>
                     {
-                        return;
-                    }
+                        if (!this.HandOffAllowed)
+                        {
+                            return;
+                        }
 
-                    this.queue.Start();
-                });
+                        this.queue.Start();
+                    });
+                }
+                catch (Exception e)
+                {
+                    // The dispatcher is gone: the task is in the queue file and the user starts the queue, nothing is lost.
+                    this.log.LogMessage("Library Monitor: could not start the encode queue: " + e.Message);
+                }
             }
         }
+
+        /// <summary>
+        /// Re-checked after every blocking step of the handover (title scan, probe, build, UI dispatch): a cycle that
+        /// outlives Stop(), or a master switch / dry run flipped mid-cycle, must not queue or start anything.
+        /// </summary>
+        private bool HandOffAllowed => this.started && this.IsEnabled && !this.IsDryRun;
 
         /// <summary>
         /// Guarded form of <see cref="IQueueService.Count"/> == 0: the Count enumerates the queue collection the UI
@@ -988,8 +1045,8 @@ namespace HandBrakeWPF.Services.Library
                 settings.DefaultBackupRootPath = this.defaultBackupRootPath;
                 this.settingsStore.Save(settings);
                 this.Libraries = settings.Libraries;
-                this.journals.Remove(libraryId);
-                this.nextScanUtc.Remove(libraryId);
+                this.journals.TryRemove(libraryId, out LibraryJournal _);
+                this.nextScanUtc.TryRemove(libraryId, out DateTime _);
                 // Journal files are kept on disk: backups created by this library are NOT deleted; the user can still find them.
             }
 
