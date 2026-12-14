@@ -16,6 +16,7 @@ namespace HandBrakeWPF.Services.Library
     using HandBrake.App.Core.Library.Model;
 
     using HandBrakeWPF.Model.Filters;
+    using HandBrakeWPF.Services.Encode;
     using HandBrakeWPF.Services.Encode.Interfaces;
     using HandBrakeWPF.Services.Encode.Model;
     using HandBrakeWPF.Services.Encode.Model.Models;
@@ -57,6 +58,12 @@ namespace HandBrakeWPF.Services.Library
             task.EndPoint = Math.Max(1, title.Chapters?.Count ?? 0);
             task.KeepDuplicateTitles = title.KeepDuplicateTitles;
 
+            // The preset template only carries the limits (MaxWidth/MaxHeight, crop mode, anamorphic mode). Width, Height, PAR and
+            // the crop values are per-title values the GUI's Picture tab resolves when a source is set; do the same here, through
+            // the shared resolver. Without it the job goes out as width=:height=: PAR 0:0, libhb drops the Crop-and-Scale filter
+            // and the worker dies with -12 (Part E, S14).
+            PictureGeometryResolver.ResolveForTitle(task, title);
+
             // Fresh collections: never share track lists with the preset template.
             task.AudioTracks = new ObservableCollection<AudioTrack>(task.AudioTracks ?? new ObservableCollection<AudioTrack>());
             task.SubtitleTracks = new ObservableCollection<SubtitleTrack>(task.SubtitleTracks ?? new ObservableCollection<SubtitleTrack>());
@@ -74,20 +81,24 @@ namespace HandBrakeWPF.Services.Library
                 // libhb only materialises the Foreign Audio Search pseudo-track when it finds forced subtitles, so it is never an
                 // expectation. Under-counting is safe: the OutputVerifier treats extra output tracks as a warning, not a failure.
                 ExpectedSubtitleTracks = task.SubtitleTracks.Count(t => !t.Burned && !(t.SourceTrack?.IsFakeForeignAudioScanTrack ?? false)),
-                ExpectSameResolution = PresetKeepsResolution(preset.Task),
+                ExpectSameResolution = KeepsSourceResolution(task, title),
             };
 
             return built;
         }
 
-        /// <summary>True when the preset does not crop, scale, pad or rotate, so the output must have the source resolution.</summary>
-        private static bool PresetKeepsResolution(EncodeTask task)
+        /// <summary>
+        /// True when the resolved job keeps the source's storage resolution, so the verifier must find the source's width and
+        /// height in the output: the resolved size equals the title's, nothing is padded and the picture is not turned 90°/270°.
+        /// A preset whose template merely lacks Width/Height is not "same resolution": its limits may still resize the title
+        /// (every built-in preset), and the template's MaxWidth/MaxHeight say nothing about the output until the title is known.
+        /// </summary>
+        private static bool KeepsSourceResolution(EncodeTask task, Title title)
         {
-            bool noResize = (task.Width == 0 || task.Width == null) && (task.Height == 0 || task.Height == null);
-            bool noCrop = task.Cropping == null || (task.Cropping.Top == 0 && task.Cropping.Bottom == 0 && task.Cropping.Left == 0 && task.Cropping.Right == 0);
-            bool noPad = task.Padding == null || task.Padding.Mode == PaddingMode.None;
-            bool noRotate = task.Rotation == 0 && !task.FlipVideo;
-            return noResize && noCrop && noPad && noRotate;
+            bool sameSize = task.Width == title.Resolution.Width && task.Height == title.Resolution.Height;
+            bool noPad = task.Padding == null || task.Padding.Mode == PaddingMode.None || (task.Padding.W == 0 && task.Padding.H == 0);
+            bool noTurn = task.Rotation == 0 || task.Rotation == 180;
+            return sameSize && noPad && noTurn;
         }
     }
 }

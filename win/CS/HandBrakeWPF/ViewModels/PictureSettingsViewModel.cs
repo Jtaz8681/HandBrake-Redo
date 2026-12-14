@@ -24,6 +24,7 @@ namespace HandBrakeWPF.ViewModels
     using HandBrakeWPF.Model.Filters;
     using HandBrakeWPF.Model.Picture;
     using HandBrakeWPF.Properties;
+    using HandBrakeWPF.Services.Encode;
     using HandBrakeWPF.Services.Interfaces;
     using HandBrakeWPF.Services.Presets.Model;
     using HandBrakeWPF.Services.Scan.Model;
@@ -583,41 +584,17 @@ namespace HandBrakeWPF.ViewModels
                 this.sourceParValues = title.ParVal;
                 this.sourceResolution = title.Resolution;
 
-                // Update the cropping values, preferring those in the presets.
+                // Update the cropping values, preferring those in the presets (PictureGeometryResolver.ApplyCropping).
                 if ((CropMode)preset.Task.Cropping.CropMode == CropMode.Custom)
                 {
                     this.Task.Cropping.Left = preset.Task.Cropping.Left;
                     this.Task.Cropping.Right = preset.Task.Cropping.Right;
                     this.Task.Cropping.Top = preset.Task.Cropping.Top;
                     this.Task.Cropping.Bottom = preset.Task.Cropping.Bottom;
-                    this.SelectedCropMode = CropMode.Custom;
                 }
-                else
-                {
-                    if ((CropMode)preset.Task.Cropping.CropMode == CropMode.Automatic)
-                    {
-                        this.Task.Cropping.Top = title.AutoCropDimensions.Top;
-                        this.Task.Cropping.Bottom = title.AutoCropDimensions.Bottom;
-                        this.Task.Cropping.Left = title.AutoCropDimensions.Left;
-                        this.Task.Cropping.Right = title.AutoCropDimensions.Right;
-                    } 
-                    else if ((CropMode)preset.Task.Cropping.CropMode == CropMode.Loose)
-                    {
-                        this.Task.Cropping.Top = title.LooseCropDimensions.Top;
-                        this.Task.Cropping.Bottom = title.LooseCropDimensions.Bottom;
-                        this.Task.Cropping.Left = title.LooseCropDimensions.Left;
-                        this.Task.Cropping.Right = title.LooseCropDimensions.Right;
-                    }
-                    else
-                    {
-                        this.Task.Cropping.Top = 0;
-                        this.Task.Cropping.Bottom = 0;
-                        this.Task.Cropping.Left = 0;
-                        this.Task.Cropping.Right = 0;
-                    }
 
-                    this.SelectedCropMode = (CropMode)preset.Task.Cropping.CropMode;
-                }
+                PictureGeometryResolver.ApplyCropping(this.Task, title, (CropMode)preset.Task.Cropping.CropMode);
+                this.SelectedCropMode = (CropMode)preset.Task.Cropping.CropMode;
                 
                 // Set the W/H
                 // Set the width, then check the height doesn't breach the max height and correct if necessary.
@@ -724,60 +701,15 @@ namespace HandBrakeWPF.ViewModels
             this.SetSelectedPictureSettingsResLimitMode();
         }
 
+        // The geometry arithmetic lives in PictureGeometryResolver so the Library Monitor resolves a title exactly like this tab.
         private PictureSettingsTitle GetPictureTitleInfo()
         {
-            PictureSettingsTitle title = new PictureSettingsTitle
-            {
-                Width = this.sourceResolution.Width,
-                Height = this.sourceResolution.Height,
-                ParW = this.sourceParValues.Width,
-                ParH = this.sourceParValues.Height,
-            };
-
-            return title;
+            return PictureGeometryResolver.CreateTitle(this.sourceResolution.Width, this.sourceResolution.Height, this.sourceParValues.Width, this.sourceParValues.Height);
         }
 
         private PictureSettingsJob GetPictureSettings(ChangedPictureField changedField)
         {
-            PictureSettingsJob job = new PictureSettingsJob
-            {
-                Width = this.Width,
-                Height = this.Height,
-                ItuPar = false,
-                ParW = this.SelectedAnamorphicMode == AnamorphicMode.None ? 1 : this.ParWidth,
-                ParH = this.SelectedAnamorphicMode == AnamorphicMode.None ? 1 : this.ParHeight,
-                MaxWidth = this.MaxWidth.HasValue ? this.MaxWidth.Value : 0,
-                MaxHeight = this.MaxHeight.HasValue ? this.MaxHeight.Value : 0,
-                KeepDisplayAspect = this.MaintainAspectRatio,
-                AnamorphicMode = (Anamorphic)this.SelectedAnamorphicMode,
-                Crop = new Cropping(this.CropTop, this.CropBottom, this.CropLeft, this.CropRight, (int)CropMode.Custom),
-                Pad = new Padding(this.PaddingFilter.Top, this.PaddingFilter.Bottom, this.PaddingFilter.Left, this.PaddingFilter.Right),
-                RotateAngle = this.RotateFlipFilter.SelectedRotation,
-                Hflip = this.RotateFlipFilter.FlipVideo ? 1 : 0,
-                DarWidth = this.DisplayWidth,
-                DarHeight = this.DisplayHeight
-            };
-
-            if (this.SelectedAnamorphicMode == AnamorphicMode.Custom)
-            {
-                if (changedField == ChangedPictureField.DisplayWidth)
-                {
-                    var displayWidth = this.DisplayWidth;
-                    job.ParW = (int)displayWidth; // num
-                    job.ParH = job.Width; // den
-                }
-            }
-
-            // Reduce the Par W/H if we can. Don't do it while the user is altering the PAR controls through as it will mess with the result.
-            if (changedField != ChangedPictureField.ParH && changedField != ChangedPictureField.ParW)
-            {
-                long x, y;
-                HandBrakeUtils.Reduce(job.ParW, job.ParH, out x, out y);
-                job.ParW = (int)y;
-                job.ParH = (int)x;
-            }
-
-            return job;
+            return PictureGeometryResolver.CreateJob(this.Task, changedField, this.DisplayHeight);
         }
 
         /// <summary>
@@ -808,66 +740,12 @@ namespace HandBrakeWPF.ViewModels
                 this.Task.KeepDisplayAspect = true;
             }
 
-            // Choose which setting to keep.
-            HandBrakePictureHelpers.KeepSetting setting = 0;
-            switch (changedField)
-            {
-                case ChangedPictureField.Width:
-                    setting = HandBrakePictureHelpers.KeepSetting.HB_KEEP_WIDTH;
-                    break;
-                case ChangedPictureField.Height:
-                    setting = HandBrakePictureHelpers.KeepSetting.HB_KEEP_HEIGHT;
-                    break;
-                case ChangedPictureField.DisplayWidth:
-                    setting = HandBrakePictureHelpers.KeepSetting.HB_KEEP_DISPLAY_WIDTH;
-                    break;
-                case ChangedPictureField.ParW:
-                case ChangedPictureField.ParH:
-                    setting = HandBrakePictureHelpers.KeepSetting.HB_KEEP_HEIGHT;
-                    break;
-                case ChangedPictureField.Padding:
-                    setting = HandBrakePictureHelpers.KeepSetting.HB_KEEP_PAD;
-                    break;
-            }
+            // Step 2, For the changed field, call hb_set_anamorphic_size and process the results. The keep/flag settings and the
+            // write-back are shared with the Library Monitor (PictureGeometryResolver), which resolves a title without this tab.
+            AnamorphicResult result = PictureGeometryResolver.Recalculate(this.Task, this.GetPictureTitleInfo(), changedField, this.DisplayHeight);
 
-            if (this.MaintainAspectRatio)
-            {
-                setting |= HandBrakePictureHelpers.KeepSetting.HB_KEEP_DISPLAY_ASPECT;
-            }
-
-            // Step 2, For the changed field, call hb_set_anamorphic_size and process the results.
-            HandBrakePictureHelpers.FlagsSetting flag = 0;
-            if (this.AllowUpscaling)
-            {
-                flag = HandBrakePictureHelpers.FlagsSetting.HB_GEO_SCALE_UP;
-            }
-
-            if (this.OptimalSize)
-            {
-                flag |= HandBrakePictureHelpers.FlagsSetting.HB_GEO_SCALE_BEST;
-            }
-
-            AnamorphicResult result = HandBrakePictureHelpers.GetAnamorphicSize(this.GetPictureSettings(changedField), this.GetPictureTitleInfo(), setting, flag);
-            
-            this.Task.Width = result.OutputWidth;
-            this.Task.Height = result.OutputHeight;
-            this.Task.PixelAspectX = result.OutputParWidth;
-            this.Task.PixelAspectY = result.OutputParHeight;
-
-            if (this.Task.PixelAspectX == 0)
-            {
-                this.Task.PixelAspectX = 1;
-            }
-
-            if (this.Task.PixelAspectY == 0)
-            {
-                this.Task.PixelAspectY = 1;
-            }
-            
-            this.ApplyPad(this.PaddingFilter.Mode, result); // Update for display purposes. 
-            double dispWidth = Math.Round((double)result.OutputWidth * result.OutputParWidth / result.OutputParHeight, 0);
-            this.Task.DisplayWidth = dispWidth;
             this.DisplayHeight = result.OutputHeight;
+            double dispWidth = this.Task.DisplayWidth ?? 0;
             
 
             // Step 3, Set the display width label to indicate the output.
@@ -901,15 +779,6 @@ namespace HandBrakeWPF.ViewModels
             this.OnTabStatusChanged(new TabStatusEventArgs("picture", ChangedOption.Dimensions));
         }
 
-        private void ApplyPad(PaddingMode mode, AnamorphicResult result)
-        {
-            if (mode == PaddingMode.Custom)
-            {
-                result.OutputWidth = result.OutputWidth + this.PaddingFilter.Left + this.PaddingFilter.Right;
-                result.OutputHeight = result.OutputHeight + this.PaddingFilter.Top + this.PaddingFilter.Bottom;
-            }
-        }
-
         private void UpdateVisibleControls()
         {
             this.WidthControlEnabled = true;
@@ -922,25 +791,15 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
+        // The estimate the tab seeds libhb with (clean modulus, bounded by the limits); shared with the Library Monitor.
         private int GetModulusValue(double value)
         {
-            double remainder = value % 2;
-
-            if (remainder.Equals(0.0d))
-            {
-                return (int)Math.Abs(value);
-            }
-
-            double result = remainder >= 1
-                       ? value + (2 - remainder)
-                       : value - remainder;
-
-            return (int)Math.Abs(result);
+            return PictureGeometryResolver.GetModulusValue(value);
         }
 
         private int GetRes(int value, int? max)
         {
-            return max.HasValue ? (value > max.Value ? max.Value : value) : value;
+            return PictureGeometryResolver.GetRes(value, max);
         }
 
         private void SetSelectedPictureSettingsResLimitMode()
