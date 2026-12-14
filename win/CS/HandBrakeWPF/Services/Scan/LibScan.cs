@@ -256,13 +256,17 @@ namespace HandBrakeWPF.Services.Scan
                 return;
             }
 
-            IScanInstance probe = this.backgroundInstance;
-            this.backgroundInstance = null;
-
-            // Put the GUI's instance back FIRST so a preview requested at this moment never sees the probe's instance.
-            this.instance = this.userInstance;
-            this.userInstance = null;
+            // Atomic take: Stop()'s retire and the completion handler's retire can race on two threads; whichever
+            // takes the instances restores the GUI's instance, the other finds null and must not touch this.instance.
+            IScanInstance probe = Interlocked.Exchange(ref this.backgroundInstance, null);
+            IScanInstance user = Interlocked.Exchange(ref this.userInstance, null);
             this.isBackgroundScan = false;
+
+            if (user != null)
+            {
+                // Put the GUI's instance back FIRST so a preview requested at this moment never sees the probe's instance.
+                this.instance = user;
+            }
 
             if (probe != null)
             {

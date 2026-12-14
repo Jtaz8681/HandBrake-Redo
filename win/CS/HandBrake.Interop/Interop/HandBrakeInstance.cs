@@ -33,7 +33,7 @@ namespace HandBrake.Interop.Interop
         private const double EncodePollIntervalMs = 250;
         private Timer scanPollTimer;
         private Timer encodePollTimer;
-        private bool disposed;
+        private volatile bool disposed;
 
         /// <summary>
         /// Set by <see cref="StopScan"/> before hb_scan_stop and by <see cref="Dispose"/> before hb_close: the poll timer's
@@ -211,7 +211,14 @@ namespace HandBrake.Interop.Interop
             // Flag first: a poll callback that has already started reads it before it touches the handle.
             this.stopping = true;
             this.scanPollTimer.Stop();
-            HBFunctions.hb_scan_stop(this.Handle);
+            lock (this.progressJsonLockObj)
+            {
+                // Never touch a handle another thread is closing (same lock as Dispose).
+                if (!this.disposed)
+                {
+                    HBFunctions.hb_scan_stop(this.Handle);
+                }
+            }
         }
 
         /// <summary>
@@ -422,13 +429,19 @@ namespace HandBrake.Interop.Interop
             this.stopping = true;
             lock (this.progressJsonLockObj)
             {
+                // Idempotent under the lock: two concurrent Dispose() calls (e.g. LibScan.Stop on a pool thread and
+                // LibScan.Dispose on the UI thread at shutdown) must never close the same handle twice.
+                if (this.disposed)
+                {
+                    return;
+                }
+
+                this.disposed = true;
                 IntPtr handlePtr = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(IntPtr)));
                 Marshal.WriteIntPtr(handlePtr, this.Handle);
                 HBFunctions.hb_close(handlePtr);
                 Marshal.FreeHGlobal(handlePtr);
             }
-
-            this.disposed = true;
         }
 
         /// <summary>
