@@ -312,12 +312,14 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (minor, message only): after a rollback whose backup has VANISHED (the original is nowhere on disk) the NeedsReview
-        /// message still ends with "The original is kept at: &lt;backup&gt;" because Wave 3 appended KeptAt unconditionally. The
-        /// first half of the same message is accurate ("backup file is missing"), the second half contradicts it.
+        /// Wave 3 re-review fix (was OBSERVED, minor, message only): after a rollback whose backup has VANISHED (the original is
+        /// nowhere on disk) the NeedsReview message used to end with "The original is kept at: &lt;backup&gt;" because Wave 3
+        /// appended KeptAt unconditionally, contradicting its own first half. The location sentence now reflects the disk: the
+        /// backup path when the backup is there, "The backup is missing (...): the original is not on disk anywhere; do not
+        /// delete anything." when it is not.
         /// </summary>
         [Fact]
-        public void NeedsReview_After_A_Rollback_Whose_Backup_Is_Missing_Still_Says_The_Original_Is_Kept_At_The_Backup_Path_Observed()
+        public void NeedsReview_After_A_Rollback_Whose_Backup_Is_Missing_Says_The_Backup_Is_Missing()
         {
             using TempLibrary lib = new TempLibrary();
             string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
@@ -329,16 +331,17 @@ namespace HandBrake.Tests.Library.Attack
             ReplaceResult result = SafeReplacer.Replace(request);
 
             Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
-            Assert.Contains("backup file is missing", result.Message);                        // accurate
+            Assert.Contains("backup file is missing", result.Message);                        // the rollback error, as before
             Assert.False(result.BackupExists);
-            Assert.False(result.OriginalAtSourcePath);                                         // the original is NOWHERE: the one message that must not mislead
-            Assert.EndsWith(" The original is kept at: " + backup, result.Message);           // OBSERVED: contradicts the line above it
+            Assert.False(result.OriginalAtSourcePath);                                         // the original is NOWHERE: the message must say so
+            Assert.Contains("The backup is missing (" + backup + "): the original is not on disk anywhere; do not delete anything.", result.Message);
+            Assert.DoesNotContain("is kept at", result.Message, StringComparison.OrdinalIgnoreCase);   // nothing points at the empty folder
             this.output.WriteLine("message: " + result.Message);
         }
 
-        /// <summary>OBSERVED (minor, message only): the same contradiction in the wrapped exception when the loop exception and the vanished backup coincide.</summary>
+        /// <summary>Wave 3 re-review fix (was OBSERVED, minor, message only): the same truthful sentence in the wrapped exception when the loop exception and the vanished backup coincide.</summary>
         [Fact]
-        public void Escaping_Loop_Exception_And_A_Vanished_Backup_Is_Wrapped_Saying_The_Original_Is_In_The_Missing_Backup_Observed()
+        public void Escaping_Loop_Exception_And_A_Vanished_Backup_Is_Wrapped_Saying_The_Backup_Is_Missing()
         {
             using TempLibrary lib = new TempLibrary();
             string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
@@ -362,7 +365,8 @@ namespace HandBrake.Tests.Library.Attack
             InvalidOperationException wrapped = Assert.IsType<InvalidOperationException>(thrown);
             Assert.Contains("could not be restored (backup file is missing)", wrapped.Message);
             Assert.False(File.Exists(backup));
-            Assert.EndsWith("The original is in the backup folder: " + backup, wrapped.Message);   // OBSERVED: there is nothing there
+            Assert.Contains("The backup is missing (" + backup + "): the original is not on disk anywhere; do not delete anything.", wrapped.Message);
+            Assert.DoesNotContain("is in the backup folder", wrapped.Message, StringComparison.OrdinalIgnoreCase);   // nothing claims there is something there
             this.output.WriteLine("message: " + wrapped.Message);
         }
 

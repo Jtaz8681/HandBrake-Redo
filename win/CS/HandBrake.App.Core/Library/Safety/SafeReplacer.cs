@@ -440,11 +440,12 @@ namespace HandBrake.App.Core.Library.Safety
                     System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(escaping).Throw();
                 }
 
-                // FIX(wave-3 review): the exception escaped the loop AND the rollback failed. The original is now only in the
-                // backup folder, so the caller must learn where it is from the exception (the journal's BackupPath is the
-                // only other record).
+                // FIX(wave-3 review): the exception escaped the loop AND the rollback failed, so the caller must learn from the
+                // exception where the original is (the journal's BackupPath is the only other record).
+                // FIX(wave-3 re-review): only say "in the backup folder" while the backup is really there; after a rollback whose
+                // backup vanished the original is nowhere on disk and the exception must say that instead.
                 throw new InvalidOperationException(
-                    "Replace failed (" + escaping.Message + "). The original could not be restored (" + rollbackError + "). The original is in the backup folder: " + r.BackupPath,
+                    "Replace failed (" + escaping.Message + "). The original could not be restored (" + rollbackError + "). " + LocationSentence(r, "The original is in the backup folder: " + r.BackupPath),
                     escaping);
             }
 
@@ -473,10 +474,28 @@ namespace HandBrake.App.Core.Library.Safety
         /// <summary>
         /// FIX(wave-3 review): the monitor stores result.Message as the job status, which is all the operator sees. A NeedsReview
         /// outcome means the original sits in the backup folder, so the message names it.
+        /// FIX(wave-3 re-review): the sentence is about the disk, not about the protocol. When the backup is missing (a rollback
+        /// that found nothing to restore) the original is not on disk anywhere and the message says so, instead of pointing
+        /// the operator at an empty folder while telling them the original is safe.
         /// </summary>
         private static string KeptAt(ReplaceRequest r)
         {
-            return " The original is kept at: " + r.BackupPath;
+            return " " + LocationSentence(r, "The original is kept at: " + r.BackupPath);
+        }
+
+        /// <summary>
+        /// FIX(wave-3 re-review): where the original is, as a statement of fact checked at the time the message is built:
+        /// <paramref name="whenBackupExists"/> while the backup is really there, otherwise an explicit "not on disk anywhere;
+        /// do not delete anything" that names the path the operator would otherwise search.
+        /// </summary>
+        private static string LocationSentence(ReplaceRequest r, string whenBackupExists)
+        {
+            if (!File.Exists(r.BackupPath))
+            {
+                return "The backup is missing (" + r.BackupPath + "): the original is not on disk anywhere; do not delete anything.";
+            }
+
+            return whenBackupExists;
         }
 
         /// <summary>
