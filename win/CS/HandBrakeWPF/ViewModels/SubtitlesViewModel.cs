@@ -23,6 +23,7 @@ namespace HandBrakeWPF.ViewModels
     using HandBrakeWPF.EventArgs;
     using HandBrakeWPF.Model.Subtitles;
     using HandBrakeWPF.Properties;
+    using HandBrakeWPF.Services.Encode.Interfaces;
     using HandBrakeWPF.Services.Interfaces;
     using HandBrakeWPF.Services.Presets.Model;
     using HandBrakeWPF.Services.Scan.Model;
@@ -41,6 +42,8 @@ namespace HandBrakeWPF.ViewModels
     {
         private readonly IErrorService errorService;
 
+        private readonly ITrackSelectionService trackSelection;
+
         private readonly Subtitle foreignAudioSearchTrack;
         private IList<Subtitle> sourceTracks;
         
@@ -53,9 +56,13 @@ namespace HandBrakeWPF.ViewModels
         /// <param name="windowManager">
         /// The window Manager.
         /// </param>
-        public SubtitlesViewModel(IErrorService errorService, IWindowManager windowManager)
+        /// <param name="trackSelection">
+        /// The headless audio/subtitle track selection service shared with the Library Monitor.
+        /// </param>
+        public SubtitlesViewModel(IErrorService errorService, IWindowManager windowManager, ITrackSelectionService trackSelection)
         {
             this.errorService = errorService;
+            this.trackSelection = trackSelection;
             this.SubtitleBehaviours = new SubtitleBehaviours();
             this.SubtitleDefaultsViewModel = new SubtitlesDefaultsViewModel(windowManager);
             this.Task = new EncodeTask();
@@ -164,7 +171,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void Add()
         {
-            this.Add(null);
+            this.trackSelection.AddSubtitleTrack(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat, null);
         }
 
         /// <summary>
@@ -172,10 +179,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllClosedCaptions()
         {
-            foreach (Subtitle subtitle in this.SourceTitlesSubset(null).Where(s => s.SubtitleType == SubtitleType.CC608 || s.SubtitleType == SubtitleType.CC708))
-            {
-                this.Add(subtitle);
-            }
+            this.trackSelection.AddAllClosedCaptionSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -183,15 +187,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemaining()
         {
-            foreach (Subtitle subtitle in this.SourceTitlesSubset(null))
-            {
-                if (subtitle.IsFakeForeignAudioScanTrack)
-                {
-                    continue;
-                }
-
-                this.Add(subtitle);
-            }
+            this.trackSelection.AddAllRemainingSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -199,12 +195,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemainingForSelectedLanguages()
         {
-            List<Subtitle> availableTracks = this.GetSelectedLanguagesTracks();
-
-            foreach (Subtitle subtitle in this.SourceTitlesSubset(availableTracks))
-            {
-                this.Add(subtitle);
-            }
+            this.trackSelection.AddAllRemainingSubtitleTracksForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -212,40 +203,7 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddFirstForSelectedLanguages()
         {
-            bool anyLanguageSelected = this.SubtitleBehaviours.SelectedLanguages.Any(s => s.EnglishName == Constants.Any);
-            foreach (Subtitle sourceTrack in this.GetSelectedLanguagesTracks())
-            {
-                // Step 2: Check if the track list already contains this track
-                bool found = this.Task.SubtitleTracks.Any(track => Equals(track.SourceTrack, sourceTrack));
-                if (!found)
-                {
-                    // Check if we are already using this language
-                    bool foundLanguage = false;
-                    Subtitle track = sourceTrack;
-
-                    foreach (var item in this.Task.SubtitleTracks)
-                    {
-                        if (item.SourceTrack != null && item.SourceTrack.LanguageCode != null && track.LanguageCode.Contains(item.SourceTrack.LanguageCode))
-                        {
-                            foundLanguage = true;
-                        }     
-                    }
-
-                    if (foundLanguage)
-                    {
-                        continue;
-                    }
-
-                    // If it doesn't, add it.
-                    this.Add(sourceTrack);
-
-                    // If we are using "(Any)" then break here. We only add the first track in this instance.
-                    if (anyLanguageSelected)
-                    {
-                        break;
-                    }
-                }
-            }
+            this.trackSelection.AddFirstSubtitleTrackForSelectedLanguages(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -348,108 +306,11 @@ namespace HandBrakeWPF.ViewModels
 
         /// <summary>
         /// Automatic Subtitle Selection based on user preferences.
+        /// The rules live in <see cref="ITrackSelectionService"/>, which the Library Monitor also uses.
         /// </summary>
         public void AutomaticSubtitleSelection()
         {
-            this.Task.SubtitleTracks.Clear();
-
-            // Add Foreign Audio Scan
-            if (this.SubtitleBehaviours.AddForeignAudioScanTrack)
-            {
-                this.Add(foreignAudioSearchTrack);
-            }
-
-            // Add Track Behaviours
-            switch (this.SubtitleBehaviours.SelectedBehaviour)
-            {
-                case SubtitleBehaviourModes.FirstMatch: // Adding all remaining tracks
-                    this.AddFirstForSelectedLanguages();
-                    break;
-                case SubtitleBehaviourModes.AllMatching: // Add Languages tracks for the additional languages selected, in-order.
-                    this.AddAllRemainingForSelectedLanguages();
-                    break;
-            }
-
-            // Burn In Behaviour
-            if (this.Task.SubtitleTracks.Count >= 1)
-            {
-                bool burnInSet = false;
-                switch (this.SubtitleBehaviours.SelectedBurnInBehaviour)
-                {
-                    case SubtitleBurnInBehaviourModes.None:
-                        foreach (var track in this.Task.SubtitleTracks)
-                        {
-                            if (track.SourceTrack.IsFakeForeignAudioScanTrack)
-                            {
-                                track.Forced = true;
-                                break;
-                            }
-                        }
-
-                        break;
-                    case SubtitleBurnInBehaviourModes.ForeignAudio:
-                        foreach (var track in this.Task.SubtitleTracks)
-                        {
-                            // Set the Foreign Audio Track to burned-in
-                            if (track.SourceTrack.IsFakeForeignAudioScanTrack)
-                            {
-                                track.Burned = true;
-                                track.Forced = true;
-                                this.SetBurnedToFalseForAllExcept(track);
-                                break;
-                            }
-                        }
-
-                        break;
-                    case SubtitleBurnInBehaviourModes.FirstTrack:                    
-                        foreach (var track in this.Task.SubtitleTracks)
-                        {
-                            // Foreign Audio Search is always first in the list.
-                            if (track.SourceTrack.IsFakeForeignAudioScanTrack) 
-                            {
-                                track.Forced = true;
-                                continue;
-                            }
-
-                            if (!burnInSet)
-                            {
-                                burnInSet = true;
-                                track.Burned = true;
-                                this.SetBurnedToFalseForAllExcept(track);
-                            }
-                        }   
-                        
-                        break;
-                    case SubtitleBurnInBehaviourModes.ForeignAudioPreferred:
-                        foreach (var track in this.Task.SubtitleTracks)
-                        {
-                            // Set the first track.
-                            if (!burnInSet)
-                            {
-                                burnInSet = true;
-                                track.Burned = true;
-                                this.SetBurnedToFalseForAllExcept(track);
-                            }
-
-                            // But if there is a foreign audio track, prefer this to the first.
-                            if (track.SourceTrack.IsFakeForeignAudioScanTrack)
-                            {
-                                track.Burned = true;
-                                track.Forced = true;
-                                this.SetBurnedToFalseForAllExcept(track);
-                                break;
-                            }
-                        }       
-                        
-                        break;
-                }
-            }
-
-            // Add all closed captions if enabled.
-            if (this.SubtitleBehaviours.AddClosedCaptions)
-            {
-                this.AddAllClosedCaptions();
-            }
+            this.trackSelection.SetupSubtitleTracks(this.Task, this.SourceTracks, this.SubtitleBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -631,147 +492,6 @@ namespace HandBrakeWPF.ViewModels
         protected virtual void OnTabStatusChanged(TabStatusEventArgs e)
         {
             this.TabStatusChanged?.Invoke(this, e);
-        }
-
-        /// <summary>
-        /// Add a subtitle track.
-        /// The Source track is set based on the following order. If null, it will skip to the next option.
-        ///   1. Passed in Subtitle param
-        ///   2. First preferred Subtitle from source
-        ///   3. First subtitle from source.
-        /// Will not add a subtitle if the source has none.
-        /// </summary>
-        /// <param name="subtitle">
-        /// The subtitle. Use null to add preferred, or first from source (based on user preference)
-        /// </param>
-        private void Add(Subtitle subtitle)
-        {
-            Subtitle source = subtitle
-                              ?? ((this.SourceTracks != null)
-                                      ? (this.SourceTracks.FirstOrDefault(l => l.Language == this.GetPreferredSubtitleTrackLanguage())
-                                         ?? this.SourceTracks.FirstOrDefault(
-                                             s => !s.IsFakeForeignAudioScanTrack))
-                                      : null);
-
-            if (source == null)
-            {
-                source = foreignAudioSearchTrack;
-
-                if (this.Task.SubtitleTracks.Any(s => s.SourceTrack.Equals(this.foreignAudioSearchTrack)))
-                {
-                    return; // Don't add more than one Foreign Audio Scan
-                }
-            }
-
-            SubtitleTrack track = new SubtitleTrack
-            {
-                TrackNamingCallback = this.IsTrackNamePassthruEnabled,
-                SubtitleType = source.SubtitleType,
-                SourceTrack = source,
-            };
-
-            // Burn-in Behaviours
-            if (this.SubtitleBehaviours.SelectedBurnInBehaviour == SubtitleBurnInBehaviourModes.ForeignAudio
-                  || this.SubtitleBehaviours.SelectedBurnInBehaviour == SubtitleBurnInBehaviourModes.ForeignAudioPreferred)
-            {
-                if (subtitle != null && subtitle.IsFakeForeignAudioScanTrack)
-                {
-                    // Only set burned if it's an an available option.
-                    if (this.Task.OutputFormat == OutputFormat.Mp4 && this.Task.SubtitleTracks.Any(s => s.Burned))
-                    {
-                        track.Burned = false;
-                    }
-                    else
-                    {
-                        track.Burned = true;
-                        this.SetBurnedToFalseForAllExcept(track);
-                    }
-                }
-            }
-
-            // For MP4, PGS Subtitles must be burned in.
-            if (!track.Burned && (source.SubtitleType == SubtitleType.PGS) && this.Task != null && this.Task.OutputFormat == OutputFormat.Mp4)
-            {
-                if (this.Task.SubtitleTracks.Any(a => a.Burned))
-                {
-                    return; // We can't add any more burned in tracks.
-                }
-
-                if (track.CanBeBurned)
-                {
-                    track.Burned = true;
-                    this.SetBurnedToFalseForAllExcept(track);
-                }
-            }
-
-            // Default the track name to the source track name, if it exists. 
-            if (SubtitleBehaviours.SubtitleTrackNamePassthru)
-            {
-                track.SetTrackNamePassthru();
-            }
-
-            var encodeTask = this.Task;
-            if (encodeTask != null)
-            {
-                encodeTask.SubtitleTracks.Add(track);
-            }
-        }
-
-        /// <summary>
-        /// Gets a list of source tracks for the users selected languages.
-        /// </summary>
-        /// <returns>
-        /// A list of source subtitle tracks.
-        /// </returns>
-        private List<Subtitle> GetSelectedLanguagesTracks()
-        {
-            // Translate to Iso Codes
-            List<string> iso6392Codes = new List<string>();
-            if (this.SubtitleBehaviours.SelectedLanguages.Any(s => s.EnglishName == Constants.Any))
-            {
-                iso6392Codes = HandBrakeLanguagesHelper.GetIsoCodes();
-                iso6392Codes = HandBrakeLanguagesHelper.OrderIsoCodes(iso6392Codes, this.SubtitleBehaviours.SelectedLanguages);
-            }
-            else
-            {
-                iso6392Codes = HandBrakeLanguagesHelper.GetLanguageCodes(this.SubtitleBehaviours.SelectedLanguages);
-            }
-            
-            List<Subtitle> orderedSubtitles = new List<Subtitle>();
-            foreach (string code in iso6392Codes)
-            {
-                orderedSubtitles.AddRange(this.SourceTracks.Where(subtitle => subtitle.LanguageCodeClean == code ));
-            }
-
-            return orderedSubtitles;
-        }
-
-        /// <summary>
-        /// The get preferred subtitle track, or the first if none available.
-        /// </summary>
-        /// <returns>
-        /// The users preferred language, or the first if none available.
-        /// </returns>
-        private string GetPreferredSubtitleTrackLanguage()
-        {
-            Language language = this.SubtitleBehaviours.SelectedLanguages.FirstOrDefault(w => w.EnglishName != Constants.Any);
-            return language?.Code;
-        }
-
-        /// <summary>
-        /// Gets a list of Source subtitle tracks that are not currently used.
-        /// </summary>
-        /// <param name="subtitles">
-        /// The subtitles. (Optional).  If null, works on the full source subtitle collection
-        /// </param>
-        /// <returns>
-        /// An IEnumerable collection of subtitles
-        /// </returns>
-        private IEnumerable<Subtitle> SourceTitlesSubset(IEnumerable<Subtitle> subtitles)
-        {
-            return subtitles != null
-                       ? subtitles.Where(subtitle => !this.Task.SubtitleTracks.Any(track => Equals(track.SourceTrack, subtitle))).ToList()
-                       : this.SourceTracks.Where(subtitle => !this.Task.SubtitleTracks.Any(track => Equals(track.SourceTrack, subtitle))).ToList();
         }
 
         private void AddInputSubtitles(string[] filenames)

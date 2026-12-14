@@ -15,6 +15,7 @@ namespace HandBrakeWPF.ViewModels
     using HandBrakeWPF.Commands;
     using HandBrakeWPF.EventArgs;
     using HandBrakeWPF.Model.Audio;
+    using HandBrakeWPF.Services.Encode.Interfaces;
     using HandBrakeWPF.Services.Encode.Model.Models.Filters;
     using HandBrakeWPF.Services.Interfaces;
     using HandBrakeWPF.Services.Presets.Model;
@@ -35,7 +36,9 @@ namespace HandBrakeWPF.ViewModels
     {
         private readonly IAudioAdvancedViewModel audioAdvancedViewModel;
 
-        private IEnumerable<Audio> sourceTracks;
+        private readonly ITrackSelectionService trackSelection;
+
+        private IList<Audio> sourceTracks;
 
         #region Constructors and Destructors
 
@@ -48,9 +51,13 @@ namespace HandBrakeWPF.ViewModels
         /// <param name="userSettingService">
         /// The user Setting Service.
         /// </param>
-        public AudioViewModel(IWindowManager windowManager, IUserSettingService userSettingService, IAudioAdvancedViewModel audioAdvancedViewModel)
+        /// <param name="trackSelection">
+        /// The headless audio/subtitle track selection service shared with the Library Monitor.
+        /// </param>
+        public AudioViewModel(IWindowManager windowManager, IUserSettingService userSettingService, IAudioAdvancedViewModel audioAdvancedViewModel, ITrackSelectionService trackSelection)
         {
             this.audioAdvancedViewModel = audioAdvancedViewModel;
+            this.trackSelection = trackSelection;
             this.Task = new EncodeTask();
             this.AudioDefaultsViewModel = new AudioDefaultsViewModel(windowManager, audioAdvancedViewModel);
 
@@ -96,7 +103,7 @@ namespace HandBrakeWPF.ViewModels
         /// <summary>
         /// Gets or sets SourceTracks.
         /// </summary>
-        public IEnumerable<Audio> SourceTracks
+        public IList<Audio> SourceTracks
         {
             get
             {
@@ -129,7 +136,7 @@ namespace HandBrakeWPF.ViewModels
         public void Add()
         {
             // Add the first track if available.
-            this.Add(null, false);
+            this.trackSelection.AddAudioTrack(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat, null);
         }
 
         /// <summary>
@@ -137,7 +144,15 @@ namespace HandBrakeWPF.ViewModels
         /// </summary>
         public void AddAllRemaining()
         {
-            this.AddAllRemainingTracks();
+            this.trackSelection.AddAllRemainingAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
+        }
+
+        /// <summary>
+        /// Add all remaining for selected languages.
+        /// </summary>
+        public void AddAllRemainingForSelectedLanguages()
+        {
+            this.trackSelection.AddAllRemainingAudioTracksForSelectedLanguages(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
         }
 
         /// <summary>
@@ -391,280 +406,12 @@ namespace HandBrakeWPF.ViewModels
         }
 
         /// <summary>
-        /// Add the specified source track, or the first track in the SourceTracks collection if available.
-        /// </summary>
-        /// <param name="sourceTrack">
-        /// The source track.
-        /// </param>
-        /// <param name="useBehaviourTemplateMode">
-        /// The use Behaviour Template Mode.
-        /// </param>
-        private void Add(Audio sourceTrack, bool useBehaviourTemplateMode)
-        {
-            if (this.SourceTracks != null)
-            {
-                Audio track = sourceTrack ?? this.GetPreferredAudioTrack();
-                if (track != null)
-                {
-                    if (!useBehaviourTemplateMode)
-                    {
-                        this.Task.AudioTracks.Add(new AudioTrack
-                        {
-                            PassthruTracks = this.CheckPassthruTrack,
-                            TrackNamingBehaviour = this.CheckNamingBehaviour,
-                            ScannedTrack = track
-                        });
-                        return;
-                    }
-
-                    switch (this.AudioBehaviours.SelectedTrackDefaultBehaviour)
-                    {
-                        case AudioTrackDefaultsMode.FirstTrack:
-                            AudioBehaviourTrack template = this.AudioBehaviours.BehaviourTracks.FirstOrDefault();
-                            if (this.CanAddTrack(template, track, this.AudioBehaviours.AudioFallbackEncoder))
-                            {
-                                this.Task.AudioTracks.Add(template != null ? new AudioTrack(template, track, this.AudioBehaviours.AllowedPassthruOptions, this.AudioBehaviours.AudioFallbackEncoder, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour) : new AudioTrack
-                                {
-                                    PassthruTracks = this.CheckPassthruTrack,
-                                    TrackNamingBehaviour = this.CheckNamingBehaviour,
-                                    ScannedTrack = track
-                                });
-                            }
-                            break;
-                        case AudioTrackDefaultsMode.AllTracks:
-                            foreach (AudioBehaviourTrack tmpl in this.AudioBehaviours.BehaviourTracks)
-                            {
-                                if (this.CanAddTrack(tmpl, track, this.AudioBehaviours.AudioFallbackEncoder))
-                                {
-                                    this.Task.AudioTracks.Add(tmpl != null ? new AudioTrack(tmpl, track, this.AudioBehaviours.AllowedPassthruOptions, this.AudioBehaviours.AudioFallbackEncoder, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour) : new AudioTrack
-                                    {
-                                        PassthruTracks = this.CheckPassthruTrack,
-                                        TrackNamingBehaviour = this.CheckNamingBehaviour,
-                                        ScannedTrack = track
-                                    });
-                                }
-                            }
-
-                            break;
-                    }
-                }
-            }
-        }
-
-        private bool CanAddTrack(AudioBehaviourTrack track, Audio sourceTrack, HBAudioEncoder fallback)
-        {
-            if (HBAudioEncoder.None.Equals(fallback) && track != null)
-            {
-                if (track.IsPassthru && (sourceTrack.Codec & track.Encoder.Id) == 0)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>
         /// Attempt to automatically select the correct audio tracks based on the users settings.
+        /// The rules live in <see cref="ITrackSelectionService"/>, which the Library Monitor also uses.
         /// </summary>
         private void SetupTracks()
         {
-            if (!this.SourceTracks.Any())
-            {
-                // Clear out the old tracks
-                this.Task.AudioTracks.Clear();
-
-                return;
-            }
-
-            // Step 1, Cleanup Previous Tracks
-            this.Task.AudioTracks.Clear();
-
-            // Step 2, Sanity Check
-            if (this.SourceTracks == null || !this.SourceTracks.Any())
-            {
-                return;
-            }
-
-            // Step 3, Setup the tracks from the preset
-            foreach (AudioBehaviourTrack track in this.AudioBehaviours.BehaviourTracks)
-            {
-                Audio sourceTrack = this.GetPreferredAudioTrack();
-                if (this.CanAddTrack(track, sourceTrack, this.AudioBehaviours.AudioFallbackEncoder))
-                {
-                    this.Task.AudioTracks.Add(new AudioTrack(track, sourceTrack, this.AudioBehaviours.AllowedPassthruOptions, this.AudioBehaviours.AudioFallbackEncoder, this.Task.OutputFormat, this.CheckPassthruTrack, this.CheckNamingBehaviour));
-                }
-            }
-
-            // Step 4, Handle the default selection behaviour.
-            switch (this.AudioBehaviours.SelectedBehaviour)
-            {
-                case AudioBehaviourModes.None:
-                    this.Task.AudioTracks.Clear();
-                    break;
-                case AudioBehaviourModes.FirstMatch: // Adding all remaining audio tracks
-                    this.AddFirstForSelectedLanguages();
-                    break;
-                case AudioBehaviourModes.AllMatching: // Add Languages tracks for the additional languages selected, in-order.
-                    this.AddAllRemainingForSelectedLanguages();
-                    break;
-            }
-
-            foreach (AudioTrack track in this.Task.AudioTracks)
-            {
-                track.PassthruTrackName();
-                track.AutoNameTrack();
-            }
-        }
-
-        /// <summary>
-        /// The add first for selected languages.
-        /// </summary>
-        private void AddFirstForSelectedLanguages()
-        {
-            bool anyLanguageSelected = this.AudioBehaviours.SelectedLanguages.Any(s => s == HandBrakeLanguagesHelper.AnyLanguage);
-
-            if (anyLanguageSelected && this.Task.AudioTracks.Count >= 1)
-            {
-                return;
-            }
-
-            foreach (Audio sourceTrack in this.GetSelectedLanguagesTracks())
-            {
-                // Step 2: Check if the track list already contains this track
-                bool found = this.Task.AudioTracks.Any(audioTrack => Equals(audioTrack.ScannedTrack, sourceTrack));
-                if (!found)
-                {
-                    // Check if we are already using this language
-                    bool foundLanguage = false;
-                    foreach (var item in this.Task.AudioTracks.Where(item => item.ScannedTrack != null && sourceTrack.LanguageCode.Contains(item.ScannedTrack.LanguageCode)))
-                    {
-                        foundLanguage = true;
-                    }
-
-                    if (foundLanguage)
-                    {
-                        continue;
-                    }
-
-                    // If it doesn't, add it.
-                    this.Add(sourceTrack, true);
-
-                    // If we are using "(Any)" then break here. We only add the first track in this instance.
-                    if (anyLanguageSelected)
-                    {
-                        break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Add all source tracks that don't currently exist on the list.
-        /// </summary>
-        private void AddAllRemainingTracks()
-        {
-            // For all the source audio tracks
-            foreach (Audio sourceTrack in this.SourceTracks)
-            {
-                // Step 2: Check if the track list already contains this track
-                bool found = this.Task.AudioTracks.Any(audioTrack => Equals(audioTrack.ScannedTrack, sourceTrack));
-                if (!found)
-                {
-                    // If it doesn't, add it.
-                    this.Add(sourceTrack, true);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Add all remaining for selected languages.
-        /// </summary>
-        public void AddAllRemainingForSelectedLanguages()
-        {
-            // Add them if they are not already added.
-            foreach (Audio sourceTrack in this.GetSelectedLanguagesTracks())
-            {
-                // Step 2: Check if the track list already contains this track
-                bool found = this.Task.AudioTracks.Any(audioTrack => Equals(audioTrack.ScannedTrack, sourceTrack));
-                if (!found)
-                {
-                    // If it doesn't, add it.
-                    this.Add(sourceTrack, true);
-                }
-            }
-        }
-
-        /// <summary>
-        /// The get preferred audio track, or the first if none available.
-        /// </summary>
-        /// <returns>
-        /// The users preferred language, or the first if none available.
-        /// </returns>
-        private Audio GetPreferredAudioTrack()
-        {
-            // The first track in the selected languages list is considered the preferred language.
-            // So, try match tracks on this.
-            IEnumerable<Audio> preferredAudioTracks = new List<Audio>();
-            if (this.AudioBehaviours.SelectedLanguages.Count > 0)
-            {
-                Language language = this.AudioBehaviours.SelectedLanguages.FirstOrDefault(w => w != HandBrakeLanguagesHelper.AnyLanguage);
-                if (language != null)
-                {
-                    preferredAudioTracks = this.SourceTracks.Where(item => item.LanguageCode.Contains(language.Code));
-                }
-            }
-
-            return preferredAudioTracks.FirstOrDefault() ?? this.SourceTracks.FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Gets a list of source tracks for the users selected languages.
-        /// </summary>
-        /// <returns>
-        /// A list of source audio tracks.
-        /// </returns>
-        private IEnumerable<Audio> GetSelectedLanguagesTracks()
-        {
-            // Translate to Iso Codes
-            List<string> iso6392Codes = new List<string>();
-            if (this.AudioBehaviours.SelectedLanguages.Any(s => s == HandBrakeLanguagesHelper.AnyLanguage))
-            {
-                iso6392Codes = HandBrakeLanguagesHelper.GetIsoCodes();
-                iso6392Codes = HandBrakeLanguagesHelper.OrderIsoCodes(iso6392Codes, this.AudioBehaviours.SelectedLanguages);
-            }
-            else
-            {
-                iso6392Codes = HandBrakeLanguagesHelper.GetLanguageCodes(this.AudioBehaviours.SelectedLanguages);
-            }
-            
-            List<Audio> orderedTracks = new List<Audio>();
-            foreach (string code in iso6392Codes)
-            {
-                orderedTracks.AddRange(this.SourceTracks.Where(audio => audio.LanguageCode == code));
-            }
-
-            return orderedTracks;
-        }
-
-        private AudioTrackNamingBehaviour CheckNamingBehaviour()
-        {
-            if (this.AudioBehaviours != null)
-            {
-                return this.AudioBehaviours.AudioAutomaticNamingBehavior;
-            }
-
-            return AudioTrackNamingBehaviour.None;
-        }
-
-        private bool CheckPassthruTrack()
-        {
-            if (this.AudioBehaviours != null)
-            {
-                return this.AudioBehaviours.AudioTrackNamePassthru;
-            }
-
-            return false;
+            this.trackSelection.SetupAudioTracks(this.Task, this.SourceTracks, this.AudioBehaviours, this.Task.OutputFormat);
         }
 
         #endregion

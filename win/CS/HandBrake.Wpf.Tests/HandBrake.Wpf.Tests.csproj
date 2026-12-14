@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Same target as HandBrakeWPF so the WindowsDesktop (WPF) framework reference resolves. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- WPF-dependent tests. Builds and runs on Windows with the host .NET SDK only. HandBrake.Tests (the Linux
+         Docker pipeline) must never reference HandBrakeWPF, so those tests live here instead.
+         Note: AudioTrack/AudioBehaviours/HandBrakeLanguagesHelper P/Invoke into the native hb library, so the
+         native HandBrake build output (hb.dll and its dependencies) must be in the test output directory. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.Wpf" />
+    <ProjectReference Include="..\HandBrakeWPF\HandBrakeWPF.csproj" />
+    <ProjectReference Include="..\HandBrake.App.Core\HandBrake.App.Core.csproj" />
+  </ItemGroup>
+</Project>

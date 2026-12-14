@@ -15,6 +15,8 @@ namespace HandBrakeWPF.Startup
 
     using HandBrakeWPF.Helpers;
     using HandBrakeWPF.Services;
+    using HandBrakeWPF.Services.Encode;
+    using HandBrakeWPF.Services.Encode.Interfaces;
     using HandBrakeWPF.Services.Interfaces;
     using HandBrakeWPF.Services.Logging;
     using HandBrakeWPF.Services.Logging.Interfaces;
@@ -49,6 +51,7 @@ namespace HandBrakeWPF.Startup
             builder.RegisterType<PrePostActionService>().As<IPrePostActionService>().SingleInstance();
             builder.RegisterType<UserSettingService>().As<IUserSettingService>().SingleInstance();
             builder.RegisterType<PresetService>().As<IPresetService>().SingleInstance();
+            builder.RegisterType<TrackSelectionService>().As<ITrackSelectionService>().SingleInstance();
             builder.RegisterType<QueueService>().As<IQueueService>().SingleInstance();
             builder.RegisterType<LogService>().As<ILog>().SingleInstance();
             builder.RegisterType<WindowManager>().As<IWindowManager>().SingleInstance();
