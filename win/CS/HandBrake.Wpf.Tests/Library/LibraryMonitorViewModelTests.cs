@@ -1,0 +1,140 @@
+namespace HandBrake.Wpf.Tests.Library
+{
+    using System;
+    using System.Linq;
+
+    using HandBrake.App.Core.Library;
+    using HandBrake.App.Core.Library.Journal;
+    using HandBrake.App.Core.Library.Model;
+
+    using HandBrakeWPF.ViewModels;
+
+    using Xunit;
+
+    /// <summary>
+    /// The monitor window's rows and switches (no window manager or error service needed). RUN-UNVERIFIED in Docker: the
+    /// project compiles on Linux but WPF tests only execute on Windows.
+    /// </summary>
+    public class LibraryMonitorViewModelTests
+    {
+        private static LibraryJob Job(FakeLibraryMonitorService monitor, LibraryDefinition library, string name, JobState state)
+        {
+            LibraryJob job = new LibraryJournal(library.Id).Add(new ScannedFile(@"Z:\L\" + name, name, 1, DateTime.UtcNow), "p", DateTime.UtcNow);
+            job.State = state;
+            monitor.JobsOf(library).Add(job);
+            return job;
+        }
+
+        [Fact]
+        public void Row_Depth_Text_Follows_MaxDepth()
+        {
+            LibraryDefinition library = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies", PresetName = "Fast 1080p30", MaxDepth = -1 };
+            LibraryRow row = new LibraryRow(library, 0, 0, 0, 0, 0);
+            Assert.Equal("Unlimited", row.Depth);
+            Assert.Equal("Movies", row.Name);
+            Assert.Equal(@"Z:\Movies", row.FolderPath);
+            Assert.Equal("Fast 1080p30", row.Preset);
+            Assert.True(row.Enabled);
+
+            library.MaxDepth = 0;
+            Assert.Equal("Root only", row.Depth);
+            library.MaxDepth = 2;
+            Assert.Equal("2", row.Depth);
+        }
+
+        [Fact]
+        public void Rows_Follow_The_Service_Libraries_And_Count_Every_State()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            LibraryDefinition movies = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies" };
+            LibraryDefinition series = new LibraryDefinition { Name = "Series", RootPath = @"Z:\Series", Enabled = false };
+            monitor.Libraries.Add(movies);
+            monitor.Libraries.Add(series);
+            Job(monitor, movies, "a.mkv", JobState.Discovered);
+            Job(monitor, movies, "b.mkv", JobState.Queued);
+            Job(monitor, movies, "c.mkv", JobState.Verifying);
+            Job(monitor, movies, "d.mkv", JobState.Replacing);
+            Job(monitor, movies, "e.mkv", JobState.AwaitingBackupSpace);
+            Job(monitor, movies, "f.mkv", JobState.Completed);
+            Job(monitor, movies, "g.mkv", JobState.Completed);
+            Job(monitor, movies, "h.mkv", JobState.Failed);
+            Job(monitor, movies, "i.mkv", JobState.Review);
+            Job(monitor, movies, "j.mkv", JobState.Skipped);
+            Job(monitor, series, "s01.mkv", JobState.Skipped);
+
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
+
+            Assert.Equal("Library Monitor", vm.Title);
+            Assert.Equal(2, vm.Libraries.Count);
+            LibraryRow row = vm.Libraries.Single(r => r.Name == "Movies");
+            Assert.Equal(2, row.Waiting);                                   // Discovered + Queued
+            Assert.Equal(3, row.Active);                                    // Verifying + Replacing + AwaitingBackupSpace
+            Assert.Equal(2, row.Done);
+            Assert.Equal(2, row.Attention);                                 // Failed + Review
+            Assert.Equal(1, row.Skipped);
+            LibraryRow seriesRow = vm.Libraries.Single(r => r.Name == "Series");
+            Assert.False(seriesRow.Enabled);
+            Assert.Equal(1, seriesRow.Skipped);
+            Assert.False(vm.HasSelectedLibrary);
+            Assert.Equal("Monitoring", vm.StatusText);
+            Assert.True(vm.IsRunning);
+        }
+
+        [Fact]
+        public void Refresh_Keeps_Row_Identity_And_Selection_And_Follows_Removal()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            LibraryDefinition movies = new LibraryDefinition { Name = "Movies", RootPath = @"Z:\Movies" };
+            monitor.Libraries.Add(movies);
+            Job(monitor, movies, "a.mkv", JobState.Discovered);
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
+            LibraryRow row = Assert.Single(vm.Libraries);
+            vm.SelectedLibrary = row;
+            Assert.True(vm.HasSelectedLibrary);
+
+            LibraryDefinition renamed = new LibraryDefinition { Id = movies.Id, Name = "Films", RootPath = @"Z:\Movies" };
+            monitor.Libraries[0] = renamed;                                 // SaveLibrary replaces the definition object
+            Job(monitor, movies, "b.mkv", JobState.Queued);
+
+            vm.RefreshRows();
+
+            LibraryRow updated = Assert.Single(vm.Libraries);
+            Assert.Same(row, updated);                                      // never re-created: the selection survives
+            Assert.Same(row, vm.SelectedLibrary);
+            Assert.Equal("Films", updated.Name);
+            Assert.Equal(2, updated.Waiting);
+
+            monitor.Libraries.Clear();                                      // RemoveLibrary
+            vm.RefreshRows();
+            Assert.Empty(vm.Libraries);
+            Assert.Null(vm.SelectedLibrary);
+            Assert.False(vm.HasSelectedLibrary);
+        }
+
+        [Fact]
+        public void Switches_And_Budget_Write_Through_To_The_Service()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
+            Assert.False(vm.MonitoringEnabled);
+            Assert.False(vm.BackupSpaceBlocked);
+            Assert.Equal("Backups: 0 GB", vm.BackupUsageText);
+
+            vm.MonitoringEnabled = true;
+            vm.DryRun = true;
+            vm.StartWithWindows = true;
+            vm.BackupLimitGb = 20;
+            vm.DefaultBackupRootPath = @"Z:\Backups";
+
+            Assert.True(monitor.IsEnabled);
+            Assert.True(monitor.IsDryRun);
+            Assert.True(monitor.StartWithWindows);
+            Assert.Equal(20, monitor.BackupLimitGb);
+            Assert.Equal(@"Z:\Backups", monitor.DefaultBackupRootPath);
+            Assert.Equal(20, vm.BackupLimitGb);
+
+            monitor.BackupSpaceBlocked = true;                              // the service raised Changed; the view model re-reads
+            Assert.True(vm.BackupSpaceBlocked);
+        }
+    }
+}
