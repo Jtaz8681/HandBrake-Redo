@@ -2,52 +2,94 @@ namespace HandBrake.App.Core.Library.Safety
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
 
-    /// <summary>How much backup space is in use and whether an incoming original fits under the user's limit.</summary>
+    /// <summary>
+    /// How much backup space is in use and whether an incoming original fits under the user's limit.
+    /// Fail-closed (Wave 2 review): only exactly LimitBytes == 0 means "no limit"; a negative limit, a negative incoming
+    /// size or an overflowing sum blocks, so conversions pause and the user notices instead of the budget silently opening.
+    /// </summary>
     public sealed class BackupSpaceBudget
     {
         public long UsedBytes { get; set; }
 
-        /// <summary>0 = unlimited.</summary>
+        /// <summary>0 = unlimited. Any other non-positive value is invalid and blocks (never "unlimited").</summary>
         public long LimitBytes { get; set; }
 
         /// <summary>Bytes the next replace will add to the backup folder (the original's size).</summary>
         public long IncomingBytes { get; set; }
 
-        public bool IsUnlimited => this.LimitBytes <= 0;
+        public bool IsUnlimited => this.LimitBytes == 0;
 
-        public bool CanAccept => this.IsUnlimited || this.UsedBytes + this.IncomingBytes <= this.LimitBytes;
+        /// <summary>Written without any addition so that no combination of values can wrap around and un-block the budget.</summary>
+        public bool CanAccept => this.IsUnlimited
+            || (this.LimitBytes > 0 && this.IncomingBytes >= 0 && this.UsedBytes >= 0 && this.UsedBytes <= this.LimitBytes && this.IncomingBytes <= this.LimitBytes - this.UsedBytes);
 
-        public long FreeBytes => this.IsUnlimited ? long.MaxValue : Math.Max(0, this.LimitBytes - this.UsedBytes);
+        /// <summary>Space left under the limit; long.MaxValue when unlimited, 0 when the limit is reached or invalid.</summary>
+        public long FreeBytes => this.IsUnlimited
+            ? long.MaxValue
+            : (this.LimitBytes > 0 && this.UsedBytes >= 0 && this.UsedBytes < this.LimitBytes ? this.LimitBytes - this.UsedBytes : 0);
 
         public string DescribeUsed()
         {
             if (this.IsUnlimited)
             {
-                return string.Format("{0:F1} GB used (no limit)", this.UsedBytes / 1073741824.0);
+                return string.Format(CultureInfo.InvariantCulture, "{0:F1} GB used (no limit)", this.UsedBytes / 1073741824.0);
             }
 
-            return string.Format("{0:F1} GB of {1:F0} GB used", this.UsedBytes / 1073741824.0, this.LimitBytes / 1073741824.0);
+            if (this.LimitBytes < 0)
+            {
+                // A negative limit cannot come from the UI; it is a damaged settings file. Say so instead of "-0.0 GB".
+                return string.Format(CultureInfo.InvariantCulture, "{0:F1} GB used (invalid negative limit; converting is paused)", Math.Max(0, this.UsedBytes) / 1073741824.0);
+            }
+
+            return string.Format(CultureInfo.InvariantCulture, "{0:F1} GB of {1:F1} GB used", this.UsedBytes / 1073741824.0, this.LimitBytes / 1073741824.0);
         }
 
         public string DescribeBlocked()
         {
-            return string.Format("Backup space limit reached ({0}). Clear backups to continue converting.", this.DescribeUsed());
+            return string.Format(CultureInfo.InvariantCulture, "Backup space limit reached ({0}). Clear backups to continue converting.", this.DescribeUsed());
         }
     }
 
     public static class BackupSpaceMeter
     {
-        /// <summary>Sums the size of every file under each distinct backup root. Unreadable folders are skipped, never fatal.</summary>
+        /// <summary>
+        /// Sums the size of every file under each distinct backup root. Unreadable folders are skipped, never fatal.
+        /// Roots are normalised (full path, trailing separator removed) before they are de-duplicated, and a malformed
+        /// root is skipped on its own instead of aborting the measurement of every other root.
+        /// </summary>
         public static long MeasureUsedBytes(IEnumerable<string> roots)
         {
             long total = 0;
-            IEnumerable<string> distinct = (roots ?? Enumerable.Empty<string>())
-                .Where(r => !string.IsNullOrWhiteSpace(r))
-                .Select(Path.GetFullPath)
-                .Distinct(StringComparer.OrdinalIgnoreCase);
+            List<string> distinct = new List<string>();
+            foreach (string raw in roots ?? Enumerable.Empty<string>())
+            {
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    continue;
+                }
+
+                string root;
+                try
+                {
+                    // Path.GetFullPath keeps a trailing separator on Unix, so "root" and "root/" must be folded together here.
+                    root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(raw));
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+                {
+                    // Malformed root (illegal characters, too long): counts as zero on its own; the other roots are still measured.
+                    continue;
+                }
+
+                if (!distinct.Contains(root, StringComparer.OrdinalIgnoreCase))
+                {
+                    distinct.Add(root);
+                }
+            }
+
             foreach (string root in distinct)
             {
                 try
