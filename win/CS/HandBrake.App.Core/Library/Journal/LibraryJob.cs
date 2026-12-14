@@ -96,6 +96,12 @@ namespace HandBrake.App.Core.Library.Journal
 
         public int Attempt { get; set; }
 
+        /// <summary>
+        /// Set by the monitor's Stop() when the application was closed while this job's encode was running, so the next
+        /// start's recovery requeues the job without spending an attempt (an ordinary close is not a failed encode).
+        /// </summary>
+        public bool StoppedAtShutdown { get; set; }
+
         public bool DryRun { get; set; }
 
         public bool UserApprovedReplace { get; set; }

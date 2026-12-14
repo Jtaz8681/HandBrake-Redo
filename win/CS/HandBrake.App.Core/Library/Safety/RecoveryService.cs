@@ -211,6 +211,17 @@ namespace HandBrake.App.Core.Library.Safety
             job.QueueTaskId = null;
             job.TempOutputPath = null;
             job.Verification = new VerificationResult();
+            if (job.StoppedAtShutdown)
+            {
+                // FIX(wave-5 review): the application was closed while this encode ran. That is not a failed attempt: three
+                // ordinary closes must not send the job to Review. The flag is consumed here and cleared when the job is
+                // handed to the queue again.
+                job.StoppedAtShutdown = false;
+                job.Transition(JobState.Queued, "Stopped by the application closing; resumed after restart.", nowUtc);
+                report.Requeued++;
+                return;
+            }
+
             if (job.Attempt >= MaxAttempts)
             {
                 job.Transition(JobState.Review, string.Format("Encoding was interrupted {0} times; manual attention needed.", job.Attempt), nowUtc);

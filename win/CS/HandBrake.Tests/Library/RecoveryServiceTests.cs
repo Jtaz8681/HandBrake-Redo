@@ -100,6 +100,41 @@ namespace HandBrake.Tests.Library
             Assert.Equal(JobState.Review, job.State);
         }
 
+        // FIX(wave-5 review): an encode stopped by closing the application is not a failed attempt.
+        [Fact]
+        public void Encode_Stopped_By_Closing_The_App_Requeues_Without_Spending_An_Attempt()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string temp = Path.Combine(lib.Root, "M.mkv.hbpart");
+            File.WriteAllText(temp, "partial");
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob job = Job(journal, lib, "M.mkv", 4, DateTime.UtcNow);
+            job.State = JobState.Queued; job.QueueTaskId = "gone"; job.TempOutputPath = temp; job.Attempt = 1; job.StoppedAtShutdown = true;
+
+            RecoveryReport report = RecoveryService.Recover(journal, DateTime.UtcNow, s => { });
+
+            Assert.Equal(JobState.Queued, job.State);
+            Assert.Equal(1, job.Attempt);                       // the ordinary close cost nothing
+            Assert.Equal(1, report.Requeued);
+            Assert.Null(job.QueueTaskId);
+            Assert.False(job.StoppedAtShutdown);                // consumed: the next handover starts from a clean flag
+            Assert.False(File.Exists(temp));                    // the partial output is still removed
+        }
+
+        [Fact]
+        public void Encode_Stopped_By_Closing_The_App_Never_Goes_To_Review()
+        {
+            using TempLibrary lib = new TempLibrary();
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob job = Job(journal, lib, "M.mkv", 4, DateTime.UtcNow);
+            job.State = JobState.Queued; job.QueueTaskId = "gone"; job.Attempt = RecoveryService.MaxAttempts; job.StoppedAtShutdown = true;
+
+            RecoveryService.Recover(journal, DateTime.UtcNow, s => { });
+
+            Assert.Equal(JobState.Queued, job.State);
+            Assert.Equal(RecoveryService.MaxAttempts, job.Attempt);
+        }
+
         [Fact]
         public void Temp_Files_Not_Ours_Are_Never_Deleted()
         {

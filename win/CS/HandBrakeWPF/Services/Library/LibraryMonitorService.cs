@@ -269,6 +269,12 @@ namespace HandBrakeWPF.Services.Library
                 try
                 {
                     LibraryJournal journal = this.journalStore.Load(library.Id);
+
+                    // HandBrake restores the tasks that were in its queue when the application closed (an interrupted one
+                    // as an Error entry). Recovery below requeues those jobs WITHOUT their task, so the restored entries are
+                    // stale: left alone they sit in the Queue window beside the monitor's new task, and retried by hand they
+                    // produce an output no journal job matches (an orphan .hbpart). Collected before recovery, removed after.
+                    HashSet<string> staleTaskIds = StaleQueueTaskIds(journal);
                     this.journals[library.Id] = journal;
                     RecoveryReport report = RecoveryService.Recover(journal, this.clock.UtcNow, m => this.log.LogMessage("Library Monitor: " + m));
                     if (report.Resolved + report.Requeued > 0)
@@ -276,6 +282,8 @@ namespace HandBrakeWPF.Services.Library
                         this.journalStore.Save(journal);
                         this.log.LogMessage(string.Format("Library Monitor: {0} - recovered {1}, restored {2}, requeued {3}", library.Name, report.Resolved, report.OriginalsRestored, report.Requeued));
                     }
+
+                    this.RemoveStaleQueueTasks(staleTaskIds);
                 }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
                 {
@@ -289,6 +297,56 @@ namespace HandBrakeWPF.Services.Library
 
             this.queue.EncodeCompleted += this.OnEncodeCompleted;
             this.timer = new Timer(_ => this.OnTimer(), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(30));
+        }
+
+        /// <summary>
+        /// The queue task ids of the journal's jobs that recovery is about to resolve or requeue (and therefore orphan in
+        /// HandBrake's queue). Terminal jobs keep their id as provenance and their tasks are never restored.
+        /// </summary>
+        private static HashSet<string> StaleQueueTaskIds(LibraryJournal journal)
+        {
+            HashSet<string> ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (LibraryJob job in journal.Jobs)
+            {
+                if (!string.IsNullOrEmpty(job.QueueTaskId)
+                    && (job.State == JobState.Queued || job.State == JobState.Verifying || job.State == JobState.Replacing || job.State == JobState.AwaitingBackupSpace))
+                {
+                    ids.Add(job.QueueTaskId);
+                }
+            }
+
+            return ids;
+        }
+
+        /// <summary>Removes the queue tasks recovery has orphaned. The queue collection is only mutated on the UI thread.</summary>
+        private void RemoveStaleQueueTasks(HashSet<string> staleTaskIds)
+        {
+            if (staleTaskIds.Count == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                ThreadHelper.OnUIThread(() =>
+                {
+                    int removed = 0;
+                    foreach (QueueTask task in this.queue.Queue.Where(t => !string.IsNullOrEmpty(t.TaskId) && staleTaskIds.Contains(t.TaskId)).ToList())
+                    {
+                        this.queue.Remove(task);
+                        removed++;
+                    }
+
+                    if (removed > 0)
+                    {
+                        this.log.LogMessage("Library Monitor: removed " + removed + " restored queue task(s) of jobs that were interrupted; they are requeued by the monitor.");
+                    }
+                });
+            }
+            catch (Exception e)
+            {
+                this.log.LogMessage("Library Monitor: could not remove an interrupted job's restored queue task: " + e.Message);
+            }
         }
 
         public void Stop()
@@ -316,8 +374,35 @@ namespace HandBrakeWPF.Services.Library
                 this.log.LogMessage("Library Monitor: a scan cycle is still running; it finishes on its own (journals are saved before every side effect).");
             }
 
+            this.MarkEncodesStoppedByClosing();
             this.FlushAll();
             this.log.LogMessage("Library Monitor: stopped");
+        }
+
+        /// <summary>
+        /// Runs while the queue is still encoding (the queue is stopped after the monitor): a job whose task is encoding
+        /// now is interrupted by closing the application, which is not a failed attempt. The next start's recovery
+        /// requeues it without spending one (three ordinary closes would otherwise send the job to Review).
+        /// </summary>
+        private void MarkEncodesStoppedByClosing()
+        {
+            DateTime now = this.clock.UtcNow;
+            foreach (LibraryJournal journal in this.journals.Values.ToList())
+            {
+                foreach (LibraryJob job in journal.Jobs.Where(j => j.State == JobState.Queued && !string.IsNullOrEmpty(j.QueueTaskId)).ToList())
+                {
+                    string taskId = job.QueueTaskId;
+                    bool encoding = this.QueueHas(t => string.Equals(t.TaskId, taskId, StringComparison.OrdinalIgnoreCase)
+                                                       && (t.Status == QueueItemStatus.InProgress || t.Status == QueueItemStatus.Paused));
+                    if (!encoding)
+                    {
+                        continue;
+                    }
+
+                    job.StoppedAtShutdown = true;
+                    job.History.Add(new JobEvent { TimestampUtc = now, State = job.State, Message = "Encode stopped by the application closing; resumed after restart." });
+                }
+            }
         }
 
         public void Dispose() => this.Stop();
@@ -359,7 +444,10 @@ namespace HandBrakeWPF.Services.Library
         {
             if (!this.cycleGate.Wait(0))
             {
-                return; // a cycle is already running; the next tick will pick this library up
+                // Another library's cycle is running. The tick already advanced this library's next scan by a full
+                // interval: pull it back so it is served at the next tick instead of starving behind N - 1 other libraries.
+                this.nextScanUtc[libraryId] = this.clock.UtcNow.AddSeconds(30);
+                return;
             }
 
             try
@@ -675,6 +763,7 @@ namespace HandBrakeWPF.Services.Library
             next.ExpectedAudioTracks = built.ExpectedAudioTracks;
             next.ExpectedSubtitleTracks = built.ExpectedSubtitleTracks;
             next.ExpectSameResolution = built.ExpectSameResolution;
+            next.StoppedAtShutdown = false;   // a fresh handover: the flag only describes the previous encode
             next.Transition(JobState.Queued, "Added to the encode queue.", queuedUtc);
             this.journalStore.Save(journal);
 
@@ -838,6 +927,11 @@ namespace HandBrakeWPF.Services.Library
                     }
 
                     this.HandleEncodeCompleted(pair.Key, pair.Value, job, e);
+
+                    // The next job of this library is handed over right away instead of at the next scan: the in-flight
+                    // slot this completion freed is available now.
+                    Guid libraryId = pair.Key;
+                    _ = Task.Run(() => this.RunCycleSafe(libraryId));
                     return;
                 }
             }
