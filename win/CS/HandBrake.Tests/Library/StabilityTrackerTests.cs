@@ -59,11 +59,14 @@ namespace HandBrake.Tests.Library
         public void Snapshot_RoundTrips_Through_Disk()
         {
             string path = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"), "snap.json");
-            Dictionary<string, FileSnapshot> snapshot = new Dictionary<string, FileSnapshot> { { "x/y.mkv", new FileSnapshot(7, new DateTime(2026, 5, 6, 7, 8, 9, DateTimeKind.Utc)) } };
+            // Sub-second value: a lossy round trip (e.g. via a local-time string) would show up here.
+            DateTime written = new DateTime(2026, 5, 6, 7, 8, 9, 789, DateTimeKind.Utc);
+            Dictionary<string, FileSnapshot> snapshot = new Dictionary<string, FileSnapshot> { { "x/y.mkv", new FileSnapshot(7, written) } };
             StabilityTracker.Save(path, snapshot);
             Dictionary<string, FileSnapshot> loaded = StabilityTracker.Load(path);
             Assert.Equal(7, loaded["x/y.mkv"].Size);
-            Assert.Equal(new DateTime(2026, 5, 6, 7, 8, 9, DateTimeKind.Utc), loaded["x/y.mkv"].LastWriteUtc);
+            Assert.Equal(written, loaded["x/y.mkv"].LastWriteUtc);
+            Assert.Equal(DateTimeKind.Utc, loaded["x/y.mkv"].LastWriteUtc.Kind);
         }
 
         [Fact]

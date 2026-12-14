@@ -13,7 +13,7 @@ namespace HandBrake.Tests.Library
 
         public string Root { get; }
 
-        public string Touch(string relativePath, long sizeMb = 100, DateTime? lastWriteUtc = null)
+        public string Touch(string relativePath, long sizeMb = 2, DateTime? lastWriteUtc = null)
         {
             string full = Path.Combine(this.Root, relativePath.Replace('/', Path.DirectorySeparatorChar));
             Directory.CreateDirectory(Path.GetDirectoryName(full));

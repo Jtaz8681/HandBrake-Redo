@@ -132,5 +132,60 @@ namespace HandBrake.Tests.Library
             Assert.Equal(1L * 1024 * 1024, files[0].Size);
             Assert.Equal(stamp, files[0].LastWriteUtc);
         }
+
+        [Fact]
+        public void Missing_Root_Is_Reported_And_Returns_Empty()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"), "does-not-exist");
+            LibraryDefinition def = Definition(-1);
+            def.RootPath = root;
+            List<string> reported = new List<string>();
+            Assert.Empty(LibraryScanner.Enumerate(def, reported.Add));
+            Assert.Equal(new[] { root }, reported);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData(null)]
+        public void Empty_Root_Is_Reported_And_Returns_Empty(string rootPath)
+        {
+            LibraryDefinition def = Definition(-1);
+            def.RootPath = rootPath;
+            List<string> reported = new List<string>();
+            Assert.Empty(LibraryScanner.Enumerate(def, reported.Add));
+            Assert.Equal(new[] { string.Empty }, reported);
+        }
+
+        [Fact]
+        public void Symlink_Dir_And_File_Are_Skipped()
+        {
+            using TempLibrary lib = new TempLibrary();
+            lib.Touch("real.mkv");
+
+            string outside = Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(Path.Combine(outside, "linkeddir"));
+            File.WriteAllBytes(Path.Combine(outside, "linked.mkv"), new byte[2 * 1024 * 1024]);
+            File.WriteAllBytes(Path.Combine(outside, "linkeddir", "inner.mkv"), new byte[2 * 1024 * 1024]);
+            try
+            {
+                try
+                {
+                    Directory.CreateSymbolicLink(Path.Combine(lib.Root, "linkdir"), Path.Combine(outside, "linkeddir"));
+                    File.CreateSymbolicLink(Path.Combine(lib.Root, "link.mkv"), Path.Combine(outside, "linked.mkv"));
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    return; // Windows without the symlink privilege (or a file system without symlinks): nothing to assert here.
+                }
+
+                LibraryDefinition def = Definition(-1);
+                def.RootPath = lib.Root;
+                Assert.Equal(new[] { "real.mkv" }, LibraryScanner.Enumerate(def).Select(f => f.RelativePath).ToArray());
+            }
+            finally
+            {
+                try { Directory.Delete(outside, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
+        }
     }
 }

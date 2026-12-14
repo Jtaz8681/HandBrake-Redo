@@ -49,6 +49,43 @@ namespace HandBrake.Tests.Library
         }
 
         [Fact]
+        public void Sibling_Folder_Sharing_Prefix_Has_No_Errors()
+        {
+            // "library" starts with "lib" but is a sibling, not a child: the overlap check must be segment-aware.
+            string root = Path.Combine(Path.GetTempPath(), "hbval", "lib");
+            string backup = Path.Combine(Path.GetTempPath(), "hbval", "library");
+            Assert.Empty(LibraryDefinitionValidator.Validate(Valid(root, backup)));
+        }
+
+        [Theory]
+        [InlineData("lib/sub", "lib", true)]                  // nested one level
+        [InlineData("lib/sub/deep", "lib", true)]             // nested deeper
+        [InlineData("lib/", "lib", true)]                     // equal once the trailing separator is trimmed
+        [InlineData("lib/sub/", "lib/", true)]                // trailing separators on both sides
+        [InlineData("LIB/Sub", "lib", true)]                  // differing case
+        [InlineData("other/../lib/sub", "lib", true)]         // '..' segments are collapsed
+        [InlineData("lib", "lib/sub", false)]                 // parent longer than candidate
+        [InlineData("library", "lib", false)]                 // sibling sharing a prefix is not inside
+        [InlineData("lib", "other/lib", false)]               // same leaf name under a different parent
+        public void IsInside_Is_Separator_Case_And_DotDot_Insensitive(string candidate, string parent, bool expected)
+        {
+            string temp = Path.GetTempPath().Replace('\\', '/').TrimEnd('/');
+            Assert.Equal(expected, LibraryDefinitionValidator.IsInside(temp + "/" + candidate, temp + "/" + parent));
+        }
+
+        [Theory]
+        [InlineData(@"C:\hbval\lib\sub\", @"C:\hbval\lib", true)]
+        [InlineData(@"c:\HBVAL\LIB\SUB", @"C:\hbval\lib", true)]
+        [InlineData(@"C:\hbval\lib\..\lib\sub", @"C:\hbval\lib", true)]
+        [InlineData(@"C:\hbval\lib", @"C:\hbval\lib\sub", false)]
+        [InlineData(@"D:\hbval\lib\sub", @"C:\hbval\lib", false)]
+        public void IsInside_Handles_Drive_Letter_Paths(string candidate, string parent, bool expected)
+        {
+            if (!System.OperatingSystem.IsWindows()) { return; }   // drive-letter roots are Windows-only; self-skips on the Linux Docker runner
+            Assert.Equal(expected, LibraryDefinitionValidator.IsInside(candidate, parent));
+        }
+
+        [Fact]
         public void Preset_Interval_Retention_Are_Validated()
         {
             LibraryDefinition def = Valid(Path.GetTempPath(), Path.Combine(Path.GetTempPath(), "b"));
@@ -78,6 +115,15 @@ namespace HandBrake.Tests.Library
             var result = LibraryDefinitionValidator.ValidateDetailed(Valid(@"Z:\lib", @"Y:\backup"));
             Assert.Empty(result.Errors);
             Assert.Contains(result.Warnings, w => w.Contains("same volume", System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        [Fact]
+        public void Same_Volume_Produces_No_Warnings_On_Linux()
+        {
+            // Linux counterpart of the test above: both folders under the same temp root share the "/" volume.
+            string root = Path.Combine(Path.GetTempPath(), "hbval", "lib");
+            string backup = Path.Combine(Path.GetTempPath(), "hbval", "backup");
+            Assert.Empty(LibraryDefinitionValidator.ValidateDetailed(Valid(root, backup)).Warnings);
         }
     }
 }
