@@ -26,9 +26,11 @@ namespace HandBrake.Wpf.Tests.Library
 
         private static Title Title()
         {
+            // ChannelLayout: a probed title always carries one (libhb names every audio track's layout in its title JSON),
+            // and AudioTrack.AutoNameTrack hands it to libhb, which dereferences it.
             Title title = new Title { SourcePath = @"Z:\L\Movie.avi", TitleNumber = 1, VideoCodec = "h264" };
-            title.AudioTracks.Add(new Audio { TrackNumber = 1, Codec = 0x100, LanguageCode = "eng" });
-            title.AudioTracks.Add(new Audio { TrackNumber = 2, Codec = 0x100, LanguageCode = "deu" });
+            title.AudioTracks.Add(new Audio { TrackNumber = 1, Codec = 0x100, LanguageCode = "eng", ChannelLayout = "stereo" });
+            title.AudioTracks.Add(new Audio { TrackNumber = 2, Codec = 0x100, LanguageCode = "deu", ChannelLayout = "stereo" });
             return title;
         }
 

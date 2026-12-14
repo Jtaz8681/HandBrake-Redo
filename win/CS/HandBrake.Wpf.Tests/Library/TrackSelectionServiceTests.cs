@@ -18,10 +18,12 @@ namespace HandBrake.Wpf.Tests.Library
     {
         private static Title TitleWithAudio(params (string lang, int codec)[] tracks)
         {
+            // ChannelLayout: a real scan always emits one (libhb's title JSON names every audio track's layout), and the
+            // audio-track model hands it to libhb (AutoNameTrack → hb_audio_name_generate_s dereferences it).
             Title title = new Title { SourcePath = @"Z:\L\M.mkv", TitleNumber = 1 };
             foreach ((string lang, int codec) in tracks)
             {
-                title.AudioTracks.Add(new Audio { TrackNumber = title.AudioTracks.Count + 1, LanguageCode = lang, Language = lang, Codec = codec });
+                title.AudioTracks.Add(new Audio { TrackNumber = title.AudioTracks.Count + 1, LanguageCode = lang, Language = lang, Codec = codec, ChannelLayout = "stereo" });
             }
 
             return title;
