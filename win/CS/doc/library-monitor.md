@@ -1,6 +1,8 @@
-# Library Monitor (HandBrake-Redo, Windows)
+# Library Monitor (Ethos Media Manager, Windows)
 
-The Library Monitor watches folder trees and converts every media file in them to a HandBrake preset, one file at a time, with a safety net around every replacement: the original is **never deleted** while it is the only good copy. It lives inside HandBrake: **Tools → Library Monitor**, or the *Library Monitor* toolbar button next to the Activity Log.
+> Ethos Media Manager is based on [HandBrake](https://handbrake.fr) — GPL v2; the engine, presets and interface are HandBrake's, under their licence.
+
+The Library Monitor watches folder trees and converts every media file in them to a preset, one file at a time, with a safety net around every replacement: the original is **never deleted** while it is the only good copy. It lives inside Ethos Media Manager: **Tools → Library Monitor**, or the *Library Monitor* toolbar button next to the Activity Log.
 
 It is **off by default**. Nothing happens until you add a library and switch *Monitoring enabled* on.
 
@@ -10,14 +12,14 @@ It is **off by default**. Nothing happens until you add a library and switch *Mo
 
 Each library is scanned on its own interval (default every 15 minutes). A file is considered when it is stable (unchanged across two scans and older than the stability window), large enough, not excluded, and not already processed. The file is probed (duration, codecs, tracks); if it already matches the target format it is *Skipped*, otherwise it is encoded to a **temporary file in the same folder** (`Movie.mkv.hbpart` — not a media extension, so Plex and Sonarr ignore it). When the encode finishes the output is scanned again and compared with the source; only if that passes is the file swapped in: **the original is moved to the backup folder first**, then the temporary file is renamed into place. The backup is deleted after the retention period (default 30 days) — and only while the converted file is still in place.
 
-The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so you can see them, pause them and read their logs.
+The monitor's encodes appear in Ethos Media Manager's **Queue** tab like any other job, so you can see them, pause them and read their logs.
 
 ---
 
 ## Quick start
 
 1. **Tools → Library Monitor**.
-2. Set the **default backup folder** (for example `E:\Backups\HandBrake`) and a **limit in GB** if the backup drive is small (0 = unlimited). With a limit set, the usage text shows how much the backups currently hold.
+2. Set the **default backup folder** (for example `E:\Backups\EthosMediaManager`) and a **limit in GB** if the backup drive is small (0 = unlimited). With a limit set, the usage text shows how much the backups currently hold.
 3. **Add library**:
    - **Watched folder**: the folder to watch. **Subfolder depth**: *Unlimited*, or a number (0 = root folder only).
    - **Preset**: what every file is converted to (for example *Fast 1080p30* or an NVENC preset).
@@ -26,7 +28,7 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
 4. Select the library, click **Scan now**, then **Files / jobs** to see every file and its state.
 5. Switch *Dry run* off when the list looks right. Conversions start at the next scan (or immediately with *Scan now*).
 
-**Start with Windows** registers HandBrake in the Windows Run key with `--start-minimized`; monitoring resumes at login. Combine it with HandBrake's existing *minimise to tray* option if you want it out of the way.
+**Start with Windows** registers Ethos Media Manager in the Windows Run key (value `EthosMediaManager`) with `--start-minimized`; monitoring resumes at login. Combine it with Ethos Media Manager's existing *minimise to tray* option if you want it out of the way.
 
 ---
 
@@ -36,7 +38,7 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
 |---|---|
 | Watched folder, depth | What is watched. Depth counts folder levels below the watched folder. |
 | Enabled | A library can be paused individually. |
-| Preset | The HandBrake preset used for every conversion (resolved live: a deleted preset stops the library's jobs in *Needs review*). |
+| Preset | The preset used for every conversion (resolved live: a deleted preset stops the library's jobs in *Needs review*). |
 | Video extensions | Extensions (without the dot) treated as media. Default: mkv, mp4, avi, m4v, mov, wmv, flv, webm, mpg, mpeg, ts, m2ts, vob. |
 | Exclude patterns | Glob patterns, separated by `;`. A pattern matches the file name, the path relative to the watched folder, or the name of any parent folder up to the watched folder, so `Extras` skips everything inside any folder called *Extras*. |
 | Skip files smaller than (MB) | Samples and leftovers are ignored (default 50 MB). |
@@ -47,7 +49,7 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
 | Backup folder | Where originals are moved when the converted file is swapped in. The library's folder structure is mirrored; an existing backup is never overwritten (a timestamp is appended instead). |
 | Keep backups for (days) | Retention period (default 30). |
 | Delete expired backups automatically | Runs the retention pass once a day. Off: backups stay until you use *Clean expired backups* or *Delete all backups*. |
-| Scan every (minutes) / Scan when HandBrake starts | Schedule (default 15 min, scan at start). |
+| Scan every (minutes) / Scan when Ethos Media Manager starts | Schedule (default 15 min, scan at start). |
 | Encode queue slots | How many of this library's files may wait in the encode queue at once (default 1). |
 | Minimum free space (GB) | No encode starts while the output drive has less free space than this, or less than 1.2 × the source size. |
 
@@ -88,7 +90,7 @@ Every rule below is enforced by the engine, not by the user interface.
 2. **Identity is checked again before the replace.** The source's size, last-write time **and** a SHA-256 fingerprint of its first and last 64 KB must match what was recorded when the job was created. If Sonarr/Radarr upgraded or touched the file in the meantime, the job aborts and the **new** file is never touched. The verified output's fingerprint is checked too, so a rewritten temporary file is never installed.
 3. **The temporary output lives in the source's own folder** (`Movie.mkv.hbpart`), so the final step is an atomic rename on the same volume. `.hbpart` is not a media extension, so Plex and Sonarr ignore it.
 4. **The original goes to the backup folder first.** Same volume: an atomic rename. Different volume: copy, verify the size, then delete. Only then is the output renamed into place; if that final rename fails (Plex holding the file — five retries over about ten seconds), the original is moved back and the job ends *Failed*. You can retry later.
-5. **Every state change is written to the journal before its side effect.** If HandBrake is killed at any point, the next start recovers: a finished swap is recognised, an interrupted one is rolled back (the original is put back from the backup folder), and an interrupted encode is re-queued — a close during an encode does not count as a failed attempt.
+5. **Every state change is written to the journal before its side effect.** If Ethos Media Manager is killed at any point, the next start recovers: a finished swap is recognised, an interrupted one is rolled back (the original is put back from the backup folder), and an interrupted encode is re-queued — a close during an encode does not count as a failed attempt.
 6. **Dry run never writes** to the library. It only lists decisions.
 7. **Backups are never overwritten.** If the mirrored path is taken, a timestamp is appended.
 8. **Retention deletes a backup only when** the job is *Completed*, its verification passed, the backup's size **and** last-write time equal the recorded original, and it is older than the retention period.
@@ -96,7 +98,7 @@ Every rule below is enforced by the engine, not by the user interface.
 10. **The monitor never converts its own output.** A file that matches a completed job's output is treated as processed.
 11. **Backup space is a hard budget.** When the backup folder is at your limit, no new encode starts and no replace happens; the monitor window shows a red *PAUSED* banner and a notification is sent once. Conversions resume by themselves after you free space (delete backups in Explorer, *Clean expired backups* or *Delete all backups*).
 12. **One file is never encoded twice at once.** A file that is already in your encode queue, or handled by another library, is left alone and re-evaluated later.
-13. **Your own work comes first.** Probes share HandBrake's scanner, so files are only probed while the encode queue is idle, and a probe is preempted by your own scan (the file simply waits for the next scan; after three failed attempts in a row it goes to *Needs review*). The monitor only starts the queue when it was empty and idle — never over your pause or ahead of your jobs. The *When done* action (sleep / shutdown) is skipped while monitoring is enabled.
+13. **Your own work comes first.** Probes share Ethos Media Manager's scanner, so files are only probed while the encode queue is idle, and a probe is preempted by your own scan (the file simply waits for the next scan; after three failed attempts in a row it goes to *Needs review*). The monitor only starts the queue when it was empty and idle — never over your pause or ahead of your jobs. The *When done* action (sleep / shutdown) is skipped while monitoring is enabled.
 
 **What verification is not.** It compares the scanned facts of source and output; it does not decode every frame of the output. The backup period is the safety net for whatever verification misses — keep it long enough to notice a problem.
 
@@ -104,8 +106,8 @@ Every rule below is enforced by the engine, not by the user interface.
 
 ## Where things live
 
-- **Backups**: the library's backup folder, mirroring the watched folder's structure (`E:\Backups\HandBrake\Movies\Action\Movie.mkv`).
-- **Settings and journals**: `%APPDATA%\HandBrake\library-monitor\` (nightly builds: `%APPDATA%\HandBrake\Nightly\library-monitor\`) (`libraries.json`, one `*.journal.json` per library, one `*.scan.json` stability snapshot per library). Removing a library from the monitor keeps its journal and its backups on disk.
+- **Backups**: the library's backup folder, mirroring the watched folder's structure (`E:\Backups\EthosMediaManager\Movies\Action\Movie.mkv`).
+- **Settings and journals**: `%APPDATA%\EthosMediaManager\library-monitor\` (nightly builds: `%APPDATA%\EthosMediaManager\Nightly\library-monitor\`) (`libraries.json`, one `*.journal.json` per library, one `*.scan.json` stability snapshot per library). Removing a library from the monitor keeps its journal and its backups on disk.
 - **Temporary outputs**: next to the source file (`*.hbpart`).
 
 The journal is plain JSON and is saved before every side effect. A journal that cannot be read (permissions, a sharing violation) makes that library skip the session. A journal with corrupt content is set aside as `.corrupt-*` and the library starts with an empty journal, so its files are evaluated again from scratch.

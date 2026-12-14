@@ -61,6 +61,15 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ethos Media Manager is based on HandBrake (https://handbrake.fr) — GPL v2..
+        /// </summary>
+        public static string About_BasedOn {
+            get {
+                return ResourceManager.GetString("About_BasedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copyright (C) 2003-2026 The HandBrake Team.
         /// </summary>
         public static string About_Copyright {

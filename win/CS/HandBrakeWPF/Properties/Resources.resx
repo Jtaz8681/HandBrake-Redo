@@ -2139,6 +2139,9 @@ Where supported, any user presets will have been imported.</value>
   <data name="SourceSelection_UpdateAvailable" xml:space="preserve">
     <value>A new version is available!</value>
   </data>
+  <data name="About_BasedOn" xml:space="preserve">
+    <value>Ethos Media Manager is based on HandBrake (https://handbrake.fr) — GPL v2.</value>
+  </data>
   <data name="About_Copyright" xml:space="preserve">
     <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
