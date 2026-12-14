@@ -94,11 +94,11 @@
                   GridLinesVisibility="Horizontal"
                   SnapsToDevicePixels="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Library" Binding="{Binding Name}" Width="170" />
-                <DataGridTextColumn Header="Folder" Binding="{Binding FolderPath}" Width="*" />
-                <DataGridTextColumn Header="Depth" Binding="{Binding Depth}" Width="75" />
-                <DataGridTextColumn Header="Preset" Binding="{Binding Preset}" Width="160" />
-                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled}" Width="45">
+                <DataGridTextColumn Header="Library" Binding="{Binding Name, Mode=OneWay}" Width="170" />
+                <DataGridTextColumn Header="Folder" Binding="{Binding FolderPath, Mode=OneWay}" Width="*" />
+                <DataGridTextColumn Header="Depth" Binding="{Binding Depth, Mode=OneWay}" Width="75" />
+                <DataGridTextColumn Header="Preset" Binding="{Binding Preset, Mode=OneWay}" Width="160" />
+                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled, Mode=OneWay}" Width="45">
                     <DataGridCheckBoxColumn.ElementStyle>
                         <Style TargetType="CheckBox">
                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -107,11 +107,11 @@
                         </Style>
                     </DataGridCheckBoxColumn.ElementStyle>
                 </DataGridCheckBoxColumn>
-                <DataGridTextColumn Header="Waiting" Binding="{Binding Waiting}" Width="65" />
-                <DataGridTextColumn Header="In progress" Binding="{Binding Active}" Width="80" />
-                <DataGridTextColumn Header="Done" Binding="{Binding Done}" Width="60" />
-                <DataGridTextColumn Header="Needs attention" Binding="{Binding Attention}" Width="110" />
-                <DataGridTextColumn Header="Skipped" Binding="{Binding Skipped}" Width="65" />
+                <DataGridTextColumn Header="Waiting" Binding="{Binding Waiting, Mode=OneWay}" Width="65" />
+                <DataGridTextColumn Header="In progress" Binding="{Binding Active, Mode=OneWay}" Width="80" />
+                <DataGridTextColumn Header="Done" Binding="{Binding Done, Mode=OneWay}" Width="60" />
+                <DataGridTextColumn Header="Needs attention" Binding="{Binding Attention, Mode=OneWay}" Width="110" />
+                <DataGridTextColumn Header="Skipped" Binding="{Binding Skipped, Mode=OneWay}" Width="65" />
             </DataGrid.Columns>
         </DataGrid>
 

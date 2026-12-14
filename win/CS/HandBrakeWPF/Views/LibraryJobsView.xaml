@@ -55,7 +55,7 @@
                   GridLinesVisibility="Horizontal"
                   SnapsToDevicePixels="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="File" Binding="{Binding DisplayPath}" Width="2*">
+                <DataGridTextColumn Header="File" Binding="{Binding DisplayPath, Mode=OneWay}" Width="2*">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
@@ -63,7 +63,7 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="State" Binding="{Binding State}" Width="150">
+                <DataGridTextColumn Header="State" Binding="{Binding State, Mode=OneWay}" Width="150">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
@@ -71,7 +71,7 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Size (MB)" Binding="{Binding SizeMb}" Width="80">
+                <DataGridTextColumn Header="Size (MB)" Binding="{Binding SizeMb, Mode=OneWay}" Width="80">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="TextAlignment" Value="Right" />
@@ -80,7 +80,7 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="3*">
+                <DataGridTextColumn Header="Message" Binding="{Binding Message, Mode=OneWay}" Width="3*">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="TextWrapping" Value="Wrap" />
@@ -89,7 +89,7 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="Finished" Binding="{Binding Completed}" Width="130">
+                <DataGridTextColumn Header="Finished" Binding="{Binding Completed, Mode=OneWay}" Width="130">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
