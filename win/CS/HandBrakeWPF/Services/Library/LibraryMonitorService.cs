@@ -575,8 +575,9 @@ namespace HandBrakeWPF.Services.Library
                     continue;
                 }
 
-                // Don't touch a file the user is already encoding by hand.
-                if (this.QueueHas(t => string.Equals(t.ScannedSourcePath, file.Path, StringComparison.OrdinalIgnoreCase)))
+                // Don't touch a file the user is already encoding by hand (a completed/failed task for it does not count:
+                // those stay in the Queue window and would otherwise hide the file from the monitor forever).
+                if (this.QueueHas(t => IsLiveTask(t) && string.Equals(t.ScannedSourcePath, file.Path, StringComparison.OrdinalIgnoreCase)))
                 {
                     continue;
                 }
@@ -679,6 +680,14 @@ namespace HandBrakeWPF.Services.Library
             }
         }
 
+        /// <summary>
+        /// A task that still encodes, or will: waiting, in progress or paused. Completed, failed and cancelled entries stay
+        /// in the Queue window (ClearCompletedFromQueue is off by default) and must never block a file.
+        /// </summary>
+        private static bool IsLiveTask(QueueTask task) =>
+            task.TaskType == QueueTaskType.EncodeTask
+            && (task.Status == QueueItemStatus.Waiting || task.Status == QueueItemStatus.InProgress || task.Status == QueueItemStatus.Paused);
+
         private void ReconcileQueue(LibraryDefinition library)
         {
             // A Queued job whose QueueTask vanished (user cleared the queue, crash) goes back to the pool.
@@ -725,8 +734,9 @@ namespace HandBrakeWPF.Services.Library
             }
 
             // One source is never encoded twice at once. The queue is only checked at discovery: the user may have queued
-            // this file by hand since, or another library with an overlapping root may hold it.
-            if (this.QueueHas(t => string.Equals(t.ScannedSourcePath, next.SourcePath, StringComparison.OrdinalIgnoreCase)))
+            // this file by hand since, or another library with an overlapping root may hold it. Only live tasks count: a
+            // completed/failed task for the same source (its job was retried) must not park the job forever.
+            if (this.QueueHas(t => IsLiveTask(t) && string.Equals(t.ScannedSourcePath, next.SourcePath, StringComparison.OrdinalIgnoreCase)))
             {
                 this.log.LogMessage("Library Monitor: " + next.SourcePath + " is already in the encode queue; leaving it to that job.");
                 return;
