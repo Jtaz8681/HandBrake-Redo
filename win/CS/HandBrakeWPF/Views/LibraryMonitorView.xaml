@@ -19,7 +19,7 @@
             <Setter Property="Margin" Value="0,0,18,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="monitorButton" TargetType="Button">
+        <Style x:Key="monitorButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Padding" Value="10,3" />
             <Setter Property="Margin" Value="0,0,8,0" />
             <Setter Property="MinWidth" Value="76" />
