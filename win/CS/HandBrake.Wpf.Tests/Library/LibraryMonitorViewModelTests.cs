@@ -1,6 +1,7 @@
 namespace HandBrake.Wpf.Tests.Library
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
 
     using HandBrake.App.Core.Library;
@@ -174,6 +175,78 @@ namespace HandBrake.Wpf.Tests.Library
 
             Assert.DoesNotContain(monitor.Calls, c => c.StartsWith("DeleteAllBackups:"));
             Assert.Single(errors.Messages);
+        }
+
+        /// <summary>
+        /// Round 2 anomaly 4: the Limit box committed only on focus loss and silently ignored "3.5". It now commits on every
+        /// change (empty = 0), and a text that is not a whole number is flagged visibly while the setting keeps its value.
+        /// </summary>
+        [Fact]
+        public void Limit_Box_Commits_On_Every_Change_And_Flags_A_Non_Integer_Visibly()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
+            Assert.Equal("0", vm.BackupLimitText);
+            Assert.False(vm.BackupLimitInvalid);
+
+            vm.BackupLimitText = "4";
+            Assert.Equal(4, monitor.BackupLimitGb);
+            Assert.Equal(4, vm.BackupLimitGb);
+            Assert.False(vm.BackupLimitInvalid);
+
+            vm.BackupLimitText = "3.5";                                   // rejected: red border, the limit stays 4
+            Assert.True(vm.BackupLimitInvalid);
+            Assert.Equal(4, monitor.BackupLimitGb);
+            Assert.Equal("4", vm.BackupLimitText);                        // the committed value, not what was typed
+
+            vm.BackupLimitText = "-1";
+            Assert.True(vm.BackupLimitInvalid);
+            vm.BackupLimitText = "1e3";
+            Assert.True(vm.BackupLimitInvalid);
+            vm.BackupLimitText = "four";
+            Assert.True(vm.BackupLimitInvalid);
+            Assert.Equal(4, monitor.BackupLimitGb);
+
+            vm.BackupLimitText = "007";                                   // digits only, leading zeros: still a whole number
+            Assert.False(vm.BackupLimitInvalid);
+            Assert.Equal(7, monitor.BackupLimitGb);
+
+            vm.BackupLimitText = " 12 ";                                  // surrounding whitespace is tolerated
+            Assert.Equal(12, monitor.BackupLimitGb);
+            Assert.False(vm.BackupLimitInvalid);
+
+            vm.BackupLimitText = string.Empty;                            // empty = unlimited
+            Assert.Equal(0, monitor.BackupLimitGb);
+            Assert.False(vm.BackupLimitInvalid);
+            vm.BackupLimitText = null;
+            Assert.Equal(0, monitor.BackupLimitGb);
+
+            vm.BackupLimitText = "x";
+            vm.BackupLimitText = string.Empty;                            // clearing a rejected text clears the flag too
+            Assert.False(vm.BackupLimitInvalid);
+        }
+
+        /// <summary>The box must not be re-written on every keystroke; it is refreshed when it loses focus (RefreshBackupLimitText).</summary>
+        [Fact]
+        public void Limit_Text_Is_Not_Echoed_Back_While_Typed_But_Refreshed_On_Focus_Loss()
+        {
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
+            List<string> raised = new List<string>();
+            vm.PropertyChanged += (s, e) => raised.Add(e.PropertyName);
+
+            vm.BackupLimitText = "2";
+            Assert.DoesNotContain(nameof(vm.BackupLimitText), raised);   // never echoed back while the box is edited
+            Assert.Contains(nameof(vm.BackupLimitGb), raised);           // the committed value and the usage text are announced
+            Assert.Contains(nameof(vm.BackupUsageText), raised);
+
+            raised.Clear();
+            vm.BackupLimitText = "2.5";
+            Assert.Equal(new[] { nameof(vm.BackupLimitInvalid) }, raised);
+
+            raised.Clear();
+            vm.RefreshBackupLimitText();
+            Assert.Equal(new[] { nameof(vm.BackupLimitText) }, raised);
         }
     }
 }

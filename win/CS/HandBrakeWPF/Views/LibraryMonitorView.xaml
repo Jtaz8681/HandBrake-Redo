@@ -24,6 +24,19 @@
             <Setter Property="Margin" Value="0,0,8,0" />
             <Setter Property="MinWidth" Value="76" />
         </Style>
+        <!--  The backup limit box: whole gigabytes; a rejected text shows red and keeps the previous limit  -->
+        <Style x:Key="limitBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="64" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="ToolTip" Value="Whole gigabytes only (0 = unlimited)" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding BackupLimitInvalid}" Value="True">
+                    <Setter Property="BorderBrush" Value="#c62828" />
+                    <Setter Property="BorderThickness" Value="2" />
+                    <Setter Property="ToolTip" Value="{Binding BackupLimitInvalidToolTip}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <Grid Margin="12">
@@ -69,7 +82,7 @@
             <TextBox Grid.Column="1" Text="{Binding DefaultBackupRootPath}" VerticalAlignment="Center" ToolTip="New libraries start with this folder for their backups. Change it per library in the library's settings." />
             <Button Grid.Column="2" Content="Browse..." Command="{Binding RelayCommand}" CommandParameter="BrowseDefaultBackup" Style="{StaticResource monitorButton}" Margin="6,0,18,0" />
             <TextBlock Grid.Column="3" Text="Limit (GB, 0 = unlimited):" VerticalAlignment="Center" Margin="0,0,6,0" />
-            <TextBox Grid.Column="4" Text="{Binding BackupLimitGb}" Width="64" VerticalAlignment="Center" />
+            <TextBox Grid.Column="4" Text="{Binding BackupLimitText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource limitBox}" LostFocus="BackupLimitBox_LostFocus" />
             <TextBlock Grid.Column="5" Text="{Binding BackupUsageText}" VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="Bold" Foreground="{Binding BackupUsageBrush}" />
         </Grid>
 

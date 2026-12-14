@@ -180,5 +180,32 @@ namespace HandBrake.Wpf.Tests.Library
             Assert.Equal(2, errors.Messages.Count);
             Assert.Equal("Delete all backups: " + monitor.DeleteAllOutcome, errors.LastMessage);
         }
+
+        /// <summary>Round 2 anomaly 10: the File column showed the (truncated) relative path of a deep file; it shows the file name, the path is the tooltip.</summary>
+        [Fact]
+        public void File_Column_Shows_The_File_Name_And_Keeps_The_Relative_Path_As_Tooltip()
+        {
+            LibraryDefinition library = new LibraryDefinition { Name = "Test Media" };
+            FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
+            monitor.Libraries.Add(library);
+            LibraryJournal journal = new LibraryJournal(library.Id);
+            LibraryJob deep = journal.Add(new ScannedFile(@"Z:\L\Subfolder1\Subfolder2\Subfolder3\Carrie (2026) - S01E04 - DRAMATIC ARTS.mp4", "Subfolder1/Subfolder2/Subfolder3/Carrie (2026) - S01E04 - DRAMATIC ARTS.mp4", 1, DateTime.UtcNow), "p", DateTime.UtcNow);
+            LibraryJob plain = journal.Add(new ScannedFile(@"Z:\L\Carrie (2026) - S01E01 - FIRST PERIOD.mp4", "Carrie (2026) - S01E01 - FIRST PERIOD.mp4", 1, DateTime.UtcNow), "p", DateTime.UtcNow);
+            LibraryJob noRelative = journal.Add(new ScannedFile(@"Z:\L\Other\e.mkv", "e.mkv", 1, DateTime.UtcNow), "p", DateTime.UtcNow);
+            noRelative.RelativePath = null;                                   // an older journal entry without a relative path
+            monitor.JobsOf(library).AddRange(new[] { deep, plain, noRelative });
+
+            LibraryJobsViewModel vm = new LibraryJobsViewModel(monitor, library, null);
+
+            LibraryJobRow deepRow = vm.Jobs.Single(r => r.Id == deep.Id);
+            Assert.Equal("Carrie (2026) - S01E04 - DRAMATIC ARTS.mp4", deepRow.DisplayPath);
+            Assert.Equal("Subfolder1/Subfolder2/Subfolder3/Carrie (2026) - S01E04 - DRAMATIC ARTS.mp4", deepRow.RelativePath);
+            LibraryJobRow plainRow = vm.Jobs.Single(r => r.Id == plain.Id);
+            Assert.Equal("Carrie (2026) - S01E01 - FIRST PERIOD.mp4", plainRow.DisplayPath);
+            Assert.Equal("Carrie (2026) - S01E01 - FIRST PERIOD.mp4", plainRow.RelativePath);
+            LibraryJobRow fullRow = vm.Jobs.Single(r => r.Id == noRelative.Id);
+            Assert.Equal(@"Z:\L\Other\e.mkv", fullRow.RelativePath);          // the full path stands in for the relative one
+            Assert.Equal("e.mkv", fullRow.DisplayPath);
+        }
     }
 }

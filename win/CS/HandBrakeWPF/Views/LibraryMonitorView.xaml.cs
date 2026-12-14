@@ -13,6 +13,7 @@ namespace HandBrakeWPF.Views
     using System.Windows;
 
     using HandBrakeWPF.Helpers;
+    using HandBrakeWPF.ViewModels;
 
     /// <summary>
     /// The Library Monitor window.
@@ -28,6 +29,15 @@ namespace HandBrakeWPF.Views
         {
             base.OnSourceInitialized(e);
             WindowHelper.SetDarkMode(this);
+        }
+
+        /// <summary>
+        /// The Limit box commits on every change; when it loses focus it also shows the committed value again ("007" -> "7",
+        /// a rejected text -> the limit in force). Nothing to do without a view model (the designer).
+        /// </summary>
+        private void BackupLimitBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            (this.DataContext as LibraryMonitorViewModel)?.RefreshBackupLimitText();
         }
     }
 }

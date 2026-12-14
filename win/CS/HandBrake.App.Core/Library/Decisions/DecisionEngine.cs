@@ -73,6 +73,13 @@ namespace HandBrake.App.Core.Library.Decisions
                 why.Add(string.Format("audio {0} -> allowed: {1}", string.Join(",", audio.Select(a => a.Codec)), string.Join(",", definition.CompliantAudioCodecs)));
             }
 
+            if (why.Count == 0)
+            {
+                // Only reachable with "Skip already compliant files" off and nothing to change: the re-encode is the
+                // user's explicit request. Never a bare "Will convert: " with an empty reason (round 2, anomaly 6).
+                why.Add("re-encode requested (skip-compliant is off)");
+            }
+
             return Decision.Convert(string.Join("; ", why));
         }
 

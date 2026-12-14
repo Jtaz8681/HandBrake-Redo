@@ -85,6 +85,22 @@ namespace HandBrake.Tests.Library
             Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(def, file, Media("hevc"), "x265", "mkv").Kind);
         }
 
+        /// <summary>Round 2 anomaly 6: a compliant file with skip-compliant off read "Will convert: " with nothing after it.</summary>
+        [Fact]
+        public void Skip_Disabled_And_Already_Compliant_Says_Why_It_Converts()
+        {
+            LibraryDefinition def = Target("x265", "mkv");
+            def.SkipIfAlreadyCompliant = false;
+            ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
+            Decision d = DecisionEngine.Evaluate(def, file, Media("hevc"), "x265", "mkv");
+            Assert.Equal(DecisionKind.Convert, d.Kind);
+            Assert.Equal("re-encode requested (skip-compliant is off)", d.Reason);
+
+            // With something to change the reasons name it, as before.
+            Decision container = DecisionEngine.Evaluate(def, file, Media("hevc"), "x265", "mp4");
+            Assert.Equal("container mkv -> mp4", container.Reason);
+        }
+
         /// <summary>
         /// Round 2 blocker (anomaly 1): with hardware decoding on, the probe carries the decoder's name (hevc_amf from the
         /// AMD decoder, h264_qsv from Intel's). The decision must see the stream codec: a hevc file with an x264 target

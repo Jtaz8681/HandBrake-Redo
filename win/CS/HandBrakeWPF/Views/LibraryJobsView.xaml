@@ -59,7 +59,7 @@
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
-                            <Setter Property="ToolTip" Value="{Binding Job.SourcePath}" />
+                            <Setter Property="ToolTip" Value="{Binding RelativePath, Mode=OneWay}" />
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>

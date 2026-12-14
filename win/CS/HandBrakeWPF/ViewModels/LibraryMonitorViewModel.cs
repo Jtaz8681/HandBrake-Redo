@@ -207,6 +207,61 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
+        /// <summary>Tooltip of the Limit box while its text is not a whole number of gigabytes.</summary>
+        public const string BackupLimitInvalidToolTip = "Whole gigabytes only (0 = unlimited). The limit keeps its previous value until this is a whole number.";
+
+        /// <summary>
+        /// The Limit (GB) box as text. Committed on every change, not only when the box loses focus (a value typed by hand
+        /// or by a UI tool stayed uncommitted, round 2 anomaly 4): an empty box means 0 = unlimited, a whole number is the
+        /// limit. Anything else (3.5, -1, text) is rejected visibly (<see cref="BackupLimitInvalid"/>: red border and
+        /// tooltip) and the setting keeps its value; the box keeps what was typed so the user can correct it. The text is
+        /// not echoed back on every keystroke: re-announcing it would overwrite the box while it is being edited.
+        /// </summary>
+        public string BackupLimitText
+        {
+            get => this.monitor.BackupLimitGb.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            set
+            {
+                string text = (value ?? string.Empty).Trim();
+                if (text.Length == 0)
+                {
+                    this.BackupLimitInvalid = false;
+                    this.BackupLimitGb = 0;
+                    return;
+                }
+
+                if (long.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out long gigabytes))
+                {
+                    this.BackupLimitInvalid = false;
+                    this.BackupLimitGb = gigabytes;
+                    return;
+                }
+
+                this.BackupLimitInvalid = true;
+            }
+        }
+
+        /// <summary>Re-shows the committed limit in the box (the box loses focus): "007" becomes "7", a rejected text is replaced by the value in force.</summary>
+        public void RefreshBackupLimitText() => this.NotifyOfPropertyChange(() => this.BackupLimitText);
+
+        private bool backupLimitInvalid;
+
+        /// <summary>True while the Limit box holds something that is not a whole number of gigabytes.</summary>
+        public bool BackupLimitInvalid
+        {
+            get => this.backupLimitInvalid;
+            private set
+            {
+                if (value == this.backupLimitInvalid)
+                {
+                    return;
+                }
+
+                this.backupLimitInvalid = value;
+                this.NotifyOfPropertyChange(() => this.BackupLimitInvalid);
+            }
+        }
+
         public string DefaultBackupRootPath
         {
             get => this.monitor.DefaultBackupRootPath;

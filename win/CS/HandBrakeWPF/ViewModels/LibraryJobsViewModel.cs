@@ -41,7 +41,26 @@ namespace HandBrakeWPF.ViewModels
         public string Id => this.Job.Id;
 
         /// <summary>The path relative to the watched folder (the full path when the journal has no relative path).</summary>
-        public string DisplayPath => string.IsNullOrEmpty(this.Job.RelativePath) ? this.Job.SourcePath : this.Job.RelativePath;
+        public string RelativePath => string.IsNullOrEmpty(this.Job.RelativePath) ? this.Job.SourcePath : this.Job.RelativePath;
+
+        /// <summary>
+        /// The File column: the file name (round 2 anomaly 10: the relative path of a deep file was cut off). The
+        /// relative path is the cell's tooltip; two files with the same name are told apart by it.
+        /// </summary>
+        public string DisplayPath
+        {
+            get
+            {
+                string path = this.RelativePath;
+                if (string.IsNullOrEmpty(path))
+                {
+                    return string.Empty;
+                }
+
+                int separator = path.LastIndexOfAny(new[] { '/', '\\' });
+                return separator < 0 || separator == path.Length - 1 ? path : path.Substring(separator + 1);
+            }
+        }
 
         public string State
         {
@@ -258,7 +277,7 @@ namespace HandBrakeWPF.ViewModels
             }
 
             MessageBoxResult answer = this.errorService.ShowMessageBox(
-                "Replace the original with the kept output anyway?" + Environment.NewLine + Environment.NewLine + row.DisplayPath + Environment.NewLine + row.Message + Environment.NewLine + Environment.NewLine + "The original is still moved to the backup folder first.",
+                "Replace the original with the kept output anyway?" + Environment.NewLine + Environment.NewLine + row.RelativePath + Environment.NewLine + row.Message + Environment.NewLine + Environment.NewLine + "The original is still moved to the backup folder first.",
                 "Replace anyway",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
@@ -277,7 +296,7 @@ namespace HandBrakeWPF.ViewModels
             }
 
             MessageBoxResult answer = this.errorService.ShowMessageBox(
-                "Delete the temporary output of " + row.DisplayPath + " and close the job? The original is untouched.",
+                "Delete the temporary output of " + row.RelativePath + " and close the job? The original is untouched.",
                 "Discard output",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
