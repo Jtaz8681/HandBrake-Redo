@@ -183,6 +183,24 @@ namespace HandBrake.App.Core.Library.Safety
                     string.Format("Temporary output size changed ({0} bytes, expected {1}).", temp.Length, r.ExpectedOutputSize), r);
             }
 
+            // FIX(wave-3 review): File.Move installs the LINK itself, so a symlinked temp would turn the library entry into a
+            // pointer into another folder while the original ends up in the backup folder. A symbolic link is never our verified
+            // output (the same rule step 2 applies to the source).
+            string tempLinkTarget;
+            try
+            {
+                tempLinkTarget = temp.LinkTarget;
+            }
+            catch (Exception e) when (IsIoError(e))
+            {
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, "Temporary output could not be inspected: " + e.Message, r);
+            }
+
+            if (tempLinkTarget != null)
+            {
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, "Temporary output is a symbolic link; refusing to install it.", r);
+            }
+
             // Review hardening: the mtime check cannot see a same-size rewrite on coarse-timestamp volumes (FAT/exFAT/SMB);
             // a content fingerprint of the verified output closes that gap for the price of at most 128 KB of reads.
             if (!string.IsNullOrEmpty(r.ExpectedOutputFingerprint))
@@ -306,7 +324,10 @@ namespace HandBrake.App.Core.Library.Safety
                 // Source is still in place (rename failed before moving, or copy step failed). Remove any partial backup copy.
                 if (!ReplaceResult.ExistsWithSize(r.SourcePath, r.SourceSize))
                 {
-                    return ReplaceResult.Make(ReplaceOutcome.NeedsReview, "Moving the original to backup failed inconsistently: " + e.Message, r);
+                    // The original is not at its source path any more and we cannot confirm it is in the backup folder either:
+                    // name the folder so the operator knows where to look first.
+                    return ReplaceResult.Make(ReplaceOutcome.NeedsReview,
+                        "Moving the original to backup failed inconsistently: " + e.Message + ". The original is not at its source path; check the backup folder: " + r.BackupPath, r);
                 }
 
                 if (!r.SameVolume(r.SourcePath, r.BackupPath) && File.Exists(r.BackupPath))
@@ -320,14 +341,17 @@ namespace HandBrake.App.Core.Library.Safety
             // 5. The backup must be there with the original's size before we continue.
             if (!ReplaceResult.ExistsWithSize(r.BackupPath, r.SourceSize))
             {
-                return ReplaceResult.Make(ReplaceOutcome.NeedsReview, "Backup does not match the original after the move; stopping before replace.", r);
+                return ReplaceResult.Make(ReplaceOutcome.NeedsReview,
+                    "Backup does not match the original after the move; stopping before replace." + KeptAt(r), r);
             }
 
             // 6. Rename the output into place (same folder as the source, therefore same volume, therefore atomic).
             // The rollback runs from a finally: whatever escapes the loop (a broken logger, an interrupted retry delay),
-            // the original must never stay in the backup folder without a rollback attempt.
+            // the original must never stay in the backup folder without a rollback attempt. An exception that is not an IO
+            // error is held (not swallowed) and rethrown after the finally, so its stack trace is the original one.
             bool renamed = false;
             Exception lastError = null;
+            Exception escaping = null;
             string rollbackError = null;
             try
             {
@@ -350,6 +374,10 @@ namespace HandBrake.App.Core.Library.Safety
                     }
                 }
             }
+            catch (Exception e)
+            {
+                escaping = e;
+            }
             finally
             {
                 if (!renamed)
@@ -357,6 +385,22 @@ namespace HandBrake.App.Core.Library.Safety
                     // Rollback: put the original back. Nothing is deleted here in any branch.
                     rollbackError = RestoreOriginal(r);
                 }
+            }
+
+            if (escaping != null)
+            {
+                if (rollbackError == null)
+                {
+                    // The original is back in place: the exception is not ours to reinterpret.
+                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(escaping).Throw();
+                }
+
+                // FIX(wave-3 review): the exception escaped the loop AND the rollback failed. The original is now only in the
+                // backup folder, so the caller must learn where it is from the exception (the journal's BackupPath is the
+                // only other record).
+                throw new InvalidOperationException(
+                    "Replace failed (" + escaping.Message + "). The original could not be restored (" + rollbackError + "). The original is in the backup folder: " + r.BackupPath,
+                    escaping);
             }
 
             if (!renamed)
@@ -368,16 +412,26 @@ namespace HandBrake.App.Core.Library.Safety
                 }
 
                 return ReplaceResult.Make(ReplaceOutcome.NeedsReview,
-                    "Could not rename the output into place (" + lastError?.Message + ") and the original could not be restored: " + rollbackError, r);
+                    "Could not rename the output into place (" + lastError?.Message + ") and the original could not be restored: " + rollbackError + "." + KeptAt(r), r);
             }
 
             // 7. Post-check: the final file must have the expected size.
             if (!ReplaceResult.ExistsWithSize(r.FinalOutputPath, r.ExpectedOutputSize))
             {
-                return ReplaceResult.Make(ReplaceOutcome.NeedsReview, "Replaced, but the final file size is unexpected. The original is kept in the backup folder.", r);
+                return ReplaceResult.Make(ReplaceOutcome.NeedsReview,
+                    "Replaced, but the final file size is unexpected." + KeptAt(r), r);
             }
 
             return ReplaceResult.Make(ReplaceOutcome.Replaced, "Replaced.", r);
+        }
+
+        /// <summary>
+        /// FIX(wave-3 review): the monitor stores result.Message as the job status, which is all the operator sees. A NeedsReview
+        /// outcome means the original sits in the backup folder, so the message names it.
+        /// </summary>
+        private static string KeptAt(ReplaceRequest r)
+        {
+            return " The original is kept at: " + r.BackupPath;
         }
 
         /// <summary>

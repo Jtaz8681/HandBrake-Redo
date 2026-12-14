@@ -235,13 +235,13 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (open): an exception escaping the retry loop combined with a FAILED rollback. The original is only in the
-        /// backup folder, yet the caller gets neither RolledBack nor NeedsReview nor any hint in the exception: the rollback error
-        /// computed inside the finally (rollbackError) is discarded when the exception propagates. Only the journal's BackupPath
-        /// and the next restart's recovery can find the original.
+        /// Wave 3 fix: an exception escaping the retry loop combined with a FAILED rollback. The original is only in the
+        /// backup folder, so the caller must learn where it is from the exception itself: it is rethrown wrapped in an
+        /// InvalidOperationException that names the rollback error and the backup path, with the original exception as the
+        /// InnerException. (Before: the rollback error computed inside the finally was discarded with the stack unwinding.)
         /// </summary>
         [Fact]
-        public void Replacer_Escaping_Exception_With_A_Failed_Rollback_Strands_The_Original_In_Backup_With_No_Path_In_The_Exception_Observed()
+        public void Replacer_Escaping_Exception_With_A_Failed_Rollback_Names_The_Backup_Folder_In_The_Exception()
         {
             using TempLibrary lib = new TempLibrary();
             string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
@@ -262,12 +262,17 @@ namespace HandBrake.Tests.Library.Attack
 
             Exception thrown = RunInterrupted(request, firstFailureLogged);
 
-            Assert.True(thrown is ThreadInterruptedException, "thrown=" + thrown?.GetType().Name);
+            Assert.True(thrown is InvalidOperationException, "thrown=" + thrown?.GetType().Name + " " + thrown?.Message);
+            InvalidOperationException wrapped = (InvalidOperationException)thrown;
+            Assert.IsType<ThreadInterruptedException>(wrapped.InnerException);  // the real cause is kept
+            Assert.StartsWith("Replace failed (", wrapped.Message);
+            Assert.Contains("). The original could not be restored (", wrapped.Message);
+            Assert.Contains("occupied", wrapped.Message);                        // the rollback error computed inside the finally
+            Assert.EndsWith("). The original is in the backup folder: " + backup, wrapped.Message);
             Assert.True(File.Exists(backup));
             Assert.Equal(Original, File.ReadAllText(backup));                    // the ONLY copy of the original
             Assert.Equal("RE-DOWNLOADED-BY-SONARR", File.ReadAllText(source));
-            Assert.DoesNotContain(backup, thrown.ToString(), StringComparison.OrdinalIgnoreCase);   // the caller is not told where the original is
-            Assert.DoesNotContain("restor", thrown.ToString(), StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(Converted, File.ReadAllText(temp));
         }
 
         /// <summary>Runs Replace on a worker thread and interrupts it while it sleeps between the first and the second rename attempt.</summary>
@@ -341,24 +346,83 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (cosmetic): NeedsReview / step-5 messages say "in the backup folder" but never name it; the Part-C monitor
-        /// stores result.Message as the job status, so the operator has to open the journal to learn where the original is.
+        /// Wave 3 fix: NeedsReview is what the operator sees (the monitor stores result.Message as the job status), so every
+        /// NeedsReview message names the backup folder. Covered: step 4 (inconsistent move), step 5 (backup does not match the
+        /// original), step 6 (rename failed and the rollback failed) and the post-check (final size unexpected).
         /// </summary>
         [Fact]
-        public void Replacer_NeedsReview_Messages_Do_Not_Name_The_Backup_Path_Observed()
+        public void Replacer_NeedsReview_Messages_Name_The_Backup_Path()
         {
-            using TempLibrary lib = new TempLibrary();
-            string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
-            string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
-            string backup = Path.Combine(lib.Root, "_b", "orig.mkv");
-            ReplaceRequest request = RenameAlwaysFails(source, temp, backup, lib);
-            request.Log = s => { if (!File.Exists(source)) { File.WriteAllText(source, "occupant"); } };   // the rollback cannot restore
+            // Step 6: the rename never succeeds and the rollback finds the source path occupied.
+            using (TempLibrary lib = new TempLibrary())
+            {
+                string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
+                string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
+                string backup = Path.Combine(lib.Root, "_b", "orig.mkv");
+                ReplaceRequest request = RenameAlwaysFails(source, temp, backup, lib);
+                request.Log = s => { if (!File.Exists(source)) { File.WriteAllText(source, "occupant"); } };   // the rollback cannot restore
 
-            ReplaceResult result = SafeReplacer.Replace(request);
+                ReplaceResult result = SafeReplacer.Replace(request);
 
-            Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
-            Assert.True(result.BackupExists);
-            Assert.DoesNotContain(backup, result.Message);                       // the message is the only thing the UI shows
+                Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
+                Assert.True(result.BackupExists);
+                Assert.EndsWith(" The original is kept at: " + backup, result.Message);
+            }
+
+            // Step 5: the original is rewritten under the replacer between the identity check and the backup move.
+            using (TempLibrary lib = new TempLibrary())
+            {
+                string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
+                string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
+                string backup = Path.Combine(lib.Root, "_b", "orig.mkv");
+                ReplaceRequest request = RenameAlwaysFails(source, temp, backup, lib);
+                request.FinalOutputPath = source;
+                request.SameVolume = (a, b) => { File.AppendAllText(source, "!"); return true; };
+
+                ReplaceResult result = SafeReplacer.Replace(request);
+
+                Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
+                Assert.Contains("Backup does not match the original", result.Message);
+                Assert.EndsWith(" The original is kept at: " + backup, result.Message);
+                Assert.Equal(Original + "!", File.ReadAllText(backup));
+            }
+
+            // Post-check: the temp is rewritten (other length) after step 1, so the renamed final file has the wrong size.
+            using (TempLibrary lib = new TempLibrary())
+            {
+                string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
+                string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
+                string backup = Path.Combine(lib.Root, "_b", "orig.mkv");
+                ReplaceRequest request = RenameAlwaysFails(source, temp, backup, lib);
+                request.FinalOutputPath = source;
+                request.SameVolume = (a, b) => { File.WriteAllText(temp, "short"); return true; };   // step 4 probe: the output shrinks under us
+
+                ReplaceResult result = SafeReplacer.Replace(request);
+
+                Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
+                Assert.Contains("final file size is unexpected", result.Message);
+                Assert.EndsWith(" The original is kept at: " + backup, result.Message);
+                Assert.Equal("short", File.ReadAllText(source));
+                Assert.Equal(Original, File.ReadAllText(backup));
+            }
+
+            // Step 4: the source vanishes between the identity check and the move (copy fails, nothing at the source path).
+            using (TempLibrary lib = new TempLibrary())
+            {
+                string source = Write(Path.Combine(lib.Root, "orig.mkv"), Original, Stamp);
+                string temp = Write(Path.Combine(lib.Root, "orig.mkv.hbpart"), Converted);
+                string backup = Path.Combine(lib.Root, "_b", "orig.mkv");
+                ReplaceRequest request = RenameAlwaysFails(source, temp, backup, lib);
+                request.SameVolume = (a, b) => { File.Delete(source); return false; };   // cross-volume path: File.Copy now fails
+
+                ReplaceResult result = SafeReplacer.Replace(request);
+
+                Assert.Equal(ReplaceOutcome.NeedsReview, result.Outcome);
+                Assert.Contains("Moving the original to backup failed inconsistently", result.Message);
+                Assert.Contains(backup, result.Message);                           // the operator learns where to look
+                Assert.False(File.Exists(backup));
+                Assert.Equal(Converted, File.ReadAllText(temp));
+            }
         }
 
         /// <summary>
@@ -435,13 +499,13 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (open, contrived): when the recorded output size happens to equal what FileInfo reports for the LINK and no
-        /// fingerprint / mtime is recorded, step 1 accepts a symlinked temp and File.Move installs the LINK as the library file
-        /// (step 7 passes: ExistsWithSize follows the same stat). The original ends up in backup and the library entry is a
-        /// pointer into another folder. Step 1 should refuse a temp with LinkTarget != null just like step 2 does for the source.
+        /// Wave 3 fix (was OBSERVED, contrived): when the recorded output size happens to equal what FileInfo reports for the LINK
+        /// and no fingerprint / mtime is recorded, step 1 used to accept a symlinked temp and File.Move installed the LINK as the
+        /// library file: the library entry became a pointer into another folder. Step 1 now refuses a temp with LinkTarget != null
+        /// just like step 2 does for the source: Aborted, nothing moves, the link is untouched.
         /// </summary>
         [Fact]
-        public void Replacer_Temp_Is_A_Symlink_The_Link_Itself_Is_Moved_Into_The_Library_And_The_Job_Reports_Replaced_Observed()
+        public void Replacer_Temp_Is_A_Symlink_Aborts_And_The_Link_Is_Not_Moved_Into_The_Library()
         {
             using TempLibrary lib = new TempLibrary();
             string source = Write(Path.Combine(lib.Root, "M.mkv"), Original, Stamp);
@@ -458,16 +522,19 @@ namespace HandBrake.Tests.Library.Attack
                 SourceSize = Original.Length,
                 SourceLastWriteUtc = Stamp,
                 TempOutputPath = temp,
-                ExpectedOutputSize = new FileInfo(temp).Length,                  // whatever the stat of the link says
+                ExpectedOutputSize = new FileInfo(temp).Length,                  // whatever the stat of the link says: the size check cannot catch it
                 FinalOutputPath = source,
                 BackupPath = Path.Combine(lib.Root, "_b", "M.mkv"),
                 RenameRetryDelayMs = 1,
             });
 
-            Assert.True(result.Outcome == ReplaceOutcome.Replaced, "outcome=" + result.Outcome + " msg=" + result.Message);
-            Assert.NotNull(new FileInfo(source).LinkTarget);                     // OBSERVED: the library entry is now a symbolic link
-            Assert.Equal(Original, File.ReadAllText(Path.Combine(lib.Root, "_b", "M.mkv")));
-            Assert.False(File.Exists(temp));
+            Assert.True(result.Outcome == ReplaceOutcome.Aborted, "outcome=" + result.Outcome + " msg=" + result.Message);
+            Assert.Contains("symbolic link", result.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(Original, File.ReadAllText(source));                    // the original is untouched ...
+            Assert.Null(new FileInfo(source).LinkTarget);                        // ... and the library entry is still the regular file
+            Assert.Equal(target, new FileInfo(temp).LinkTarget);                 // the link itself is untouched
+            Assert.Equal(Converted, File.ReadAllText(target));
+            Assert.False(File.Exists(Path.Combine(lib.Root, "_b", "M.mkv")));    // nothing was moved to the backup folder
         }
 
         /// <summary>Null or empty fingerprint is skipped by design: the same-size/same-mtime rewrite is then invisible to the mtime check alone.</summary>
