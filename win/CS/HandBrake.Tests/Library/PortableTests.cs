@@ -9,7 +9,7 @@ namespace HandBrake.Tests.Library
 
     /// <summary>
     /// portable.ini is looked up in the working directory first (HandBrake's behaviour so far) and then next to the
-    /// executable, so the Run-key autostart ("HandBrake.exe --start-minimized", no working directory) and any launch from
+    /// executable, so the Run-key autostart ("EthosMediaManager.exe --start-minimized", no working directory) and any launch from
     /// another folder keep a portable install portable instead of switching to the %APPDATA% profile.
     /// </summary>
     public class PortableTests

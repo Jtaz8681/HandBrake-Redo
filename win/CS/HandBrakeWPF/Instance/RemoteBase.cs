@@ -81,7 +81,7 @@ namespace HandBrakeWPF.Instance
                     {
                         StartInfo =
                                         {
-                                            FileName = "HandBrake.Worker.exe",
+                                            FileName = "EthosMediaManager.Worker.exe",
                                             UseShellExecute = false,
                                             RedirectStandardOutput = true,
                                             RedirectStandardError = true,

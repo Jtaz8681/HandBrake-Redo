@@ -1631,7 +1631,7 @@ namespace HandBrakeWPF.Services.Library
         {
             try
             {
-                AutostartHelper.Set(this.StartWithWindows, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "HandBrake.exe"));
+                AutostartHelper.Set(this.StartWithWindows, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "EthosMediaManager.exe"));
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is System.Security.SecurityException || e is ArgumentException)
             {

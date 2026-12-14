@@ -57,7 +57,7 @@ namespace HandBrakeWPF.Services
 
                 ToastNotification notification = new ToastNotification(toast.GetXml());
                 notification.ExpirationTime = DateTime.Now.AddDays(1);
-                notification.Group = "HandBrake";
+                notification.Group = "EthosMediaManager";
                 notification.Tag = this.id.ToString();
 
                 if (this.notifier != null)
@@ -78,7 +78,7 @@ namespace HandBrakeWPF.Services
         {
             try
             {
-                // Clear the history when HandBrake Closes. This information is not likely to be useful anymore.
+                // Clear the history when Ethos Media Manager closes. This information is not likely to be useful anymore.
                 ToastNotificationManagerCompat.History.Clear();
             }
             catch (Exception exc)
@@ -91,7 +91,7 @@ namespace HandBrakeWPF.Services
         {
             try
             {
-                // Useful utility to allow users to remove HandBrake from Windows Settings.
+                // Useful utility to allow users to remove Ethos Media Manager from Windows Settings.
                 this.notifier = null;
                 ToastNotificationManagerCompat.Uninstall();
                 isInitialised = false;

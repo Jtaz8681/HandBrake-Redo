@@ -14,12 +14,18 @@ namespace HandBrakeWPF
     /// </summary>
     public class Constants
     {
-        /* Appcast URLs */
-        public const string Appcast64 = "https://handbrake.fr/appcast.x86_64.xml";
-        public const string AppcastUnstable64 = "https://handbrake.fr/appcast_unstable.x86_64.xml";
+        /* Appcast URLs.
+         * Ethos Media Manager ships without an update feed: these are intentionally empty, so the update checker never
+         * consults handbrake.fr and can never offer a HandBrake installer (an empty URL makes the check a logged no-op).
+         * Set them here, or at runtime through the "update.appcast.url" user setting, once an Ethos Media Manager feed exists. */
+        public const string Appcast64 = "";
+        public const string AppcastUnstable64 = "";
 
-        public const string Appcast64Arm = "https://handbrake.fr/appcast.arm64.xml";
-        public const string AppcastUnstable64Arm = "https://handbrake.fr/appcast_unstable.arm64.xml";
+        public const string Appcast64Arm = "";
+        public const string AppcastUnstable64Arm = "";
+
+        /* Where the "Download Development Builds" command (nightly builds only) sends the user. Empty = disabled. */
+        public const string NightlyDownloadUrl = "";
 
         /* Languages */
         public const string Any = "(Any)";

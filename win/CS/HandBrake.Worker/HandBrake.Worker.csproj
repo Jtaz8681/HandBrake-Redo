@@ -4,12 +4,12 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <PackageId>HandBrake.Worker</PackageId>
+    <PackageId>EthosMediaManager.Worker</PackageId>
     <Authors>HandBrake Team</Authors>
-    <Company>HandBrake Team</Company>
-    <Product>HandBrake.Worker</Product>
+    <Company>Ethos Media Manager</Company>
+    <Product>EthosMediaManager.Worker</Product>
     <Copyright>Copyright © 2003-2026 HandBrake Team</Copyright>
-    <Description>HandBrake is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
+    <Description>The background encode process of Ethos Media Manager, an open-source, GPL-licensed media manager for Windows based on HandBrake (https://handbrake.fr).</Description>
     <PackageProjectUrl>https://handbrake.fr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HandBrake/HandBrake</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -18,7 +18,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
     <StartupObject />
-    <AssemblyName>HandBrake.Worker</AssemblyName>
+    <AssemblyName>EthosMediaManager.Worker</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <FileVersion>1.11.0.0</FileVersion>

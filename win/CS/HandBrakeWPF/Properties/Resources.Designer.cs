@@ -5300,7 +5300,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update Failed. You can try downloading the update from https://handbrake.fr.
+        ///   Looks up a localized string similar to Update Failed. No update feed is configured for Ethos Media Manager..
         /// </summary>
         public static string OptionsViewModel_UpdateFailed {
             get {
@@ -5319,7 +5319,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update Service Unavailable. You can try downloading the update from https://handbrake.fr.
+        ///   Looks up a localized string similar to Update Service Unavailable. No update feed is configured for Ethos Media Manager..
         /// </summary>
         public static string OptionsViewModel_UpdateServiceUnavailable {
             get {

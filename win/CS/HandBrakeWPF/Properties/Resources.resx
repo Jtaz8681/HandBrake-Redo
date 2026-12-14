@@ -452,10 +452,10 @@ The Activity log may have further information.</value>
     <value>Update Downloaded</value>
   </data>
   <data name="OptionsViewModel_UpdateServiceUnavailable" xml:space="preserve">
-    <value>Update Service Unavailable. You can try downloading the update from https://handbrake.fr</value>
+    <value>Update Service Unavailable. No update feed is configured for Ethos Media Manager.</value>
   </data>
   <data name="OptionsViewModel_UpdateFailed" xml:space="preserve">
-    <value>Update Failed. You can try downloading the update from https://handbrake.fr</value>
+    <value>Update Failed. No update feed is configured for Ethos Media Manager.</value>
   </data>
   <data name="PictureSettingsViewModel_StorageDisplayLabel" xml:space="preserve">
     <value>Storage Size: {0}x{1}</value>

@@ -82,7 +82,7 @@ namespace HandBrake.Worker
             if (!TokenService.IsTokenSet())
             {
                 ConsoleOutput.WriteLine("# Ethos Media Manager Worker", ConsoleColor.DarkYellow);
-                ConsoleOutput.WriteLine("*** Please note, this application should not be run standalone. To run the GUI, please use 'HandBrake.exe' *** ", ConsoleColor.Red);
+                ConsoleOutput.WriteLine("*** Please note, this application should not be run standalone. To run the GUI, please use 'EthosMediaManager.exe' *** ", ConsoleColor.Red);
                 Console.WriteLine();
             }
 

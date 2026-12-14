@@ -25,6 +25,7 @@ namespace HandBrakeWPF
         public const string LastUpdateCheckDate = "lastUpdateCheckDate";
         public const string MainWindowMinimize = "MainWindowMinimize";
         public const string UpdateStatus = "updateStatus";
+        public const string UpdateAppcastUrl = "update.appcast.url";
         public const string UseM4v = "m4vExtensionMode";
         public const string MediaPlayerPath = "VLC_Path";
         public const string InstanceId = "InstanceId";

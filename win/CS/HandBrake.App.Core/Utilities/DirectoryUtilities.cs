@@ -30,11 +30,11 @@ namespace HandBrake.App.Core.Utilities
         {
             if (isNightly)
             {
-                return Path.Combine(GetStorageDirectory(), "HandBrake", "Nightly");
+                return Path.Combine(GetStorageDirectory(), "EthosMediaManager", "Nightly");
             }
             else
             {
-                return Path.Combine(GetStorageDirectory(), "HandBrake");
+                return Path.Combine(GetStorageDirectory(), "EthosMediaManager");
             }
         }
 
@@ -46,7 +46,7 @@ namespace HandBrake.App.Core.Utilities
         /// </returns>
         public static string GetLogDirectory()
         {
-            return Path.Combine(GetStorageDirectory(), "HandBrake", "logs");
+            return Path.Combine(GetStorageDirectory(), "EthosMediaManager", "logs");
         }
 
         /// <summary>

@@ -22,6 +22,7 @@ namespace HandBrakeWPF.Services
     using HandBrake.Interop.Interop;
     using HandBrakeWPF.Model;
     using HandBrakeWPF.Services.Interfaces;
+    using HandBrakeWPF.Services.Logging.Interfaces;
     using HandBrakeWPF.Utilities;
 
     using AppcastReader = Utilities.AppcastReader;
@@ -29,6 +30,7 @@ namespace HandBrakeWPF.Services
     public class UpdateService : IUpdateService
     {
         private readonly IUserSettingService userSettingService;
+        private readonly ILog logService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateService"/> class.
@@ -36,9 +38,13 @@ namespace HandBrakeWPF.Services
         /// <param name="userSettingService">
         /// The user setting service.
         /// </param>
-        public UpdateService(IUserSettingService userSettingService)
+        /// <param name="logService">
+        /// The application log, where a skipped check is recorded.
+        /// </param>
+        public UpdateService(IUserSettingService userSettingService, ILog logService)
         {
             this.userSettingService = userSettingService;
+            this.logService = logService;
         }
 
         /// <summary>
@@ -57,7 +63,7 @@ namespace HandBrakeWPF.Services
             // Make sure it's running on the calling thread
             if (this.userSettingService.GetUserSetting<bool>(UserSettingConstants.UpdateStatus))
             {
-                // If a previous update check detected an update, don't bother calling out to the HandBrake website again. Just return the result. 
+                // If a previous update check detected an update, don't bother calling out to the update feed again. Just return the result. 
                 int lastLatestBuildNumberCheck = this.userSettingService.GetUserSetting<int>(UserSettingConstants.IsUpdateAvailableBuild);
                 if (lastLatestBuildNumberCheck != 0 && lastLatestBuildNumberCheck > HandBrakeVersionHelper.Build)
                 {
@@ -90,12 +96,25 @@ namespace HandBrakeWPF.Services
                 {
                     try
                     {
-                        // Figure out which appcast we want to read.
-                        string url = SystemInfo.IsArmDevice ? Constants.Appcast64Arm : Constants.Appcast64;
-
-                        if (HandBrakeVersionHelper.IsNightly())
+                        // Ethos Media Manager has no update feed of its own yet: the appcast constants are empty and no
+                        // HandBrake feed is ever consulted, so the app can never offer a HandBrake installer. A feed can be
+                        // configured at runtime with the "update.appcast.url" user setting (settings.json).
+                        string url = this.userSettingService.GetUserSetting<string>(UserSettingConstants.UpdateAppcastUrl);
+                        if (string.IsNullOrWhiteSpace(url))
                         {
-                            url = SystemInfo.IsArmDevice ? Constants.AppcastUnstable64Arm : Constants.AppcastUnstable64;
+                            url = SystemInfo.IsArmDevice ? Constants.Appcast64Arm : Constants.Appcast64;
+
+                            if (HandBrakeVersionHelper.IsNightly())
+                            {
+                                url = SystemInfo.IsArmDevice ? Constants.AppcastUnstable64Arm : Constants.AppcastUnstable64;
+                            }
+                        }
+
+                        if (string.IsNullOrWhiteSpace(url))
+                        {
+                            this.logService.LogMessage("Update check skipped: no update feed is configured for Ethos Media Manager (set update.appcast.url to enable).", true);
+                            callback(new UpdateCheckInformation { NewVersionAvailable = false, Error = null });
+                            return;
                         }
 
                         // Fetch the Appcast from our server.
@@ -125,7 +144,7 @@ namespace HandBrakeWPF.Services
                         if (!result || (uriResult.Host != "handbrake.fr" && uriResult.Host != "download.handbrake.fr" && !isHandBrakeGitHub))
                         {
                             this.userSettingService.SetUserSetting(UserSettingConstants.IsUpdateAvailableBuild, 0);
-                            callback(new UpdateCheckInformation { NewVersionAvailable = false, Error = new Exception("The HandBrake update service is currently unavailable.") });
+                            callback(new UpdateCheckInformation { NewVersionAvailable = false, Error = new Exception("The Ethos Media Manager update service is currently unavailable.") });
                             return;
                         }
 
@@ -171,7 +190,7 @@ namespace HandBrakeWPF.Services
                {
                    try
                    {
-                       string tempPath = Path.Combine(Path.GetTempPath(), "handbrake-setup.exe");
+                       string tempPath = Path.Combine(Path.GetTempPath(), "EthosMediaManager-setup.exe");
 
                        Task.Run(() => DownloadSetupFile(update.DownloadFile, progress, tempPath)).GetAwaiter().GetResult();
 
@@ -237,7 +256,7 @@ namespace HandBrakeWPF.Services
             using (var httpClient = new HttpClient())
             {
                 string armDevice = SystemInfo.IsArmDevice ? "_ARM" : string.Empty;
-                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
+                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("EthosMediaManagerUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
                 httpClient.MaxResponseContentBufferSize = 1 * 1024 * 1024; // 1 MB cap
                 httpClient.Timeout = TimeSpan.FromSeconds(30);
 
@@ -261,7 +280,7 @@ namespace HandBrakeWPF.Services
             {
                 string armDevice = SystemInfo.IsArmDevice ? "_ARM" : string.Empty;
 
-                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
+                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("EthosMediaManagerUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
 
                 using (HttpResponseMessage httpResponse = await httpClient.GetAsync(new Uri(url), HttpCompletionOption.ResponseHeadersRead))
                 {

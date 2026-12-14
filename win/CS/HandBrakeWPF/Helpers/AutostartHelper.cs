@@ -3,7 +3,7 @@
 //   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
 // </copyright>
 // <summary>
-//   The per-user Windows "Run" entry that starts HandBrake with Windows for the Library Monitor.
+//   The per-user Windows "Run" entry that starts Ethos Media Manager with Windows for the Library Monitor.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ namespace HandBrakeWPF.Helpers
     {
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-        private const string ValueName = "HandBrake";
+        private const string ValueName = "EthosMediaManager";
 
         public static bool IsEnabled()
         {
@@ -33,7 +33,7 @@ namespace HandBrakeWPF.Helpers
             }
         }
 
-        /// <summary>Sets the per-user Run entry to "HandBrake.exe --start-minimized".</summary>
+        /// <summary>Sets the per-user Run entry to "EthosMediaManager.exe --start-minimized".</summary>
         public static void Set(bool enabled, string executablePath)
         {
             using RegistryKey key = Registry.CurrentUser.CreateSubKey(RunKey, true);

@@ -14,14 +14,14 @@ namespace HandBrake.App.Core.Utilities
     using System.IO;
 
     /// <summary>
-    /// This class is responsible for reading the Portable.ini file that allows HandBrake to be run out of a directory.
+    /// This class is responsible for reading the Portable.ini file that allows Ethos Media Manager to be run out of a directory.
     /// </summary>
     public class Portable
     {
         /// <summary>
-        /// The directory portable.ini was found in: the current working directory (HandBrake's usual behaviour) or, when that
-        /// has none, the executable's directory. The Run-key entry HandBrake writes for "Start with Windows"
-        /// ("HandBrake.exe --start-minimized") and any shortcut launched from another folder carry no working directory;
+        /// The directory portable.ini was found in: the current working directory (the app's usual behaviour) or, when that
+        /// has none, the executable's directory. The Run-key entry Ethos Media Manager writes for "Start with Windows"
+        /// ("EthosMediaManager.exe --start-minimized") and any shortcut launched from another folder carry no working directory;
         /// without the fallback such a launch silently runs against the user's %APPDATA% profile instead of the portable one.
         /// Null when neither directory holds a portable.ini: not portable.
         /// </summary>
@@ -160,7 +160,7 @@ namespace HandBrake.App.Core.Utilities
 
         public static bool IsUpdateCheckEnabled()
         {
-            return GetBooleanValue("update.check", true);
+            return GetBooleanValue("update.check", false);
         }
 
         public static bool IsHardwareEnabled()

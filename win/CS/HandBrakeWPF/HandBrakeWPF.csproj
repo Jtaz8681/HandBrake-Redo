@@ -6,12 +6,12 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <PackageId>HandBrake</PackageId>
+    <PackageId>EthosMediaManager</PackageId>
     <Authors>HandBrake Team</Authors>
-    <Company>HandBrake Team</Company>
-    <Product>HandBrake</Product>
+    <Company>Ethos Media Manager</Company>
+    <Product>EthosMediaManager</Product>
     <Copyright>Copyright © 2003-2026 HandBrake Team</Copyright>
-    <Description>HandBrake is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
+    <Description>Ethos Media Manager is an open-source, GPL-licensed media manager for Windows, based on HandBrake (https://handbrake.fr).</Description>
     <PackageProjectUrl>https://handbrake.fr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HandBrake/HandBrake</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -21,7 +21,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
     <StartupObject />
-    <AssemblyName>HandBrake</AssemblyName>
+    <AssemblyName>EthosMediaManager</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <LangVersion>latest</LangVersion>

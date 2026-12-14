@@ -1075,9 +1075,16 @@ namespace HandBrakeWPF.ViewModels
         
         public void NightlyUpdate()
         {
+            // Nightly builds only (the menu item is hidden otherwise). Ethos Media Manager has no snapshot download
+            // location yet, so an empty constant makes this command a harmless no-op instead of opening HandBrake's.
+            if (string.IsNullOrWhiteSpace(Constants.NightlyDownloadUrl))
+            {
+                return;
+            }
+
             try
             {
-                Process.Start("explorer.exe", "https://github.com/HandBrake/HandBrake-snapshots");
+                Process.Start("explorer.exe", Constants.NightlyDownloadUrl);
             }
             catch (Exception exc)
             {

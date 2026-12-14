@@ -41,10 +41,10 @@ namespace HandBrake.Worker.Watcher
         private void Timer_Elapsed(object sender, ElapsedEventArgs e)
         {
             // Check if we are still attached to a UI. If not, terminate. 
-            Process[] uiProcesses = Process.GetProcessesByName("HandBrake");
+            Process[] uiProcesses = Process.GetProcessesByName("EthosMediaManager");
             if (uiProcesses.Length == 0)
             {
-                ConsoleOutput.WriteLine("HandBrake.exe appears to no longer be running. Terminating child process ...");
+                ConsoleOutput.WriteLine("EthosMediaManager.exe appears to no longer be running. Terminating child process ...");
                 this.routerInstance.StopEncode(null);
                 this.routerInstance.OnTerminationEvent();
             }
