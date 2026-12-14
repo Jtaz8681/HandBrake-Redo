@@ -82,7 +82,8 @@
             <TextBox Grid.Column="1" Text="{Binding DefaultBackupRootPath}" VerticalAlignment="Center" ToolTip="New libraries start with this folder for their backups. Change it per library in the library's settings." />
             <Button Grid.Column="2" Content="Browse..." Command="{Binding RelayCommand}" CommandParameter="BrowseDefaultBackup" Style="{StaticResource monitorButton}" Margin="6,0,18,0" />
             <TextBlock Grid.Column="3" Text="Limit (GB, 0 = unlimited):" VerticalAlignment="Center" Margin="0,0,6,0" />
-            <TextBox Grid.Column="4" Text="{Binding BackupLimitText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource limitBox}" LostFocus="BackupLimitBox_LostFocus" />
+            <!--  Commits on focus loss or Enter (never mid-typing: a PropertyChanged-triggered source update re-read the committed value and swallowed the decimal point); an invalid text is flagged red and kept for correction.  -->
+            <TextBox Grid.Column="4" Text="{Binding BackupLimitText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource limitBox}" LostFocus="BackupLimitBox_LostFocus" KeyDown="BackupLimitBox_KeyDown" />
             <TextBlock Grid.Column="5" Text="{Binding BackupUsageText}" VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="Bold" Foreground="{Binding BackupUsageBrush}" />
         </Grid>
 

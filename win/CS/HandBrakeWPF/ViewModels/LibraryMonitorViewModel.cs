@@ -211,11 +211,11 @@ namespace HandBrakeWPF.ViewModels
         public const string BackupLimitInvalidToolTip = "Whole gigabytes only (0 = unlimited). The limit keeps its previous value until this is a whole number.";
 
         /// <summary>
-        /// The Limit (GB) box as text. Committed on every change, not only when the box loses focus (a value typed by hand
-        /// or by a UI tool stayed uncommitted, round 2 anomaly 4): an empty box means 0 = unlimited, a whole number is the
-        /// limit. Anything else (3.5, -1, text) is rejected visibly (<see cref="BackupLimitInvalid"/>: red border and
-        /// tooltip) and the setting keeps its value; the box keeps what was typed so the user can correct it. The text is
-        /// not echoed back on every keystroke: re-announcing it would overwrite the box while it is being edited.
+        /// The Limit (GB) box as text, committed when the box loses focus or Enter is pressed (never mid-typing: a
+        /// PropertyChanged-triggered source update re-read the committed value after every keystroke and swallowed a
+        /// decimal point, turning "3.5" into 35 GB). An empty box means 0 = unlimited, a whole number is the limit.
+        /// Anything else (3.5, -1, text) is rejected visibly (<see cref="BackupLimitInvalid"/>: red border and tooltip),
+        /// the setting keeps its value and the box keeps what was typed so the user can correct it.
         /// </summary>
         public string BackupLimitText
         {
