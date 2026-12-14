@@ -51,9 +51,17 @@ namespace HandBrake.App.Core.Library.Safety
         /// </summary>
         public string ExpectedSourceFingerprint { get; set; }
 
+        /// <summary>Optional content fingerprint of the verified temp output (recorded by the monitor after verification). Checked in step 1 next to the mtime.</summary>
+        public string ExpectedOutputFingerprint { get; set; }
+
         public Func<string, string> SourceFingerprint { get; set; }
 
-        /// <summary>SHA-256 over the first and last 64 KB of a file (cheap for any size) as a hex string.</summary>
+        /// <summary>
+        /// SHA-256 over the first and last 64 KB of a file (cheap for any size) as a hex string.
+        /// LIMITATION: only the first and the last 64 KB are hashed, so files larger than 128 KB have a blind spot in the
+        /// middle (an in-place edit there is not seen). It still catches every re-download or re-mux, because a media
+        /// rewrite changes the container head/tail as well as size or mtime; it is a cheap identity check, not a full hash.
+        /// </summary>
         public static string DefaultSourceFingerprint(string path)
         {
             using (System.Security.Cryptography.SHA256 sha = System.Security.Cryptography.SHA256.Create())
@@ -175,6 +183,26 @@ namespace HandBrake.App.Core.Library.Safety
                     string.Format("Temporary output size changed ({0} bytes, expected {1}).", temp.Length, r.ExpectedOutputSize), r);
             }
 
+            // Review hardening: the mtime check cannot see a same-size rewrite on coarse-timestamp volumes (FAT/exFAT/SMB);
+            // a content fingerprint of the verified output closes that gap for the price of at most 128 KB of reads.
+            if (!string.IsNullOrEmpty(r.ExpectedOutputFingerprint))
+            {
+                string actualOutputFingerprint;
+                try
+                {
+                    actualOutputFingerprint = ReplaceRequest.DefaultSourceFingerprint(r.TempOutputPath);
+                }
+                catch (Exception e) when (IsIoError(e))
+                {
+                    return ReplaceResult.Make(ReplaceOutcome.Aborted, "Temporary output could not be read back: " + e.Message, r);
+                }
+
+                if (!string.Equals(actualOutputFingerprint, r.ExpectedOutputFingerprint, StringComparison.OrdinalIgnoreCase))
+                {
+                    return ReplaceResult.Make(ReplaceOutcome.Aborted, "Temporary output content changed after verification.", r);
+                }
+            }
+
             if (r.ExpectedOutputLastWriteUtc.HasValue && temp.LastWriteTimeUtc != r.ExpectedOutputLastWriteUtc.Value)
             {
                 // FIX(review): same length, different bytes (rewritten between verification and replace).
@@ -187,6 +215,23 @@ namespace HandBrake.App.Core.Library.Safety
             if (!source.Exists)
             {
                 return ReplaceResult.Make(ReplaceOutcome.Aborted, "Source file no longer exists.", r);
+            }
+
+            // FIX(wave-2 review): the scanner records a symlink's OWN size/mtime, so the identity check below would accept it
+            // and the link (not the file) would end up in the backup folder. A symbolic link is never replaced.
+            string sourceLinkTarget;
+            try
+            {
+                sourceLinkTarget = source.LinkTarget;
+            }
+            catch (Exception e) when (IsIoError(e))
+            {
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, "Source file could not be inspected: " + e.Message, r);
+            }
+
+            if (sourceLinkTarget != null)
+            {
+                return ReplaceResult.Make(ReplaceOutcome.Aborted, "Source is a symbolic link; refusing to replace it.", r);
             }
 
             if (source.Length != r.SourceSize || source.LastWriteTimeUtc != r.SourceLastWriteUtc)
@@ -279,39 +324,51 @@ namespace HandBrake.App.Core.Library.Safety
             }
 
             // 6. Rename the output into place (same folder as the source, therefore same volume, therefore atomic).
+            // The rollback runs from a finally: whatever escapes the loop (a broken logger, an interrupted retry delay),
+            // the original must never stay in the backup folder without a rollback attempt.
             bool renamed = false;
             Exception lastError = null;
-            for (int attempt = 1; attempt <= Math.Max(1, r.RenameAttempts); attempt++)
+            string rollbackError = null;
+            try
             {
-                try
+                for (int attempt = 1; attempt <= Math.Max(1, r.RenameAttempts); attempt++)
                 {
-                    File.Move(r.TempOutputPath, r.FinalOutputPath);
-                    renamed = true;
-                    break;
-                }
-                catch (Exception e) when (IsIoError(e))
-                {
-                    lastError = e;
-                    r.Log?.Invoke(string.Format("Rename attempt {0}/{1} failed: {2}", attempt, r.RenameAttempts, e.Message));
-                    if (attempt < r.RenameAttempts && r.RenameRetryDelayMs > 0)
+                    try
                     {
-                        System.Threading.Thread.Sleep(r.RenameRetryDelayMs);
+                        File.Move(r.TempOutputPath, r.FinalOutputPath);
+                        renamed = true;
+                        break;
                     }
+                    catch (Exception e) when (IsIoError(e))
+                    {
+                        lastError = e;
+                        SafeLog(r, string.Format("Rename attempt {0}/{1} failed: {2}", attempt, r.RenameAttempts, e.Message));
+                        if (attempt < r.RenameAttempts && r.RenameRetryDelayMs > 0)
+                        {
+                            System.Threading.Thread.Sleep(r.RenameRetryDelayMs);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                if (!renamed)
+                {
+                    // Rollback: put the original back. Nothing is deleted here in any branch.
+                    rollbackError = RestoreOriginal(r);
                 }
             }
 
             if (!renamed)
             {
-                // Rollback: put the original back. Nothing is deleted here in any branch.
-                string rollback = RestoreOriginal(r);
-                if (rollback == null)
+                if (rollbackError == null)
                 {
                     return ReplaceResult.Make(ReplaceOutcome.RolledBack,
                         "Could not rename the output into place (" + lastError?.Message + "). The original was restored; the output was kept as the temporary file.", r);
                 }
 
                 return ReplaceResult.Make(ReplaceOutcome.NeedsReview,
-                    "Could not rename the output into place (" + lastError?.Message + ") and the original could not be restored: " + rollback, r);
+                    "Could not rename the output into place (" + lastError?.Message + ") and the original could not be restored: " + rollbackError, r);
             }
 
             // 7. Post-check: the final file must have the expected size.
@@ -323,7 +380,26 @@ namespace HandBrake.App.Core.Library.Safety
             return ReplaceResult.Make(ReplaceOutcome.Replaced, "Replaced.", r);
         }
 
-        /// <summary>Returns null on success, otherwise a description of why the original could not be restored.</summary>
+        /// <summary>
+        /// FIX(wave-2 review): logging must never decide the outcome of a replace. Every exception thrown by the delegate
+        /// (disposed sink, full disk, a buggy formatter) is swallowed here; it is the logger's failure, not the replace's.
+        /// </summary>
+        private static void SafeLog(ReplaceRequest r, string message)
+        {
+            try
+            {
+                r.Log?.Invoke(message);
+            }
+            catch (Exception)
+            {
+                // Deliberately ignored: see the summary.
+            }
+        }
+
+        /// <summary>
+        /// Returns null on success, otherwise a description of why the original could not be restored. Never throws: it
+        /// runs from a finally, where an exception would replace the one already escaping.
+        /// </summary>
         private static string RestoreOriginal(ReplaceRequest r)
         {
             try
@@ -356,7 +432,7 @@ namespace HandBrake.App.Core.Library.Safety
 
                 return ReplaceResult.ExistsWithSize(r.SourcePath, r.SourceSize) ? null : "restored file size does not match";
             }
-            catch (Exception e) when (IsIoError(e))
+            catch (Exception e)
             {
                 return e.Message;
             }

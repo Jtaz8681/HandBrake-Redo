@@ -66,6 +66,9 @@ namespace HandBrake.App.Core.Library.Journal
         /// <summary>SHA-256 over the first and last 64 KB of the source, recorded at job creation and re-checked before replace.</summary>
         public string SourceFingerprint { get; set; }
 
+        /// <summary>SHA-256 over the first and last 64 KB of the verified temp output, recorded after verification and re-checked before replace (closes the coarse-mtime gap on FAT/exFAT/SMB).</summary>
+        public string OutputFingerprint { get; set; }
+
         /// <summary>Scan facts of the source file at decision time (duration, codecs, tracks).</summary>
         public ProbedMedia SourceProbe { get; set; }
 

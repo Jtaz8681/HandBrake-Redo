@@ -3,6 +3,7 @@ namespace HandBrake.Tests.Library
     using System;
     using System.IO;
     using System.Text;
+    using System.Threading;
 
     using HandBrake.App.Core.Library.Safety;
 
@@ -179,6 +180,136 @@ namespace HandBrake.Tests.Library
 
             Assert.Equal(ReplaceOutcome.Replaced, r.Outcome);
             Assert.Equal(OutputBytes, File.ReadAllText(source));
+            Assert.Equal(OriginalBytes, File.ReadAllText(backup));
+        }
+
+        /// <summary>A logging delegate must never decide the outcome of a replace: a throwing sink (disposed writer, full disk) is swallowed and the rollback still runs.</summary>
+        [Theory]
+        [InlineData(false)]                                                            // e.g. a disposed sink
+        [InlineData(true)]                                                             // e.g. the logger's own disk is full
+        public void Log_Throwing_During_Rename_Retries_Still_Rolls_Back(bool loggerThrowsIoError)
+        {
+            using TempLibrary lib = new TempLibrary();
+            string source = Write(Path.Combine(lib.Root, "Movie.avi"), OriginalBytes);
+            DateTime mtime = File.GetLastWriteTimeUtc(source);
+            string temp = Write(Path.Combine(lib.Root, "Movie.avi.hbpart"), OutputBytes);
+            string final = Path.Combine(lib.Root, "Movie.mkv");
+            Directory.CreateDirectory(final);                                   // a directory where a file must go: every rename attempt fails
+            string backup = Path.Combine(lib.Root, "_backup", "Movie.avi");
+
+            ReplaceRequest request = Request(source, temp, final, backup, OriginalBytes.Length, mtime, OutputBytes.Length);
+            request.RenameAttempts = 2;
+            request.RenameRetryDelayMs = 1;
+            request.Log = s => throw (loggerThrowsIoError ? (Exception)new IOException("logger disk full") : new InvalidOperationException("logger down"));
+
+            ReplaceResult r = null;
+            Exception thrown = Record.Exception(() => r = SafeReplacer.Replace(request));
+
+            Assert.Null(thrown);
+            Assert.Equal(ReplaceOutcome.RolledBack, r.Outcome);
+            Assert.Equal(OriginalBytes, File.ReadAllText(source));                 // original restored by the rollback
+            Assert.False(File.Exists(backup));                                     // backup consumed by the rollback
+            Assert.Equal(OutputBytes, File.ReadAllText(temp));                     // output kept for inspection
+        }
+
+        /// <summary>
+        /// Anything else that escapes the rename retry loop (here: the retry delay interrupted) must still put the original
+        /// back before the exception reaches the caller; the original never stays in the backup folder without a rollback attempt.
+        /// </summary>
+        [Fact]
+        public void Unexpected_Exception_During_Rename_Retries_Still_Rolls_Back_And_Propagates()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string source = Write(Path.Combine(lib.Root, "Movie.avi"), OriginalBytes);
+            DateTime mtime = File.GetLastWriteTimeUtc(source);
+            string temp = Write(Path.Combine(lib.Root, "Movie.avi.hbpart"), OutputBytes);
+            string final = Path.Combine(lib.Root, "Movie.mkv");
+            Directory.CreateDirectory(final);
+            string backup = Path.Combine(lib.Root, "_backup", "Movie.avi");
+
+            using ManualResetEventSlim firstFailureLogged = new ManualResetEventSlim(false);
+            ReplaceRequest request = Request(source, temp, final, backup, OriginalBytes.Length, mtime, OutputBytes.Length);
+            request.RenameAttempts = 2;
+            request.RenameRetryDelayMs = 30_000;                                   // the interrupt lands inside this delay
+            request.Log = s => firstFailureLogged.Set();
+
+            Exception thrown = null;
+            Thread worker = new Thread(() => thrown = Record.Exception(() => SafeReplacer.Replace(request)));
+            worker.Start();
+            Assert.True(firstFailureLogged.Wait(TimeSpan.FromSeconds(10)), "the rename retry loop was never reached");
+            worker.Interrupt();
+            Assert.True(worker.Join(TimeSpan.FromSeconds(10)), "Replace did not return after the interrupt");
+
+            Assert.True(thrown is ThreadInterruptedException, "thrown=" + thrown?.GetType().Name);
+            Assert.Equal(OriginalBytes, File.ReadAllText(source));                 // restored by the finally before the exception escaped
+            Assert.False(File.Exists(backup));
+            Assert.Equal(OutputBytes, File.ReadAllText(temp));
+        }
+
+        /// <summary>The scanner records a symlink's own stat, so size + mtime would accept it; a link is never moved to the backup folder.</summary>
+        [Fact]
+        public void Source_Is_A_Symbolic_Link_Aborts_Before_Anything_Moves()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string target = Write(Path.Combine(lib.Root, "target", "real.mkv"), OriginalBytes);
+            string link = Path.Combine(lib.Root, "Movie.mkv");
+            try
+            {
+                File.CreateSymbolicLink(link, target);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PlatformNotSupportedException)
+            {
+                return;                                                             // no symlink privilege on this host
+            }
+
+            FileInfo recorded = new FileInfo(link);                                 // what the scanner would have recorded (lstat)
+            string temp = Write(Path.Combine(lib.Root, "Movie.mkv.hbpart"), OutputBytes);
+            string backup = Path.Combine(lib.Root, "_backup", "Movie.mkv");
+
+            ReplaceResult r = SafeReplacer.Replace(Request(link, temp, link, backup, recorded.Length, recorded.LastWriteTimeUtc, OutputBytes.Length));
+
+            Assert.Equal(ReplaceOutcome.Aborted, r.Outcome);
+            Assert.Contains("symbolic link", r.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(target, new FileInfo(link).LinkTarget);                    // the link is untouched ...
+            Assert.Equal(OriginalBytes, File.ReadAllText(target));                   // ... and so is the file it points to
+            Assert.False(File.Exists(backup));
+            Assert.Equal(OutputBytes, File.ReadAllText(temp));
+        }
+
+        /// <summary>Same size + restored mtime passes the size/mtime checks; the content fingerprint recorded after verification catches it.</summary>
+        [Fact]
+        public void ExpectedOutputFingerprint_Rejects_A_Same_Size_Same_Mtime_Rewrite_Of_The_Temp()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string source = Write(Path.Combine(lib.Root, "Movie.mkv"), OriginalBytes);
+            DateTime mtime = File.GetLastWriteTimeUtc(source);
+            string temp = Write(Path.Combine(lib.Root, "Movie.mkv.hbpart"), OutputBytes);
+            string backup = Path.Combine(lib.Root, "_backup", "Movie.mkv");
+            string recordedFingerprint = ReplaceRequest.DefaultSourceFingerprint(temp);   // taken right after verification
+            DateTime recordedMtime = File.GetLastWriteTimeUtc(temp);
+
+            string tampered = new string('X', OutputBytes.Length);                  // same length, different bytes
+            File.WriteAllText(temp, tampered);
+            File.SetLastWriteTimeUtc(temp, recordedMtime);                           // what a 1-2 s granularity or a restored timestamp reports
+
+            ReplaceRequest mismatch = Request(source, temp, source, backup, OriginalBytes.Length, mtime, OutputBytes.Length);
+            mismatch.ExpectedOutputLastWriteUtc = recordedMtime;
+            mismatch.ExpectedOutputFingerprint = recordedFingerprint;
+            ReplaceResult aborted = SafeReplacer.Replace(mismatch);
+
+            Assert.Equal(ReplaceOutcome.Aborted, aborted.Outcome);
+            Assert.Contains("content changed", aborted.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(OriginalBytes, File.ReadAllText(source));
+            Assert.False(File.Exists(backup));
+            Assert.Equal(tampered, File.ReadAllText(temp));
+
+            ReplaceRequest match = Request(source, temp, source, backup, OriginalBytes.Length, mtime, OutputBytes.Length);
+            match.ExpectedOutputLastWriteUtc = recordedMtime;
+            match.ExpectedOutputFingerprint = ReplaceRequest.DefaultSourceFingerprint(temp);   // the CURRENT content
+            ReplaceResult replaced = SafeReplacer.Replace(match);
+
+            Assert.Equal(ReplaceOutcome.Replaced, replaced.Outcome);
+            Assert.Equal(tampered, File.ReadAllText(source));
             Assert.Equal(OriginalBytes, File.ReadAllText(backup));
         }
     }
