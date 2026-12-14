@@ -19,6 +19,7 @@ namespace HandBrakeWPF.Services
     using HandBrakeWPF.Model.Options;
     using HandBrakeWPF.Properties;
     using HandBrakeWPF.Services.Interfaces;
+    using HandBrakeWPF.Services.Library.Interfaces;
     using HandBrakeWPF.Services.Queue.Interfaces;
     using HandBrakeWPF.Services.Scan.Interfaces;
     using HandBrakeWPF.Utilities;
@@ -38,14 +39,18 @@ namespace HandBrakeWPF.Services
         private readonly IUserSettingService userSettingService;
         private readonly IWindowManager windowManager;
         private readonly IScan scanService;
+        private readonly Lazy<ILibraryMonitorService> libraryMonitor;
 
-        public PrePostActionService(IQueueService queueProcessor, IUserSettingService userSettingService, IWindowManager windowManager, IScan scanService, ILog logService, INotificationService notificationService)
+        public PrePostActionService(IQueueService queueProcessor, IUserSettingService userSettingService, IWindowManager windowManager, IScan scanService, ILog logService, INotificationService notificationService, Lazy<ILibraryMonitorService> libraryMonitor)
         {
             this.log = logService;
             this.notificationService = notificationService;
             this.userSettingService = userSettingService;
             this.windowManager = windowManager;
             this.scanService = scanService;
+
+            // Lazy breaks the DI cycle monitor -> queue -> pre/post -> monitor; the monitor is only resolved here.
+            this.libraryMonitor = libraryMonitor;
 
             queueProcessor.QueueCompleted += this.QueueProcessorQueueCompleted;
             queueProcessor.QueuePaused += this.QueueProcessor_QueuePaused;
@@ -157,6 +162,14 @@ namespace HandBrakeWPF.Services
 
             if (this.userSettingService.GetUserSetting<int>(UserSettingConstants.WhenCompleteAction) == (int)WhenDone.DoNothing)
             {
+                return;
+            }
+
+            // The Library Monitor feeds jobs into the same queue: a monitor job finishing must never sleep, shut down or
+            // log off the PC, so the when-done action is skipped entirely while monitoring is enabled.
+            if (this.libraryMonitor.Value.IsEnabled)
+            {
+                this.ServiceLogMessage("Library Monitor is active; the 'When done' system action was skipped.");
                 return;
             }
 
