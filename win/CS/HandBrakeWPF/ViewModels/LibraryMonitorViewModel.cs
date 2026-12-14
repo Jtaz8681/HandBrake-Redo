@@ -207,8 +207,8 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-        /// <summary>Tooltip of the Limit box while its text is not a whole number of gigabytes.</summary>
-        public const string BackupLimitInvalidToolTip = "Whole gigabytes only (0 = unlimited). The limit keeps its previous value until this is a whole number.";
+        /// <summary>Tooltip of the Limit box while its text is not a whole number of gigabytes (an instance property so the view can bind it).</summary>
+        public string BackupLimitInvalidToolTip { get; } = "Whole gigabytes only (0 = unlimited). The limit keeps its previous value until this is a whole number.";   // property, not const: WPF bindings cannot resolve fields
 
         /// <summary>
         /// The Limit (GB) box as text (display only: OneWay). The box is committed explicitly by the view on focus loss

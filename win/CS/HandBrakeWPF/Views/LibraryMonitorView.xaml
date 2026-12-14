@@ -33,6 +33,8 @@
                 <DataTrigger Binding="{Binding BackupLimitInvalid}" Value="True">
                     <Setter Property="BorderBrush" Value="#c62828" />
                     <Setter Property="BorderThickness" Value="2" />
+                    <!--  the theme's focus/hover triggers repaint the border blue; the tinted background marks the invalid state in every state  -->
+                    <Setter Property="Background" Value="#40c62828" />
                     <Setter Property="ToolTip" Value="{Binding BackupLimitInvalidToolTip}" />
                 </DataTrigger>
             </Style.Triggers>
