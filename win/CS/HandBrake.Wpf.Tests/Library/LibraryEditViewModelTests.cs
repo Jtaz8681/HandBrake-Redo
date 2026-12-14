@@ -128,6 +128,8 @@ namespace HandBrake.Wpf.Tests.Library
         [Fact]
         public void Editing_Changes_A_Copy_Never_The_Live_Definition()
         {
+            // VideoExtensions = { "mkv" } would ADD to the 13 default extensions (a collection initializer calls Add on the
+            // existing list); replace the list so "unchanged" below means exactly one extension.
             LibraryDefinition live = new LibraryDefinition
             {
                 Name = "Movies",
@@ -135,7 +137,7 @@ namespace HandBrake.Wpf.Tests.Library
                 BackupRootPath = @"Z:\Backups",
                 PresetName = "Fast 1080p30",
                 MaxDepth = 2,
-                VideoExtensions = { "mkv" },
+                VideoExtensions = new List<string> { "mkv" },
             };
 
             LibraryEditViewModel vm = new LibraryEditViewModel(null, null, live);
@@ -153,6 +155,7 @@ namespace HandBrake.Wpf.Tests.Library
             Assert.Equal("Movies", live.Name);
             Assert.Equal(2, live.MaxDepth);
             Assert.Equal(new[] { "mkv" }, live.VideoExtensions);           // the lists are copies too
+            Assert.Equal(new[] { "mkv", "mp4" }, vm.Definition.VideoExtensions);   // ... that the edit really changed
         }
 
         [Fact]
