@@ -178,75 +178,71 @@ namespace HandBrake.Wpf.Tests.Library
         }
 
         /// <summary>
-        /// Round 2 anomaly 4: the Limit box committed only on focus loss and silently ignored "3.5". It now commits on every
-        /// change (empty = 0), and a text that is not a whole number is flagged visibly while the setting keeps its value.
+        /// The Limit box commits on focus loss / Enter through TryCommitBackupLimitText (empty = 0); a text that is not a
+        /// whole number of gigabytes is flagged visibly while the setting keeps its value.
         /// </summary>
         [Fact]
-        public void Limit_Box_Commits_On_Every_Change_And_Flags_A_Non_Integer_Visibly()
+        public void Limit_Box_Commits_Whole_Numbers_And_Flags_A_Non_Integer_Visibly()
         {
             FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
             LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
             Assert.Equal("0", vm.BackupLimitText);
             Assert.False(vm.BackupLimitInvalid);
 
-            vm.BackupLimitText = "4";
+            Assert.True(vm.TryCommitBackupLimitText("4", out string canonical));
+            Assert.Equal("4", canonical);
             Assert.Equal(4, monitor.BackupLimitGb);
-            Assert.Equal(4, vm.BackupLimitGb);
             Assert.False(vm.BackupLimitInvalid);
 
-            vm.BackupLimitText = "3.5";                                   // rejected: red border, the limit stays 4
-            Assert.True(vm.BackupLimitInvalid);
-            Assert.Equal(4, monitor.BackupLimitGb);
-            Assert.Equal("4", vm.BackupLimitText);                        // the committed value, not what was typed
-
-            vm.BackupLimitText = "-1";
-            Assert.True(vm.BackupLimitInvalid);
-            vm.BackupLimitText = "1e3";
-            Assert.True(vm.BackupLimitInvalid);
-            vm.BackupLimitText = "four";
+            Assert.False(vm.TryCommitBackupLimitText("3.5", out canonical));   // rejected: red border, the limit stays 4
+            Assert.Equal("4", canonical);
             Assert.True(vm.BackupLimitInvalid);
             Assert.Equal(4, monitor.BackupLimitGb);
 
-            vm.BackupLimitText = "007";                                   // digits only, leading zeros: still a whole number
+            Assert.False(vm.TryCommitBackupLimitText("-1", out _));
+            Assert.True(vm.BackupLimitInvalid);
+            Assert.False(vm.TryCommitBackupLimitText("1e3", out _));
+            Assert.False(vm.TryCommitBackupLimitText("four", out _));
+            Assert.Equal(4, monitor.BackupLimitGb);
+
+            Assert.True(vm.TryCommitBackupLimitText("007", out canonical));     // leading zeros: still a whole number
+            Assert.Equal("7", canonical);
             Assert.False(vm.BackupLimitInvalid);
             Assert.Equal(7, monitor.BackupLimitGb);
 
-            vm.BackupLimitText = " 12 ";                                  // surrounding whitespace is tolerated
+            Assert.True(vm.TryCommitBackupLimitText(" 12 ", out _));            // surrounding whitespace is tolerated
             Assert.Equal(12, monitor.BackupLimitGb);
-            Assert.False(vm.BackupLimitInvalid);
 
-            vm.BackupLimitText = string.Empty;                            // empty = unlimited
+            Assert.True(vm.TryCommitBackupLimitText(string.Empty, out canonical));   // empty = unlimited
+            Assert.Equal("0", canonical);
             Assert.Equal(0, monitor.BackupLimitGb);
             Assert.False(vm.BackupLimitInvalid);
-            vm.BackupLimitText = null;
-            Assert.Equal(0, monitor.BackupLimitGb);
+            Assert.True(vm.TryCommitBackupLimitText(null, out _));
 
-            vm.BackupLimitText = "x";
-            vm.BackupLimitText = string.Empty;                            // clearing a rejected text clears the flag too
+            Assert.False(vm.TryCommitBackupLimitText("x", out _));
+            Assert.True(vm.TryCommitBackupLimitText(string.Empty, out _));      // clearing a rejected text clears the flag too
             Assert.False(vm.BackupLimitInvalid);
         }
 
-        /// <summary>The box must not be re-written on every keystroke; it is refreshed when it loses focus (RefreshBackupLimitText).</summary>
+        /// <summary>
+        /// A rejected text never re-announces the display property (the box keeps what was typed); a committed one does.
+        /// </summary>
         [Fact]
-        public void Limit_Text_Is_Not_Echoed_Back_While_Typed_But_Refreshed_On_Focus_Loss()
+        public void Rejected_Limit_Text_Is_Not_Echoed_Back_Committed_Text_Is()
         {
             FakeLibraryMonitorService monitor = new FakeLibraryMonitorService();
             LibraryMonitorViewModel vm = new LibraryMonitorViewModel(monitor, null, null, null);
             List<string> raised = new List<string>();
             vm.PropertyChanged += (s, e) => raised.Add(e.PropertyName);
 
-            vm.BackupLimitText = "2";
-            Assert.DoesNotContain(nameof(vm.BackupLimitText), raised);   // never echoed back while the box is edited
-            Assert.Contains(nameof(vm.BackupLimitGb), raised);           // the committed value and the usage text are announced
-            Assert.Contains(nameof(vm.BackupUsageText), raised);
+            vm.TryCommitBackupLimitText("2", out _);
+            Assert.Contains(nameof(vm.BackupLimitText), raised);
 
             raised.Clear();
-            vm.BackupLimitText = "2.5";
-            Assert.Equal(new[] { nameof(vm.BackupLimitInvalid) }, raised);
-
-            raised.Clear();
-            vm.RefreshBackupLimitText();
-            Assert.Equal(new[] { nameof(vm.BackupLimitText) }, raised);
+            vm.TryCommitBackupLimitText("2.5", out _);
+            Assert.DoesNotContain(nameof(vm.BackupLimitText), raised);
+            Assert.Contains(nameof(vm.BackupLimitInvalid), raised);
+            Assert.Equal("2", vm.BackupLimitText);
         }
     }
 }

@@ -211,38 +211,44 @@ namespace HandBrakeWPF.ViewModels
         public const string BackupLimitInvalidToolTip = "Whole gigabytes only (0 = unlimited). The limit keeps its previous value until this is a whole number.";
 
         /// <summary>
-        /// The Limit (GB) box as text, committed when the box loses focus or Enter is pressed (never mid-typing: a
-        /// PropertyChanged-triggered source update re-read the committed value after every keystroke and swallowed a
-        /// decimal point, turning "3.5" into 35 GB). An empty box means 0 = unlimited, a whole number is the limit.
-        /// Anything else (3.5, -1, text) is rejected visibly (<see cref="BackupLimitInvalid"/>: red border and tooltip),
-        /// the setting keeps its value and the box keeps what was typed so the user can correct it.
+        /// The Limit (GB) box as text (display only: OneWay). The box is committed explicitly by the view on focus loss
+        /// or Enter through <see cref="TryCommitBackupLimitText"/> — a TwoWay binding fought that: a PropertyChanged-triggered
+        /// update re-read the committed value after every keystroke (turning "3.5" into 35 GB), and a LostFocus-triggered
+        /// update re-transferred the source text over what the user had typed.
         /// </summary>
-        public string BackupLimitText
+        public string BackupLimitText => this.monitor.BackupLimitGb.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// Commits the text of the Limit box. An empty text means 0 = unlimited, a whole number is the limit (canonical text
+        /// returned). Anything else (3.5, -1, text) is rejected visibly (<see cref="BackupLimitInvalid"/>: red border and
+        /// tooltip), the setting keeps its value and the box keeps what was typed so the user can correct it.
+        /// </summary>
+        /// <returns>True when the text was committed; false when it was rejected.</returns>
+        public bool TryCommitBackupLimitText(string text, out string canonicalText)
         {
-            get => this.monitor.BackupLimitGb.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            set
+            string trimmed = (text ?? string.Empty).Trim();
+            if (trimmed.Length == 0)
             {
-                string text = (value ?? string.Empty).Trim();
-                if (text.Length == 0)
-                {
-                    this.BackupLimitInvalid = false;
-                    this.BackupLimitGb = 0;
-                    return;
-                }
-
-                if (long.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out long gigabytes))
-                {
-                    this.BackupLimitInvalid = false;
-                    this.BackupLimitGb = gigabytes;
-                    return;
-                }
-
-                this.BackupLimitInvalid = true;
+                this.BackupLimitInvalid = false;
+                this.BackupLimitGb = 0;
+                canonicalText = this.BackupLimitText;
+                this.NotifyOfPropertyChange(() => this.BackupLimitText);   // echo the canonical text ("007" -> "7")
+                return true;
             }
-        }
 
-        /// <summary>Re-shows the committed limit in the box (the box loses focus): "007" becomes "7", a rejected text is replaced by the value in force.</summary>
-        public void RefreshBackupLimitText() => this.NotifyOfPropertyChange(() => this.BackupLimitText);
+            if (long.TryParse(trimmed, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out long gigabytes))
+            {
+                this.BackupLimitInvalid = false;
+                this.BackupLimitGb = gigabytes;
+                canonicalText = this.BackupLimitText;
+                this.NotifyOfPropertyChange(() => this.BackupLimitText);   // echo the canonical text ("007" -> "7")
+                return true;
+            }
+
+            this.BackupLimitInvalid = true;
+            canonicalText = this.BackupLimitText;
+            return false;
+        }
 
         private bool backupLimitInvalid;
 
