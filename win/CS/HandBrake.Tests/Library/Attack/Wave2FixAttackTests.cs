@@ -1277,6 +1277,11 @@ namespace HandBrake.Tests.Library.Attack
         [Fact]
         public void Store_Load_While_The_Journal_Is_Deleted_Under_It_Neither_Throws_Nor_Returns_A_Half_Journal()
         {
+            if (System.OperatingSystem.IsWindows())
+            {
+                return;   // Windows refuses to delete a file that is open, so the delete-under-read race cannot be staged here
+            }
+
             using TempLibrary lib = new TempLibrary();
             LibraryJournalStore store = Store(lib);
             Guid id = Guid.NewGuid();
