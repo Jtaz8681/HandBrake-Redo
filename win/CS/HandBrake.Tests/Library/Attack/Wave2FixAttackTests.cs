@@ -1094,12 +1094,13 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (OS-specific): .NET 10 Linux reports File.Exists == true for a DANGLING symlink, so a job whose temp became a
-        /// dangling link stays AwaitingBackupSpace instead of going to Review; the replacer later aborts on the size check
-        /// (FileInfo reports the link's own length). On Windows File.Exists is false for a dangling link and the job goes to Review.
+        /// Wave 3 fix (was OBSERVED, .NET 10 Linux): File.Exists is true for a DANGLING symlink, so a job whose temp became a
+        /// dangling link used to stay AwaitingBackupSpace until the replacer aborted on the size check. A symbolic link is never
+        /// our verified output (SafeReplacer refuses one at step 1 as well), so the job goes to Review and the link is left
+        /// untouched. On Windows File.Exists is false for a dangling link and the "disappeared" branch applies.
         /// </summary>
         [Fact]
-        public void AwaitingBackupSpace_Temp_Is_A_Dangling_Symlink_Is_Kept_On_Net10_Linux_Observed()
+        public void AwaitingBackupSpace_Temp_Is_A_Dangling_Symlink_Goes_To_Review()
         {
             if (OperatingSystem.IsWindows())
             {
@@ -1119,19 +1120,43 @@ namespace HandBrake.Tests.Library.Attack
             job.TempOutputPath = temp;
             job.OutputSize = Converted.Length;
             job.Verification.Passed = true;
+            job.QueueTaskId = "stale";
 
             RecoveryService.Recover(journal, DateTime.UtcNow, s => { });
 
             Assert.True(File.Exists(temp), "precondition: .NET 10 Linux reports a dangling link as existing");
-            Assert.Equal(JobState.AwaitingBackupSpace, job.State);              // OBSERVED: not Review
+            Assert.Equal(JobState.Review, job.State);
+            Assert.Contains("symbolic link", job.StatusMessage, StringComparison.OrdinalIgnoreCase);
+            Assert.Null(job.QueueTaskId);
+            Assert.Equal(Path.Combine(lib.Root, "vanished.mkv"), new FileInfo(temp).LinkTarget);   // the link is untouched
+            Assert.False(File.Exists(Path.Combine(lib.Root, "_b", "M.mkv")));                     // nothing was moved or created
+        }
 
-            // The job is parked until space allows; the replace then stops at step 1 (the link's own length is not the output size).
-            ReplaceResult later = SafeReplacer.Replace(new ReplaceRequest
+        /// <summary>A temp that is a symlink to a REAL file (any OS that can create one) is not our verified output either: Review, link untouched, target untouched.</summary>
+        [Fact]
+        public void AwaitingBackupSpace_Temp_Is_A_Symlink_To_A_Real_File_Goes_To_Review()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string target = Write(Path.Combine(lib.Root, "elsewhere", "encode.mkv"), Converted);
+            string temp = Path.Combine(lib.Root, "M.mkv.hbpart");
+            if (!TryCreateSymlink(temp, target, false))
             {
-                SourcePath = job.SourcePath, SourceSize = 4, SourceLastWriteUtc = Stamp, TempOutputPath = temp,
-                ExpectedOutputSize = Converted.Length, FinalOutputPath = job.SourcePath, BackupPath = Path.Combine(lib.Root, "_b", "M.mkv"), RenameRetryDelayMs = 1,
-            });
-            Assert.Equal(ReplaceOutcome.Aborted, later.Outcome);
+                return;
+            }
+
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob job = Job(journal, Path.Combine(lib.Root, "M.mkv"), "M.mkv", 4, Stamp);
+            job.State = JobState.AwaitingBackupSpace;
+            job.TempOutputPath = temp;
+            job.OutputSize = Converted.Length;
+            job.Verification.Passed = true;
+
+            RecoveryService.Recover(journal, DateTime.UtcNow, s => { });
+
+            Assert.Equal(JobState.Review, job.State);
+            Assert.Contains("symbolic link", job.StatusMessage, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(target, new FileInfo(temp).LinkTarget);
+            Assert.Equal(Converted, File.ReadAllText(target));
             Assert.False(File.Exists(Path.Combine(lib.Root, "_b", "M.mkv")));
         }
 

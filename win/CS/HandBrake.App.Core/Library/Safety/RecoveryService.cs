@@ -22,8 +22,8 @@ namespace HandBrake.App.Core.Library.Safety
     ///  - Queued/Verifying/Discovered with an interrupted encode -> remove OUR temp file, clear QueueTaskId,
     ///    requeue (max 3 attempts) or Review.
     ///  - AwaitingBackupSpace -> nothing failed; KEEP the state, keep the verified temp, verification and attempt count,
-    ///    clear QueueTaskId, and only go to Review when the verified temp is gone. Never Queued: the queue handoff
-    ///    re-encodes a Queued job and would orphan the verified output (plan B9 step 4 / B7 step 0).
+    ///    clear QueueTaskId, and only go to Review when the verified temp is gone or is a symbolic link. Never Queued: the
+    ///    queue handoff re-encodes a Queued job and would orphan the verified output (plan B9 step 4 / B7 step 0).
     /// Only files ending in ".hbpart" at a journal-recorded temp path are ever deleted here.
     /// </summary>
     public static class RecoveryService
@@ -162,6 +162,28 @@ namespace HandBrake.App.Core.Library.Safety
             {
                 job.Transition(JobState.Review, "The verified output disappeared while waiting for backup space.", nowUtc);
                 log?.Invoke("Verified output of " + job.SourcePath + " disappeared while waiting for backup space; sent to review.");
+                return;
+            }
+
+            // FIX(wave-3 review): .NET 10 Linux reports File.Exists == true for a DANGLING symlink, and a link that resolves is
+            // not our verified output either (SafeReplacer refuses one at step 1). A symbolic link at the temp path is never
+            // the file the encoder produced: the job goes to Review and the link is left untouched.
+            string tempLinkTarget;
+            try
+            {
+                tempLinkTarget = new FileInfo(job.TempOutputPath).LinkTarget;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                job.Transition(JobState.Review, "The verified output could not be inspected while waiting for backup space (" + e.Message + ").", nowUtc);
+                log?.Invoke("Verified output of " + job.SourcePath + " could not be inspected; sent to review.");
+                return;
+            }
+
+            if (tempLinkTarget != null)
+            {
+                job.Transition(JobState.Review, "The verified output is a symbolic link, not the file the encoder produced; it was left untouched. Inspect it before retrying.", nowUtc);
+                log?.Invoke("Verified output of " + job.SourcePath + " is a symbolic link; sent to review.");
                 return;
             }
 
