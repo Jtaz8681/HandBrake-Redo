@@ -113,6 +113,37 @@ namespace HandBrake.App.Core.Library
             return c.Equals(p, StringComparison.OrdinalIgnoreCase) || c.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>
+        /// Cross-library check: a watched folder that overlaps another library's watched folder (equal, or nested either
+        /// way) makes both libraries discover the same file, and the second one then encodes the first one's output (each
+        /// journal only knows its own jobs). An exclude pattern is the supported way to give a sub-folder its own preset.
+        /// </summary>
+        /// <param name="definition">The library being saved.</param>
+        /// <param name="others">Every other library (the library's own previous copy is skipped by id).</param>
+        public static IReadOnlyList<string> ValidateAgainstOthers(LibraryDefinition definition, IEnumerable<LibraryDefinition> others)
+        {
+            List<string> errors = new List<string>();
+            if (definition == null || string.IsNullOrWhiteSpace(definition.RootPath))
+            {
+                return errors;
+            }
+
+            foreach (LibraryDefinition other in others ?? Enumerable.Empty<LibraryDefinition>())
+            {
+                if (other == null || other.Id == definition.Id || string.IsNullOrWhiteSpace(other.RootPath))
+                {
+                    continue;
+                }
+
+                if (IsInside(definition.RootPath, other.RootPath) || IsInside(other.RootPath, definition.RootPath))
+                {
+                    errors.Add("Watched folder overlaps library '" + other.Name + "' (" + other.RootPath + "): the same file would be converted twice. Exclude the sub-folder here or give it its own library without overlap.");
+                }
+            }
+
+            return errors;
+        }
+
         private static string Normalize(string path)
         {
             string full = Path.GetFullPath(path).Replace('\\', '/').TrimEnd('/');

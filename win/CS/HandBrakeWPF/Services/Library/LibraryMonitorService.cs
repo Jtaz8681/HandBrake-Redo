@@ -574,6 +574,23 @@ namespace HandBrakeWPF.Services.Library
                 return;
             }
 
+            // One source is never encoded twice at once. The queue is only checked at discovery: the user may have queued
+            // this file by hand since, or another library with an overlapping root may hold it.
+            if (this.QueueHas(t => string.Equals(t.ScannedSourcePath, next.SourcePath, StringComparison.OrdinalIgnoreCase)))
+            {
+                this.log.LogMessage("Library Monitor: " + next.SourcePath + " is already in the encode queue; leaving it to that job.");
+                return;
+            }
+
+            if (QueueHandoffRules.IsSourceActiveElsewhere(this.journals.Values, journal, next.SourcePath))
+            {
+                next.Transition(JobState.Skipped, "Handled by another library.", this.clock.UtcNow);
+                next.CompletedUtc = this.clock.UtcNow;
+                this.journalStore.Save(journal);
+                this.log.LogMessage("Library Monitor: " + next.SourcePath + " is handled by another library; skipped here.");
+                return;
+            }
+
             // Invariant 12: never start an encode whose original will not fit in the backup budget (no wasted encodes).
             BackupSpaceBudget queueBudget = this.CurrentBudget(next.SourceSize);
             if (!queueBudget.CanAccept)
@@ -1002,6 +1019,14 @@ namespace HandBrakeWPF.Services.Library
             if (errors.Count > 0)
             {
                 return errors;
+            }
+
+            // Cross-library guard: overlapping watched folders would convert the same file twice (the second library even
+            // encodes the first one's output, each journal only knows its own jobs).
+            IReadOnlyList<string> overlapErrors = LibraryDefinitionValidator.ValidateAgainstOthers(definition, this.Libraries);
+            if (overlapErrors.Count > 0)
+            {
+                return overlapErrors;
             }
 
             MonitorSettings settings = this.settingsStore.Load();

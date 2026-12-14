@@ -125,5 +125,60 @@ namespace HandBrake.Tests.Library
             string backup = Path.Combine(Path.GetTempPath(), "hbval", "backup");
             Assert.Empty(LibraryDefinitionValidator.ValidateDetailed(Valid(root, backup)).Warnings);
         }
+
+        // ---------------------------------------------------------------- cross-library overlap (wave 5 review finding 5)
+
+        private static LibraryDefinition Library(string name, string root)
+        {
+            LibraryDefinition library = Valid(root, Path.Combine(Path.GetTempPath(), "hbval", "backup-" + name));
+            library.Name = name;
+            return library;
+        }
+
+        [Fact]
+        public void Nested_Root_Of_Another_Library_Is_Rejected()
+        {
+            // Both libraries would discover the same file and the inner one would encode the outer one's output.
+            string root = Path.Combine(Path.GetTempPath(), "hboverlap", "lib");
+            LibraryDefinition outer = Library("Outer", root);
+            LibraryDefinition inner = Library("Inner", Path.Combine(root, "4K"));
+
+            Assert.Contains(LibraryDefinitionValidator.ValidateAgainstOthers(inner, new[] { outer }), e => e.Contains("overlaps library 'Outer'"));
+            Assert.Contains(LibraryDefinitionValidator.ValidateAgainstOthers(outer, new[] { inner }), e => e.Contains("overlaps library 'Inner'"));
+        }
+
+        [Fact]
+        public void Equal_Root_Of_Another_Library_Is_Rejected()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "hboverlap", "lib");
+            LibraryDefinition a = Library("A", root);
+            LibraryDefinition b = Library("B", root);
+
+            Assert.Single(LibraryDefinitionValidator.ValidateAgainstOthers(b, new[] { a }));
+        }
+
+        [Fact]
+        public void Disjoint_Or_Sibling_Roots_Are_Accepted()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "hboverlap", "lib");
+            LibraryDefinition a = Library("A", root);
+            LibraryDefinition sibling = Library("Sibling", root + "rary");   // shares a prefix, not a segment
+
+            Assert.Empty(LibraryDefinitionValidator.ValidateAgainstOthers(sibling, new[] { a }));
+            Assert.Empty(LibraryDefinitionValidator.ValidateAgainstOthers(Library("B", Path.Combine(Path.GetTempPath(), "hboverlap", "other")), new[] { a }));
+        }
+
+        [Fact]
+        public void The_Library_Itself_And_Empty_Lists_Are_Accepted()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "hboverlap", "lib");
+            LibraryDefinition a = Library("A", root);
+
+            // Saving an existing library: its own previous copy is skipped by id.
+            LibraryDefinition edited = new LibraryDefinition { Id = a.Id, Name = "A", RootPath = root, BackupRootPath = a.BackupRootPath, PresetName = a.PresetName };
+            Assert.Empty(LibraryDefinitionValidator.ValidateAgainstOthers(edited, new[] { a }));
+            Assert.Empty(LibraryDefinitionValidator.ValidateAgainstOthers(a, null));
+            Assert.Empty(LibraryDefinitionValidator.ValidateAgainstOthers(null, new[] { a }));
+        }
     }
 }

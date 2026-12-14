@@ -1,5 +1,6 @@
 namespace HandBrake.App.Core.Library
 {
+    using System;
     using System.Collections.Generic;
 
     using System.Linq;
@@ -34,6 +35,24 @@ namespace HandBrake.App.Core.Library
         public static int CountInFlight(LibraryJournal journal)
         {
             return journal?.Jobs.Count(HoldsQueueSlot) ?? 0;
+        }
+
+        /// <summary>
+        /// True when a library OTHER than <paramref name="self"/> has an active job (discovered, queued, verifying,
+        /// replacing or waiting for backup space) for the same source file (case-insensitive path). One source is never
+        /// encoded by two libraries at once: the second encode is wasted, the replacer aborts it, and with a
+        /// same-extension preset library B would encode library A's output.
+        /// </summary>
+        public static bool IsSourceActiveElsewhere(IEnumerable<LibraryJournal> journals, LibraryJournal self, string sourcePath)
+        {
+            if (string.IsNullOrEmpty(sourcePath))
+            {
+                return false;
+            }
+
+            return (journals ?? Enumerable.Empty<LibraryJournal>()).Any(j =>
+                !ReferenceEquals(j, self)
+                && j.Jobs.Any(x => JournalIndex.IsActive(x.State) && string.Equals(x.SourcePath, sourcePath, StringComparison.OrdinalIgnoreCase)));
         }
     }
 }

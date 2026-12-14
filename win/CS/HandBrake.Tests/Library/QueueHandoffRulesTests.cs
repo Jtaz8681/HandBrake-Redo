@@ -75,5 +75,56 @@ namespace HandBrake.Tests.Library
             Assert.False(QueueHandoffRules.HoldsQueueSlot(null));
             Assert.Equal(0, QueueHandoffRules.CountInFlight(null));
         }
+
+        // ---------------------------------------------------------------- one source, one encode (wave 5 review finding 5)
+
+        [Fact]
+        public void Source_Active_In_Another_Library_Is_Detected()
+        {
+            LibraryJournal a = new LibraryJournal(Guid.NewGuid());
+            LibraryJournal b = new LibraryJournal(Guid.NewGuid());
+            Job(b, "M.mkv", JobState.Discovered, null);
+
+            Assert.True(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\M.mkv"));
+        }
+
+        [Fact]
+        public void Own_Job_Is_Not_Another_Library()
+        {
+            LibraryJournal a = new LibraryJournal(Guid.NewGuid());
+            Job(a, "M.mkv", JobState.Queued, "task-1");
+
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a }, a, @"Z:\L\M.mkv"));
+        }
+
+        [Fact]
+        public void Terminal_Job_In_Another_Library_Does_Not_Block()
+        {
+            LibraryJournal a = new LibraryJournal(Guid.NewGuid());
+            LibraryJournal b = new LibraryJournal(Guid.NewGuid());
+            Job(b, "A.mkv", JobState.Completed, "t1");
+            Job(b, "B.mkv", JobState.Failed, null);
+            Job(b, "C.mkv", JobState.Skipped, null);
+            Job(b, "D.mkv", JobState.Review, "t2");
+
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\A.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\B.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\C.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\D.mkv"));
+        }
+
+        [Fact]
+        public void Source_Match_Is_Case_Insensitive_And_Path_Exact()
+        {
+            LibraryJournal a = new LibraryJournal(Guid.NewGuid());
+            LibraryJournal b = new LibraryJournal(Guid.NewGuid());
+            Job(b, "M.mkv", JobState.Verifying, "t1");
+
+            Assert.True(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"z:\l\m.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\M2.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, @"Z:\L\Sub\M.mkv"));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(new[] { a, b }, a, null));
+            Assert.False(QueueHandoffRules.IsSourceActiveElsewhere(null, a, @"Z:\L\M.mkv"));
+        }
     }
 }
