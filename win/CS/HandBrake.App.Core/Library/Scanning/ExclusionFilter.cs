@@ -8,6 +8,9 @@ namespace HandBrake.App.Core.Library.Scanning
 
     public static class ExclusionFilter
     {
+        /// <summary>Upper bound for one glob evaluation: a pathological user pattern must never stall a scan.</summary>
+        private static readonly TimeSpan MatchTimeout = TimeSpan.FromMilliseconds(250);
+
         /// <summary>
         /// A file is excluded when any pattern matches its file name, its path relative to the root
         /// ('/' separated), or the name of any parent folder between root and file.
@@ -59,7 +62,15 @@ namespace HandBrake.App.Core.Library.Scanning
             }
 
             string regex = "^" + Regex.Escape(pattern).Replace(@"\*", ".*").Replace(@"\?", ".") + "$";
-            return Regex.IsMatch(value, regex, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            try
+            {
+                return Regex.IsMatch(value, regex, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout);
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                // A pattern that cannot be evaluated in time is treated as not excluding anything (never as a hang).
+                return false;
+            }
         }
     }
 }

@@ -2,6 +2,7 @@ namespace HandBrake.Tests.Library
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.IO;
     using System.Linq;
 
@@ -44,6 +45,21 @@ namespace HandBrake.Tests.Library
         }
 
         [Fact]
+        public void Depth_Two_Includes_Exactly_Two_Levels()
+        {
+            using TempLibrary lib = new TempLibrary();
+            lib.Touch("root.mkv");
+            lib.Touch("l1/one.mkv");
+            lib.Touch("l1/l2/two.mkv");
+            lib.Touch("l1/l2/l3/three.mkv");
+            LibraryDefinition def = Definition(2);
+            def.RootPath = lib.Root;
+            Assert.Equal(
+                new[] { "l1/l2/two.mkv", "l1/one.mkv", "root.mkv" },
+                LibraryScanner.Enumerate(def).Select(f => f.RelativePath).ToArray());
+        }
+
+        [Fact]
         public void Depth_Unlimited_Descends_Fully()
         {
             using TempLibrary lib = new TempLibrary();
@@ -77,6 +93,29 @@ namespace HandBrake.Tests.Library
             LibraryDefinition def = Definition(-1, "Extras", "*.sample.*", "Season 01/Ep.mkv");
             def.RootPath = lib.Root;
             Assert.Equal(new[] { "Movie.mkv" }, LibraryScanner.Enumerate(def).Select(f => f.RelativePath).ToArray());
+        }
+
+        [Theory]
+        [InlineData("b/c", false)]      // a folder pattern is a single folder name, never a partial path
+        [InlineData("*/b/c/*", true)]   // to match a sub-path, the user has to supply a glob
+        public void MultiSegment_Partial_Path_Needs_A_Glob(string pattern, bool excluded)
+        {
+            Assert.Equal(excluded, ExclusionFilter.IsExcluded(Definition(-1, pattern), "a/b/c/d.mkv"));
+        }
+
+        [Theory]
+        [InlineData("****************************************")]                      // 40 consecutive '*': matches outright
+        [InlineData("****************************************z")]                   // 40 consecutive '*' with a trailing absent literal
+        [InlineData("*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*z")]  // repeated '*a' + absent literal: backtracks exponentially without the timeout
+        public void Pathological_Glob_Pattern_Does_Not_Hang(string pattern)
+        {
+            // Every pattern is evaluated per file and per parent folder on every scan, so a user glob must never
+            // stall the monitor: each row has to return well inside 5 s (a timeout counts as not excluded).
+            string name = new string('a', 296) + ".mkv";   // 300 characters
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            ExclusionFilter.IsExcluded(Definition(-1, pattern), name);
+            stopwatch.Stop();
+            Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(5), $"IsExcluded took {stopwatch.ElapsedMilliseconds} ms");
         }
 
         [Fact]

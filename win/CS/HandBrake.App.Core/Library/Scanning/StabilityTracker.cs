@@ -92,7 +92,13 @@ namespace HandBrake.App.Core.Library.Scanning
 
         public static void Save(string path, IDictionary<string, FileSnapshot> snapshot)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            // A bare file name has no parent directory and CreateDirectory("") would throw ArgumentException.
+            string directory = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
             AtomicFile.WriteAllText(path, JsonSerializer.Serialize(snapshot, JsonOptions));
         }
     }

@@ -34,7 +34,8 @@ namespace HandBrake.App.Core.Library.Model
         /// <summary>
         /// Glob patterns (case-insensitive). A file is excluded when a pattern matches its file name, its path
         /// relative to RootPath, or the name of any parent folder up to RootPath (so "Extras" skips everything
-        /// inside any folder named Extras).
+        /// inside any folder named Extras). Folder patterns are single folder names; to match a sub-path use a glob
+        /// such as */Season 01/Extras/*.
         /// </summary>
         public List<string> ExcludePatterns { get; set; } = new List<string>();
 

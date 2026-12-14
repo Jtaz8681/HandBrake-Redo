@@ -16,6 +16,14 @@ namespace HandBrake.App.Core.Library.Scanning
         public static IReadOnlyList<ScannedFile> Enumerate(LibraryDefinition definition, Action<string> onAccessError = null)
         {
             List<ScannedFile> results = new List<ScannedFile>();
+
+            // An unvalidated definition must never throw: report the empty root exactly like an inaccessible one.
+            if (string.IsNullOrWhiteSpace(definition.RootPath))
+            {
+                onAccessError?.Invoke(definition.RootPath ?? string.Empty);
+                return results;
+            }
+
             HashSet<string> extensions = new HashSet<string>(
                 (definition.VideoExtensions ?? new List<string>()).Select(e => (e ?? string.Empty).TrimStart('.').ToLowerInvariant()),
                 StringComparer.OrdinalIgnoreCase);
@@ -29,20 +37,19 @@ namespace HandBrake.App.Core.Library.Scanning
         private static void Walk(string directory, string root, int depth, int maxDepth, long minimumSizeMb, HashSet<string> extensions,
             LibraryDefinition definition, List<ScannedFile> results, Action<string> onAccessError)
         {
-            IEnumerable<string> files;
+            // EnumerateFiles is lazy: an I/O error can surface at any MoveNext (a NAS dropping mid-listing), not
+            // only on the first call, so the loop itself has to be inside the try. Files already collected are kept.
             try
             {
-                files = Directory.EnumerateFiles(directory);
+                foreach (string file in Directory.EnumerateFiles(directory))
+                {
+                    TryAdd(file, root, minimumSizeMb, extensions, definition, results);
+                }
             }
             catch (Exception e) when (IsIoError(e))
             {
                 onAccessError?.Invoke(directory);
                 return;
-            }
-
-            foreach (string file in files)
-            {
-                TryAdd(file, root, minimumSizeMb, extensions, definition, results);
             }
 
             if (maxDepth >= 0 && depth >= maxDepth)
@@ -50,33 +57,31 @@ namespace HandBrake.App.Core.Library.Scanning
                 return;
             }
 
-            IEnumerable<string> subdirectories;
+            // Same as above for the directory listing: the enumeration itself is where the error is raised.
             try
             {
-                subdirectories = Directory.EnumerateDirectories(directory);
+                foreach (string sub in Directory.EnumerateDirectories(directory))
+                {
+                    try
+                    {
+                        // Skip junctions/symlinks so a link back up the tree cannot loop or escape the library.
+                        if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0)
+                        {
+                            continue;
+                        }
+                    }
+                    catch (Exception e) when (IsIoError(e))
+                    {
+                        continue;
+                    }
+
+                    Walk(sub, root, depth + 1, maxDepth, minimumSizeMb, extensions, definition, results, onAccessError);
+                }
             }
             catch (Exception e) when (IsIoError(e))
             {
                 onAccessError?.Invoke(directory);
                 return;
-            }
-
-            foreach (string sub in subdirectories)
-            {
-                try
-                {
-                    // Skip junctions/symlinks so a link back up the tree cannot loop or escape the library.
-                    if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0)
-                    {
-                        continue;
-                    }
-                }
-                catch (Exception e) when (IsIoError(e))
-                {
-                    continue;
-                }
-
-                Walk(sub, root, depth + 1, maxDepth, minimumSizeMb, extensions, definition, results, onAccessError);
             }
         }
 
