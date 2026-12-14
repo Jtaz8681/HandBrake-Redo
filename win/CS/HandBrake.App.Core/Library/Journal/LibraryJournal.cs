@@ -5,6 +5,8 @@ namespace HandBrake.App.Core.Library.Journal
     using System.IO;
     using System.Linq;
 
+    using HandBrake.App.Core.Library.Safety;
+
     public sealed class LibraryJournal
     {
         public LibraryJournal()
@@ -80,7 +82,14 @@ namespace HandBrake.App.Core.Library.Journal
         /// FIX(review): a file that IS the monitor's own output (size + mtime of a Completed job's final file) is always
         /// processed: re-evaluating it with DecisionEngine risks re-encoding our own encodes generation after generation.
         /// FIX(wave-2 review): when the job has no recorded OutputLastWriteUtc (recovery could not stat the file, older
-        /// journal), the output's CURRENT mtime is used, so our own output is recognised instead of re-encoded.
+        /// journal), the output's CURRENT mtime is used, so our own output is recognised instead of re-encoded. That
+        /// comparison is the live stat of the file against the scanner's stat of the same file, so it always matches:
+        /// without a recorded OutputLastWriteUtc only the path and the size identify the output (any same-size file at the
+        /// final path counts as ours, see <see cref="OutputLastWriteUtcOf"/>).
+        /// FIX(wave-3 review): when <see cref="LibraryJob.OutputFingerprint"/> is recorded and the live file can be read,
+        /// the content fingerprint (<see cref="ReplaceRequest.DefaultSourceFingerprint"/>) is compared as well, which makes
+        /// the output rule an identity check again in that case. A journal path that cannot be normalised never matches
+        /// and never throws out of the scan.
         /// </summary>
         public static bool IsProcessed(LibraryJournal journal, ScannedFile file, string presetName = null)
         {
@@ -89,7 +98,8 @@ namespace HandBrake.App.Core.Library.Journal
                 && j.OutputSize > 0
                 && j.OutputSize == file.Size
                 && SamePath(j.FinalOutputPath, file.Path)
-                && OutputLastWriteUtcOf(j) == file.LastWriteUtc);
+                && OutputLastWriteUtcOf(j) == file.LastWriteUtc
+                && OutputFingerprintMatches(j, file));
             if (ourOutput)
             {
                 return true;
@@ -126,6 +136,33 @@ namespace HandBrake.App.Core.Library.Journal
             }
         }
 
+        /// <summary>
+        /// FIX(wave-3 review): true when the recorded output fingerprint matches the live file's content. Without a recorded
+        /// fingerprint (older journal, nothing verified) there is nothing to compare and the size/mtime/path identity stands
+        /// on its own; when the file cannot be read for fingerprinting the same applies, so a locked or vanished output is
+        /// never handed to the DecisionEngine again because of a read error.
+        /// </summary>
+        private static bool OutputFingerprintMatches(LibraryJob job, ScannedFile file)
+        {
+            if (string.IsNullOrEmpty(job.OutputFingerprint))
+            {
+                return true;
+            }
+
+            try
+            {
+                return string.Equals(ReplaceRequest.DefaultSourceFingerprint(file.Path), job.OutputFingerprint, StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// FIX(wave-3 review): a journal string that cannot be normalised (NUL character, malformed or too long path from a
+        /// hand-edited file) is simply no match. PathTooLongException is an IOException; it must not throw out of the scan.
+        /// </summary>
         private static bool SamePath(string a, string b)
         {
             if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b))
@@ -133,7 +170,14 @@ namespace HandBrake.App.Core.Library.Journal
                 return false;
             }
 
-            return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+            try
+            {
+                return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception e) when (e is ArgumentException || e is IOException)
+            {
+                return false;
+            }
         }
     }
 }

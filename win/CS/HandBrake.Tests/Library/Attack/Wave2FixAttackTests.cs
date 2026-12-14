@@ -741,21 +741,82 @@ namespace HandBrake.Tests.Library.Attack
         }
 
         /// <summary>
-        /// OBSERVED (minor): a journal string containing a NUL character (hand-edited, or \u0000 in JSON) reaches Path.GetFullPath
-        /// through SamePath, which throws ArgumentException out of IsProcessed, i.e. out of the scan. Every other path helper in
-        /// the fix (OutputLastWriteUtcOf, the meter) catches it; SamePath does not.
+        /// Wave 3 fix (was OBSERVED): a journal string containing a NUL character (hand-edited, or \u0000 in JSON) reached
+        /// Path.GetFullPath through SamePath, which threw ArgumentException out of IsProcessed, i.e. out of the scan. SamePath
+        /// now returns false for a path that cannot be normalised: the entry simply does not match, nothing throws.
         /// </summary>
-        [Fact]
-        public void IsProcessed_With_A_Nul_Character_In_FinalOutputPath_Throws_Out_Of_The_Scan_Observed()
+        [Theory]
+        [InlineData("/lib/\0.mkv", "/lib/M.mkv")]     // the journal's final output path
+        [InlineData("\0", "/lib/M.mkv")]              // nothing but the NUL
+        [InlineData("/lib/M.mkv", "/lib/\0.mkv")]     // the scanned path (hand-built ScannedFile)
+        public void IsProcessed_With_A_Nul_Character_In_FinalOutputPath_Is_Not_Processed_And_Does_Not_Throw(string finalPath, string scannedPath)
         {
             LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
             LibraryJob done = Job(journal, "/lib/orig-M.mkv", "orig-M.mkv", 5, Stamp);
             done.State = JobState.Completed;
-            done.FinalOutputPath = "/lib/\0.mkv";                                 // System.Text.Json happily deserialises "\u0000"
+            done.FinalOutputPath = finalPath;
             done.OutputSize = 7;
             done.OutputLastWriteUtc = Stamp;
 
-            Assert.Throws<ArgumentException>(() => JournalIndex.IsProcessed(journal, new ScannedFile("/lib/M.mkv", "M.mkv", 7, Stamp)));
+            bool processed = true;
+            Exception thrown = Record.Exception(() => processed = JournalIndex.IsProcessed(journal, new ScannedFile(scannedPath, "M.mkv", 7, Stamp)));
+
+            Assert.Null(thrown);
+            Assert.False(processed);                                             // a path that cannot be normalised never matches
+        }
+
+        // ------------------------------------------------------------------ 4b. OutputFingerprint identity
+
+        /// <summary>
+        /// Wave 3: OutputFingerprint makes the output rule an identity check again. Without a recorded OutputLastWriteUtc the
+        /// live mtime of the file is compared with the scanner's stat of the same file (always equal), so only path + size
+        /// identified our output (see the Documented_Limit above). With the fingerprint recorded, a same-size tampered file at
+        /// the final path is no longer taken for ours.
+        /// </summary>
+        [Fact]
+        public void IsProcessed_With_A_Recorded_OutputFingerprint_A_Same_Size_Tampered_Output_Is_Not_Our_Output()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string output = Write(Path.Combine(lib.Root, "M.mkv"), "converted", Stamp.AddDays(1));
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob done = Job(journal, Path.Combine(lib.Root, "orig-M.mkv"), "orig-M.mkv", 5, Stamp);
+            done.State = JobState.Completed;
+            done.FinalOutputPath = output;
+            done.OutputSize = "converted".Length;
+            done.OutputFingerprint = ReplaceRequest.DefaultSourceFingerprint(output);   // recorded after verification
+            done.OutputLastWriteUtc = null;
+
+            Assert.True(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", "converted".Length, File.GetLastWriteTimeUtc(output))));   // ours
+            done.OutputFingerprint = done.OutputFingerprint.ToUpperInvariant();
+            Assert.True(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", "converted".Length, File.GetLastWriteTimeUtc(output))));   // hex case is not identity
+
+            const string tampered = "tampered!";                                // same length, other content
+            Assert.Equal("converted".Length, tampered.Length);
+            Write(output, tampered, Stamp.AddDays(50));
+            Assert.False(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", tampered.Length, Stamp.AddDays(50))));   // not ours any more
+        }
+
+        /// <summary>The fingerprint also closes the coarse-mtime hole: same size, same reported mtime as recorded, other content.</summary>
+        [Fact]
+        public void IsProcessed_Output_Fingerprint_Guards_A_Recorded_OutputLastWriteUtc_And_Falls_Back_When_The_File_Cannot_Be_Read()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string output = Write(Path.Combine(lib.Root, "M.mkv"), "converted", Stamp.AddDays(1));
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob done = Job(journal, Path.Combine(lib.Root, "orig-M.mkv"), "orig-M.mkv", 5, Stamp);
+            done.State = JobState.Completed;
+            done.FinalOutputPath = output;
+            done.OutputSize = "converted".Length;
+            done.OutputLastWriteUtc = Stamp.AddDays(1);
+            done.OutputFingerprint = ReplaceRequest.DefaultSourceFingerprint(output);
+
+            Assert.True(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", "converted".Length, Stamp.AddDays(1))));
+
+            Write(output, "tampered!", Stamp.AddDays(1));                        // same size, same reported mtime (FAT / restored stamp)
+            Assert.False(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", "converted".Length, Stamp.AddDays(1))));
+
+            File.Delete(output);                                                // nothing to fingerprint: the recorded identity stands on its own
+            Assert.True(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", "converted".Length, Stamp.AddDays(1))));
         }
 
         // ------------------------------------------------------------------ 5. BackupSpaceBudget boundaries
