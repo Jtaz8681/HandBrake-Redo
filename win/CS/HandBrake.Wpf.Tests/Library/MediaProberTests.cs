@@ -20,6 +20,12 @@ namespace HandBrake.Wpf.Tests.Library
 
             public bool Cancelled { get; private set; }
 
+            /// <summary>The isBackground flag of the last Scan call (null when Scan was never called).</summary>
+            public bool? LastIsBackground { get; private set; }
+
+            /// <summary>False to answer like a cancelled/stopped LibScan background scan: (false, null).</summary>
+            public bool ReplyOk { get; set; } = true;
+
             public event EventHandler ScanStarted;
             public event ScanCompletedStatus ScanCompleted;
             public event ScanProgressStatus ScanStatusChanged;
@@ -27,6 +33,12 @@ namespace HandBrake.Wpf.Tests.Library
 
             public void Scan(List<string> sourcePath, int title, Action<bool, Source> postAction)
             {
+                this.Scan(sourcePath, title, postAction, false);
+            }
+
+            public void Scan(List<string> sourcePath, int title, Action<bool, Source> postAction, bool isBackground)
+            {
+                this.LastIsBackground = isBackground;
                 if (this.ReplyWith == null)
                 {
                     return; // never answers: used for the timeout test
@@ -34,7 +46,7 @@ namespace HandBrake.Wpf.Tests.Library
 
                 Source source = new Source();
                 this.ReplyWith(true, source);
-                postAction(true, source);
+                postAction(this.ReplyOk, this.ReplyOk ? source : null);
             }
 
             public void Cancel() => this.Cancelled = true;
@@ -84,6 +96,7 @@ namespace HandBrake.Wpf.Tests.Library
             ProbedMedia media = null;
             scan.Scan(new List<string> { @"Z:\L\M.mkv" }, 0, (ok, source) => media = prober.Map(ok, source));
             Assert.Null(media);
+            Assert.False(scan.LastIsBackground); // the 3-argument overload stays a user (GUI) scan
         }
 
         [Fact]
@@ -94,6 +107,36 @@ namespace HandBrake.Wpf.Tests.Library
             ProbedMedia media = prober.Probe(@"Z:\L\M.mkv", TimeSpan.FromSeconds(1));
             Assert.Null(media);
             Assert.True(scan.Cancelled);
+        }
+
+        /// <summary>
+        /// A probe must never be visible in the GUI: it runs as a background scan (no overlay, no status labels, no
+        /// activity-log reset, the open source's preview instance untouched).
+        /// </summary>
+        [Fact]
+        public void Probes_Run_As_Background_Scans()
+        {
+            FakeScan scan = new FakeScan();
+            scan.ReplyWith = (ok, source) => { source.Titles.Add(Title("hevc", 5400)); };
+            MediaProber prober = new MediaProber(scan, new NullLog());
+
+            prober.Probe(@"Z:\L\M.mkv", TimeSpan.FromSeconds(10));
+            Assert.True(scan.LastIsBackground);
+
+            prober.ProbeTitle(@"Z:\L\M.mkv", TimeSpan.FromSeconds(10));
+            Assert.True(scan.LastIsBackground);
+        }
+
+        /// <summary>LibScan completes a cancelled/stopped background scan with (false, null): the probe answers "unknown".</summary>
+        [Fact]
+        public void Cancelled_Background_Scan_Is_Unknown()
+        {
+            FakeScan scan = new FakeScan { ReplyOk = false };
+            scan.ReplyWith = (ok, source) => { source.Titles.Add(Title("hevc", 5400)); };
+            MediaProber prober = new MediaProber(scan, new NullLog());
+
+            Assert.Null(prober.Probe(@"Z:\L\M.mkv", TimeSpan.FromSeconds(10)));
+            Assert.True(scan.LastIsBackground);
         }
     }
 }

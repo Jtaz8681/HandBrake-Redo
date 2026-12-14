@@ -17,6 +17,7 @@ namespace HandBrakeWPF.Services.Scan
     using System.Drawing.Imaging;
     using System.IO;
     using System.Linq;
+    using System.Threading;
     using System.Windows.Media.Imaging;
 
     using HandBrake.Interop.Interop;
@@ -53,6 +54,17 @@ namespace HandBrakeWPF.Services.Scan
         private Action<bool, Source> postScanOperation;
         private bool isCancelled = false;
 
+        /// <summary>
+        /// Background scan state (a Library Monitor probe). While it runs, <see cref="instance"/> is the probe's own
+        /// short-lived instance and <see cref="userInstance"/> parks the GUI's preview context (the open source), which is
+        /// put back when the probe ends. Nothing a background scan does is visible to the GUI.
+        /// </summary>
+        private volatile bool isBackgroundScan;
+
+        private IScanInstance backgroundInstance;
+
+        private IScanInstance userInstance;
+
         public LibScan(ILog logService, IUserSettingService userSettingService, ILogInstanceManager logInstanceManager)
         {
             this.log = logService;
@@ -84,34 +96,84 @@ namespace HandBrakeWPF.Services.Scan
         /// </param>
         public void Scan(List<string> sourcePaths, int title, Action<bool, Source> postAction)
         {
+            this.Scan(sourcePaths, title, postAction, false);
+        }
+
+        /// <summary>
+        /// Scan a Source Path, optionally as a background scan (a Library Monitor probe).
+        /// Title 0: scan all
+        /// A background scan raises no ScanStarted/ScanStatusChanged/ScanCompleted, does not reset the application log and
+        /// uses its own short-lived scan instance so the GUI's preview instance (the open source) is untouched. Its
+        /// postAction is ALWAYS invoked exactly once: (false, null) on cancel/stop/failure.
+        /// </summary>
+        /// <param name="sourcePaths">
+        /// Paths to the file to scan
+        /// </param>
+        /// <param name="title">
+        /// int title number. 0 for scan all
+        /// </param>
+        /// <param name="postAction">
+        /// The post Action.
+        /// </param>
+        /// <param name="isBackground">
+        /// True for a background scan that must stay invisible to the GUI.
+        /// </param>
+        public void Scan(List<string> sourcePaths, int title, Action<bool, Source> postAction, bool isBackground)
+        {
             if (this.IsScanning)
             {
-                return;
+                if (this.isBackgroundScan && !isBackground)
+                {
+                    // The user's own scan preempts a background probe: the probe's callback completes with (false, null)
+                    // through Stop and the GUI's preview instance is put back, then the user's scan proceeds instead of
+                    // being silently dropped.
+                    this.Cancel();
+                }
+                else
+                {
+                    return;
+                }
             }
 
-            // Try to cleanup any previous scan instances.
-            if (this.instance != null)
+            int verbosity = this.userSettingService.GetUserSetting<int>(UserSettingConstants.Verbosity);
+
+            if (isBackground)
             {
-                try
+                // Park the GUI's preview context instead of disposing it; the probe runs on its own instance.
+                this.userInstance = this.instance;
+                this.backgroundInstance = HandBrakeInstanceManager.GetScanInstance(verbosity, background: true);
+                this.isBackgroundScan = true;
+                this.instance = this.backgroundInstance;
+            }
+            else
+            {
+                // Try to cleanup any previous scan instances.
+                if (this.instance != null)
                 {
-                    this.instance.Dispose();
+                    try
+                    {
+                        this.instance.Dispose();
+                    }
+                    catch (Exception)
+                    {
+                        // Do Nothing
+                    }
                 }
-                catch (Exception)
-                {
-                    // Do Nothing
-                }
+
+                this.instance = HandBrakeInstanceManager.GetScanInstance(verbosity);
             }
 
             this.isCancelled = false;
 
-            // Reset the log
-            this.logInstanceManager.ResetApplicationLog();
+            // Reset the log (never for a background probe: the user's activity log must not be wiped by the monitor)
+            if (!isBackground)
+            {
+                this.logInstanceManager.ResetApplicationLog();
+            }
 
             // Handle the post scan operation.
             this.postScanOperation = postAction;
 
-            // Create a new HandBrake Instance.
-            this.instance = HandBrakeInstanceManager.GetScanInstance(this.userSettingService.GetUserSetting<int>(UserSettingConstants.Verbosity));
             this.instance.ScanProgress += this.InstanceScanProgress;
             this.instance.ScanCompleted += this.InstanceScanCompleted;
 
@@ -125,9 +187,10 @@ namespace HandBrakeWPF.Services.Scan
         /// </summary>
         public void Stop()
         {
+            bool background = this.isBackgroundScan;
             try
             {
-                this.ServiceLogMessage("Manually Stopping Scan ...");
+                this.ServiceLogMessage(background ? "Stopping Background Scan ..." : "Manually Stopping Scan ...");
                 this.IsScanning = false;
               
                 var handBrakeInstance = this.instance;
@@ -146,9 +209,61 @@ namespace HandBrakeWPF.Services.Scan
             }
             finally
             {
-                this.ScanCompleted?.Invoke(this, new ScanCompletedEventArgs(this.isCancelled, null, null, null));
-                this.instance = null;
-                this.ServiceLogMessage("Scan Stopped ...");
+                if (background)
+                {
+                    // A background probe is invisible to the GUI: no ScanCompleted, the GUI's preview instance comes back and
+                    // the probe's callback completes exactly once, with (false, null).
+                    Action<bool, Source> callback = Interlocked.Exchange(ref this.postScanOperation, null);
+                    this.RetireBackgroundInstance();
+                    try
+                    {
+                        callback?.Invoke(false, null);
+                    }
+                    catch (Exception exc)
+                    {
+                        this.ServiceLogMessage("Background scan callback failed: " + exc);
+                    }
+
+                    this.ServiceLogMessage("Background Scan Stopped ...");
+                }
+                else
+                {
+                    this.ScanCompleted?.Invoke(this, new ScanCompletedEventArgs(this.isCancelled, null, null, null));
+                    this.instance = null;
+                    this.ServiceLogMessage("Scan Stopped ...");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Ends a background scan: the probe's instance is disposed and the GUI's preview instance (parked in
+        /// <see cref="userInstance"/>) is put back. No-op for a user scan.
+        /// </summary>
+        private void RetireBackgroundInstance()
+        {
+            if (!this.isBackgroundScan)
+            {
+                return;
+            }
+
+            IScanInstance probe = this.backgroundInstance;
+            this.backgroundInstance = null;
+
+            // Put the GUI's instance back FIRST so a preview requested at this moment never sees the probe's instance.
+            this.instance = this.userInstance;
+            this.userInstance = null;
+            this.isBackgroundScan = false;
+
+            if (probe != null)
+            {
+                try
+                {
+                    probe.Dispose();
+                }
+                catch (Exception exc)
+                {
+                    this.ServiceLogMessage("Unable to Dispose of the background scan instance: " + exc);
+                }
             }
         }
 
@@ -176,7 +291,8 @@ namespace HandBrakeWPF.Services.Scan
         /// </returns>
         public BitmapImage GetPreview(EncodeTask job, int preview, bool showCropBoundaries)
         {
-            if (this.instance == null)
+            IScanInstance previewInstance = this.PreviewInstance;
+            if (previewInstance == null)
             {
                 return null;
             }
@@ -199,7 +315,7 @@ namespace HandBrakeWPF.Services.Scan
                 }
 
 
-                RawPreviewData bitmapData = this.instance.GetPreview(jobDict, preview);
+                RawPreviewData bitmapData = previewInstance.GetPreview(jobDict, preview);
                 if (bitmapData != null)
                 {
                     Bitmap image = BitmapUtilities.ConvertByteArrayToBitmap(bitmapData);
@@ -219,9 +335,21 @@ namespace HandBrakeWPF.Services.Scan
             return bitmapImage;
         }
 
+        /// <summary>
+        /// The instance previews and cover art are rendered with: the open source's, never a background probe's.
+        /// During a background scan the GUI's instance is parked in <see cref="userInstance"/>.
+        /// </summary>
+        private IScanInstance PreviewInstance => this.isBackgroundScan ? this.userInstance : this.instance;
+
         public BitmapImage GetCoverArt(CoverArt artwork, int title)
         {
-            RawCoverArtData rawImageData = this.instance.GetCoverArt(title, artwork.ID);
+            IScanInstance previewInstance = this.PreviewInstance;
+            if (previewInstance == null)
+            {
+                return null;
+            }
+
+            RawCoverArtData rawImageData = previewInstance.GetCoverArt(title, artwork.ID);
             if (rawImageData != null)
             {
                 try
@@ -297,10 +425,18 @@ namespace HandBrakeWPF.Services.Scan
 
                 bool keepDuplicateTitles = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.KeepDuplicateTitles);
 
-                this.ServiceLogMessage("Starting Scan ...");
+                // A background probe is invisible: no log line, no ScanStarted (which raises the GUI's full-window overlay).
+                if (!this.isBackgroundScan)
+                {
+                    this.ServiceLogMessage("Starting Scan ...");
+                }
+
                 this.instance.StartScan(sourcePaths, previewCount, minDuration, maxDuration, title != 0 ? title : 0, excludedExtensions, hwDecode, keepDuplicateTitles);
 
-                this.ScanStarted?.Invoke(this, System.EventArgs.Empty);
+                if (!this.isBackgroundScan)
+                {
+                    this.ScanStarted?.Invoke(this, System.EventArgs.Empty);
+                }
             }
             catch (Exception exc)
             {
@@ -320,35 +456,53 @@ namespace HandBrakeWPF.Services.Scan
         /// </param>
         private void InstanceScanCompleted(object sender, System.EventArgs e)
         {
+            bool background = this.isBackgroundScan;
+
+            // Take the callback atomically: Stop() (cancel, timeout, a preempting user scan) takes it the same way, so a
+            // background probe's callback runs exactly once whichever side gets there first.
+            Action<bool, Source> postAction = Interlocked.Exchange(ref this.postScanOperation, null);
+
             try
             {
                 bool cancelled = this.isCancelled;
                 this.isCancelled = false;
 
-                // Process into internal structures.
+                // Process into internal structures. A background scan reads ITS instance: a concurrent Stop may already
+                // have put the GUI's instance back into this.instance.
+                IScanInstance completed = background ? this.backgroundInstance : this.instance;
                 Source sourceData = null;
-                if (this.instance?.Titles != null)
+                if (completed?.Titles != null)
                 {
-                    sourceData = new Source(this.ConvertTitles(this.instance.Titles));
+                    sourceData = new Source(this.ConvertTitles(completed.Titles));
                 }
 
                 this.IsScanning = false;
 
-                if (this.postScanOperation != null)
+                if (postAction != null)
                 {
                     try
                     {
-                        this.postScanOperation(true, sourceData);
+                        if (background)
+                        {
+                            // The probe's caller relies on this contract: false (and no source) when the scan was cancelled.
+                            postAction(!cancelled, cancelled ? null : sourceData);
+                        }
+                        else
+                        {
+                            postAction(true, sourceData);
+                        }
                     }
                     catch (Exception exc)
                     {
                         Debug.WriteLine(exc);
                     }
 
-                    this.postScanOperation = null; // Reset
-                    this.ServiceLogMessage("Scan Finished for Queue Edit ...");
+                    if (!background)
+                    {
+                        this.ServiceLogMessage("Scan Finished for Queue Edit ...");
+                    }
                 }
-                else
+                else if (!background)
                 {
                     this.ScanCompleted?.Invoke(
                         this,
@@ -365,6 +519,12 @@ namespace HandBrakeWPF.Services.Scan
                     handBrakeInstance.ScanProgress -= this.InstanceScanProgress;
                     handBrakeInstance.ScanCompleted -= this.InstanceScanCompleted;
                 }
+
+                if (background)
+                {
+                    // The probe's instance is short-lived: dispose it and put the GUI's preview instance back.
+                    this.RetireBackgroundInstance();
+                }
             }
         }
 
@@ -379,6 +539,12 @@ namespace HandBrakeWPF.Services.Scan
         /// </param>
         private void InstanceScanProgress(object sender, ScanProgressEventArgs e)
         {
+            // A background probe never touches the GUI's Source/Status labels or progress bar.
+            if (this.isBackgroundScan)
+            {
+                return;
+            }
+
             if (this.ScanStatusChanged != null)
             {
                 EventArgs.ScanProgressEventArgs eventArgs =
@@ -416,6 +582,38 @@ namespace HandBrakeWPF.Services.Scan
 
         public void Dispose()
         {
+            // A background probe still running at shutdown: stop it (its poll timer must not outlive hb_close), dispose its
+            // instance and put the GUI's instance back so the regular cleanup below disposes that one as well.
+            IScanInstance probe = this.backgroundInstance;
+            this.backgroundInstance = null;
+            if (probe != null)
+            {
+                try
+                {
+                    probe.StopScan();
+                }
+                catch (Exception)
+                {
+                    // Do Nothing
+                }
+
+                if (this.isBackgroundScan)
+                {
+                    this.instance = this.userInstance;
+                    this.userInstance = null;
+                    this.isBackgroundScan = false;
+                }
+
+                try
+                {
+                    probe.Dispose();
+                }
+                catch (Exception e)
+                {
+                    this.ServiceLogMessage("Unable to Dispose of the background scan instance: " + e);
+                }
+            }
+
             if (this.instance != null)
             {
                 try

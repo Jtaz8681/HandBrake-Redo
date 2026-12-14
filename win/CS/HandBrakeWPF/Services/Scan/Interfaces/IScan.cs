@@ -82,6 +82,28 @@ namespace HandBrakeWPF.Services.Scan.Interfaces
         void Scan(List<string> sourcePath, int title, Action<bool, Source> postAction);
 
         /// <summary>
+        /// Scan a Source Path, optionally as a background scan (a Library Monitor probe).
+        /// Title 0: scan all
+        /// A background scan raises no ScanStarted/ScanStatusChanged/ScanCompleted, does not reset the application log and
+        /// uses its own short-lived scan instance so the GUI's preview instance (the open source) is untouched.
+        /// postAction is ALWAYS invoked exactly once: (false, null) on cancel/stop/failure.
+        /// With isBackground = false this behaves exactly like the 3-argument overload.
+        /// </summary>
+        /// <param name="sourcePath">
+        /// Paths to the file to scan
+        /// </param>
+        /// <param name="title">
+        /// int title number. 0 for scan all
+        /// </param>
+        /// <param name="postAction">
+        /// The post Action.
+        /// </param>
+        /// <param name="isBackground">
+        /// True for a background scan that must stay invisible to the GUI.
+        /// </param>
+        void Scan(List<string> sourcePath, int title, Action<bool, Source> postAction, bool isBackground);
+
+        /// <summary>
         /// Cancel the current scan.
         /// </summary>
         void Cancel();

@@ -87,6 +87,9 @@ namespace HandBrakeWPF.Services.Library
                         TaskCompletionSource<Source> tcs = new TaskCompletionSource<Source>(TaskCreationOptions.RunContinuationsAsynchronously);
                         // The callback runs on the scan thread: a mapping failure must become "unknown", never an unhandled
                         // exception that would take the whole GUI down.
+                        // A background scan: no ScanStarted/StatusChanged/Completed (no overlay, no label changes), no
+                        // application-log reset, and the GUI's preview instance (the open source) stays untouched. The
+                        // callback is always invoked exactly once: (false, null) on cancel, stop or failure.
                         this.scan.Scan(
                             new List<string> { path },
                             0,
@@ -101,7 +104,8 @@ namespace HandBrakeWPF.Services.Library
                                     this.log.LogMessage("Probe callback failed: " + e.Message);
                                     tcs.TrySetResult(null);
                                 }
-                            });
+                            },
+                            isBackground: true);
 
                         Task completed = await Task.WhenAny(tcs.Task, Task.Delay(timeout, cts.Token)).ConfigureAwait(false);
                         if (completed != tcs.Task)

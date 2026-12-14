@@ -89,19 +89,35 @@ namespace HandBrakeWPF.Instance
         }
 
         /// <summary>
-        /// Gets the scanInstance.
+        /// Gets a scan instance.
+        /// The static slot is the GUI's preview context (the open source's libhb handle: previews and cover art are rendered
+        /// through it). A background probe (background = true) gets its own short-lived instance and never takes the slot:
+        /// replacing the slot would dispose the GUI's preview instance and leave its LibScan with a closed handle.
         /// </summary>
         /// <param name="verbosity">
         /// The verbosity.
         /// </param>
+        /// <param name="background">
+        /// True for a background scan that must not touch the GUI's scan instance.
+        /// </param>
         /// <returns>
         /// The <see cref="IHandBrakeInstance"/>.
         /// </returns>
-        public static IScanInstance GetScanInstance(int verbosity)
+        public static IScanInstance GetScanInstance(int verbosity, bool background = false)
         {
             if (!HandBrakeUtils.IsInitialised())
             {
                 throw new Exception("Please call Init before Using!");
+            }
+
+            if (background)
+            {
+                // A second libhb context next to the GUI's idle scan context: the same coexistence the encode instance
+                // already relies on (GetEncodeInstance leaves scanInstance alone). Two contexts never scan at the same
+                // time because LibScan's IsScanning gate stays.
+                HandBrakeInstance probeInstance = new HandBrakeInstance();
+                probeInstance.Initialize(verbosity, noHardware);
+                return probeInstance;
             }
 
             if (scanInstance != null)
