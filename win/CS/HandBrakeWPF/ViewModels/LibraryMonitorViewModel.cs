@@ -293,6 +293,14 @@ namespace HandBrakeWPF.ViewModels
             {
                 if (!seen.Contains(this.Libraries[i].Definition.Id))
                 {
+                    if (ReferenceEquals(this.Libraries[i], this.selectedLibrary))
+                    {
+                        // Its library is gone from the service: Edit / Remove / Scan now / Files must not act on it, so the
+                        // selection goes before the row does. The grid's SelectedItem binding alone is not enough: this
+                        // runs before any view is attached (Activate) and without one in tests.
+                        this.SelectedLibrary = null;
+                    }
+
                     this.Libraries.RemoveAt(i);
                 }
             }
