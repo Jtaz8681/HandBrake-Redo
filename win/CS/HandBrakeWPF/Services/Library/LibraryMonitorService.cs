@@ -80,6 +80,9 @@ namespace HandBrakeWPF.Services.Library
 
         private bool started;
 
+        /// <summary>True while Start()'s background journal recovery runs: scan cycles wait for it (and retry in 30 s).</summary>
+        private volatile bool recovering;
+
         private bool backupSpaceBlocked;
 
         private long cachedBackupUsedBytes;
@@ -236,7 +239,15 @@ namespace HandBrakeWPF.Services.Library
         public bool StartWithWindows
         {
             get => this.startWithWindows;
-            set { this.startWithWindows = value; this.PersistSettings(); this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = value ? "Start with Windows on" : "Start with Windows off" }); }
+            set
+            {
+                this.startWithWindows = value;
+                this.PersistSettings();
+
+                // Only this switch touches the registry: the Run entry is not rewritten on every unrelated setting change.
+                this.ApplyAutostart();
+                this.Changed?.Invoke(this, new LibraryChangedEventArgs { Message = value ? "Start with Windows on" : "Start with Windows off" });
+            }
         }
 
         public string StatusText => !this.started ? "Stopped" : !this.IsEnabled ? "Monitoring is off" : this.backupSpaceBlocked ? "PAUSED — " + this.BackupUsageText : this.IsDryRun ? "Dry run (no files are changed)" : "Monitoring";
@@ -262,41 +273,73 @@ namespace HandBrakeWPF.Services.Library
             }
 
             this.log.LogMessage("Library Monitor: starting (monitoring " + (this.IsEnabled ? "ON" : "off") + ", dry run " + (this.IsDryRun ? "ON" : "off") + ")");
-            foreach (LibraryDefinition library in this.Libraries)
-            {
-                // A journal that cannot be read is fail-stop by design (LibraryJournalStore.Load): that library is not run
-                // this session, instead of crashing the application or re-processing every file from an empty journal.
-                try
-                {
-                    LibraryJournal journal = this.journalStore.Load(library.Id);
 
-                    // HandBrake restores the tasks that were in its queue when the application closed (an interrupted one
-                    // as an Error entry). Recovery below requeues those jobs WITHOUT their task, so the restored entries are
-                    // stale: left alone they sit in the Queue window beside the monitor's new task, and retried by hand they
-                    // produce an output no journal job matches (an orphan .hbpart). Collected before recovery, removed after.
-                    HashSet<string> staleTaskIds = StaleQueueTaskIds(journal);
-                    this.journals[library.Id] = journal;
-                    RecoveryReport report = RecoveryService.Recover(journal, this.clock.UtcNow, m => this.log.LogMessage("Library Monitor: " + m));
-                    if (report.Resolved + report.Requeued > 0)
-                    {
-                        this.journalStore.Save(journal);
-                        this.log.LogMessage(string.Format("Library Monitor: {0} - recovered {1}, restored {2}, requeued {3}", library.Name, report.Resolved, report.OriginalsRestored, report.Requeued));
-                    }
-
-                    this.RemoveStaleQueueTasks(staleTaskIds);
-                }
-                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
-                {
-                    this.journals.TryRemove(library.Id, out LibraryJournal _);
-                    this.log.LogMessage("Library Monitor: library '" + library.Name + "' is skipped this session; its journal could not be loaded or recovered: " + e.Message);
-                    continue;
-                }
-
-                this.nextScanUtc[library.Id] = this.clock.UtcNow;
-            }
-
+            // Follow the queue and start the timer at once. The journals are loaded and recovered off the UI thread
+            // (RecoverReplacing may move a multi-GB original across volumes); scan cycles wait for that to finish.
             this.queue.EncodeCompleted += this.OnEncodeCompleted;
             this.timer = new Timer(_ => this.OnTimer(), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(30));
+
+            if (this.recovering)
+            {
+                return; // a recovery started by an earlier Start() is still running and covers every library
+            }
+
+            this.recovering = true;
+            LibraryDefinition[] libraries = this.Libraries.ToArray();
+            _ = Task.Run(() =>
+            {
+                try
+                {
+                    foreach (LibraryDefinition library in libraries)
+                    {
+                        this.RecoverLibrary(library);
+                    }
+                }
+                catch (Exception e)
+                {
+                    this.log.LogMessage("Library Monitor: startup recovery failed: " + e);
+                }
+                finally
+                {
+                    this.recovering = false;
+                }
+            });
+        }
+
+        /// <summary>Loads and recovers one library's journal; schedules its first scan. Runs on a pool thread.</summary>
+        private void RecoverLibrary(LibraryDefinition library)
+        {
+            // A journal that cannot be read is fail-stop by design (LibraryJournalStore.Load): that library is not run
+            // this session, instead of crashing the application or re-processing every file from an empty journal.
+            try
+            {
+                LibraryJournal journal = this.journalStore.Load(library.Id);
+
+                // HandBrake restores the tasks that were in its queue when the application closed (an interrupted one
+                // as an Error entry). Recovery below requeues those jobs WITHOUT their task, so the restored entries are
+                // stale: left alone they sit in the Queue window beside the monitor's new task, and retried by hand they
+                // produce an output no journal job matches (an orphan .hbpart). Collected before recovery, removed after.
+                HashSet<string> staleTaskIds = StaleQueueTaskIds(journal);
+                this.journals[library.Id] = journal;
+                RecoveryReport report = RecoveryService.Recover(journal, this.clock.UtcNow, m => this.log.LogMessage("Library Monitor: " + m));
+                if (report.Resolved + report.Requeued > 0)
+                {
+                    this.journalStore.Save(journal);
+                    this.log.LogMessage(string.Format("Library Monitor: {0} - recovered {1}, restored {2}, requeued {3}", library.Name, report.Resolved, report.OriginalsRestored, report.Requeued));
+                }
+
+                this.RemoveStaleQueueTasks(staleTaskIds);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidOperationException || e is ArgumentException)
+            {
+                this.journals.TryRemove(library.Id, out LibraryJournal _);
+                this.log.LogMessage("Library Monitor: library '" + library.Name + "' is skipped this session; its journal could not be loaded or recovered: " + e.Message);
+                return;
+            }
+
+            // ScanOnStartup is honoured: a library that does not want a start-up scan is first scanned after its interval.
+            this.nextScanUtc[library.Id] = library.ScanOnStartup ? this.clock.UtcNow : this.clock.UtcNow.AddMinutes(library.ScanIntervalMinutes);
+            this.Changed?.Invoke(this, new LibraryChangedEventArgs { LibraryId = library.Id, Message = "recovered" });
         }
 
         /// <summary>
@@ -442,6 +485,13 @@ namespace HandBrakeWPF.Services.Library
 
         private void RunCycleSafe(Guid libraryId)
         {
+            if (this.recovering)
+            {
+                // The journals are still being recovered at startup: come back at the next tick.
+                this.nextScanUtc[libraryId] = this.clock.UtcNow.AddSeconds(30);
+                return;
+            }
+
             if (!this.cycleGate.Wait(0))
             {
                 // Another library's cycle is running. The tick already advanced this library's next scan by a full
@@ -1222,6 +1272,15 @@ namespace HandBrakeWPF.Services.Library
                 return;
             }
 
+            // A replace moves the original into the backup folder and renames the output into the library: dry run never
+            // changes files, so the approval waits (same as the automatic path and RetryAwaitingBackupSpace).
+            if (this.IsDryRun)
+            {
+                job.Transition(JobState.Review, "Dry run is on: turn it off to replace. " + job.StatusMessage, this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                return;
+            }
+
             LibraryDefinition library = this.Libraries.First(l => l.Id == libraryId);
             if (new FileInfo(job.TempOutputPath).Length != job.OutputSize)
             {
@@ -1334,7 +1393,6 @@ namespace HandBrakeWPF.Services.Library
             settings.BackupLimitGb = this.backupLimitGb;
             settings.DefaultBackupRootPath = this.defaultBackupRootPath;
             this.settingsStore.Save(settings);
-            this.ApplyAutostart();
         }
 
         /// <summary>Keeps the per-user Windows Run entry in step with the "Start with Windows" switch. A failure is logged, never fatal.</summary>

@@ -902,7 +902,15 @@ namespace HandBrakeWPF.ViewModels
             }
 
             // Library Monitor: load its settings and journals, run crash recovery, then follow the queue. Off by default.
-            this.LibraryMonitor.Start();
+            // A monitor that fails to start must never take the rest of OnLoad (preset selection, tab hookups) with it.
+            try
+            {
+                this.LibraryMonitor.Start();
+            }
+            catch (Exception e)
+            {
+                this.logService.LogMessage("Library Monitor: failed to start: " + e);
+            }
 
             // Preset Selection
             this.SelectDefaultPreset();
