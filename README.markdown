@@ -9,6 +9,10 @@ HandBrake works with most common video files and formats, including ones created
 
 For information on downloading, building/installing, and using HandBrake, see the official [HandBrake Documentation](https://handbrake.fr/docs).
 
+## Library Monitor (this fork)
+
+This fork adds a **Library Monitor** to the Windows GUI (Tools → Library Monitor): it watches folder trees, converts every media file to a HandBrake preset, verifies the output, and only then swaps it in — the original is moved to a backup folder that auto-expires, and is never deleted while it is the only good copy. It is off by default. See the [Library Monitor guide](win/CS/doc/library-monitor.md) for the setup, the file states and the safety model.
+
 ## Community Support
 
 For information on HandBrake's community support channels, please see [Community Support](https://handbrake.fr/docs/en/latest/help/community-support.html).
