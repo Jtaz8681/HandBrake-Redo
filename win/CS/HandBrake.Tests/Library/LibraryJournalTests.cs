@@ -62,6 +62,59 @@ namespace HandBrake.Tests.Library
         }
 
         [Fact]
+        public void Load_Two_Corrupt_Journals_Of_The_Same_Library_Within_One_Second_Are_Both_Preserved()
+        {
+            string dir = StoreDir();
+            Guid lib = Guid.NewGuid();
+            Directory.CreateDirectory(dir);
+            LibraryJournalStore store = new LibraryJournalStore(dir);
+            string path = store.GetJournalPath(lib);
+
+            File.WriteAllText(path, "{ corrupt one");
+            Assert.Empty(store.Load(lib).Jobs);
+            File.WriteAllText(path, "{ corrupt two");                                // broken again within the same second
+            Assert.Empty(store.Load(lib).Jobs);
+
+            Assert.False(File.Exists(path));
+            string[] preserved = Directory.GetFiles(dir, lib.ToString("N") + ".journal.json.corrupt-*");
+            Assert.Equal(2, preserved.Length);
+            Assert.Single(preserved, f => File.ReadAllText(f).Contains("corrupt one"));
+            Assert.Single(preserved, f => File.ReadAllText(f).Contains("corrupt two"));
+        }
+
+        /// <summary>Fail-stop: a directory where the journal file should be is not "no journal"; Start() must refuse that library instead of re-processing every file.</summary>
+        [Fact]
+        public void Load_With_A_Directory_At_The_Journal_Path_Throws_InvalidOperationException()
+        {
+            string dir = StoreDir();
+            Guid lib = Guid.NewGuid();
+            LibraryJournalStore store = new LibraryJournalStore(dir);
+            Directory.CreateDirectory(store.GetJournalPath(lib));                     // File.Exists reports false for it
+            Assert.False(File.Exists(store.GetJournalPath(lib)));
+
+            InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => store.Load(lib));
+
+            Assert.Contains("is a directory", ex.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(store.GetJournalPath(lib), ex.Message);
+        }
+
+        [Fact]
+        public void Load_Drops_Null_History_Entries_Like_Null_Jobs()
+        {
+            string dir = StoreDir();
+            Guid lib = Guid.NewGuid();
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, lib.ToString("N") + ".journal.json"),
+                "{\"SchemaVersion\":1,\"Jobs\":[{\"Id\":\"x\",\"RelativePath\":\"a.mkv\",\"History\":[null,{\"Message\":\"kept\"},null]},null]}");
+
+            LibraryJournal journal = new LibraryJournalStore(dir).Load(lib);
+
+            LibraryJob job = Assert.Single(journal.Jobs);
+            JobEvent kept = Assert.Single(job.History);
+            Assert.Equal("kept", kept.Message);
+        }
+
+        [Fact]
         public void IsProcessed_Own_Output_With_Null_OutputLastWriteUtc_Falls_Back_To_The_Live_Output_Mtime()
         {
             using TempLibrary lib = new TempLibrary();

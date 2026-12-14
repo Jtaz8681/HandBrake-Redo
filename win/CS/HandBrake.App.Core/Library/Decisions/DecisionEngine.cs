@@ -47,7 +47,10 @@ namespace HandBrake.App.Core.Library.Decisions
             string sourceExtension = (Path.GetExtension(file.Path) ?? string.Empty).TrimStart('.');
             bool containerOk = string.Equals(sourceExtension, targetContainerExtension, StringComparison.OrdinalIgnoreCase);
             bool videoOk = VideoCodecFamily.IsCompliant(probe.VideoCodec, targetEncoderShortName);
-            bool audioOk = AudioIsCompliant(definition, probe);
+
+            // FIX(wave-2 review): a probe deserialised from JSON ("Audio": null) yields null; no list means no tracks.
+            List<ProbedTrack> audio = probe.Audio ?? new List<ProbedTrack>();
+            bool audioOk = AudioIsCompliant(definition, audio);
 
             if (definition.SkipIfAlreadyCompliant && containerOk && videoOk && audioOk)
             {
@@ -67,13 +70,13 @@ namespace HandBrake.App.Core.Library.Decisions
 
             if (!audioOk)
             {
-                why.Add(string.Format("audio {0} -> allowed: {1}", string.Join(",", probe.Audio.Select(a => a.Codec)), string.Join(",", definition.CompliantAudioCodecs)));
+                why.Add(string.Format("audio {0} -> allowed: {1}", string.Join(",", audio.Select(a => a.Codec)), string.Join(",", definition.CompliantAudioCodecs)));
             }
 
             return Decision.Convert(string.Join("; ", why));
         }
 
-        private static bool AudioIsCompliant(LibraryDefinition definition, ProbedMedia probe)
+        private static bool AudioIsCompliant(LibraryDefinition definition, List<ProbedTrack> audio)
         {
             if (definition.CompliantAudioCodecs == null || definition.CompliantAudioCodecs.Count == 0)
             {
@@ -81,7 +84,7 @@ namespace HandBrake.App.Core.Library.Decisions
             }
 
             HashSet<string> allowed = new HashSet<string>(definition.CompliantAudioCodecs.Select(c => (c ?? string.Empty).Trim().ToLowerInvariant()), StringComparer.OrdinalIgnoreCase);
-            return probe.Audio.All(a => !string.IsNullOrEmpty(a.Codec) && allowed.Contains(a.Codec.ToLowerInvariant()));
+            return audio.All(a => !string.IsNullOrEmpty(a.Codec) && allowed.Contains(a.Codec.ToLowerInvariant()));
         }
     }
 }

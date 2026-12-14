@@ -42,6 +42,11 @@ namespace HandBrake.App.Core.Library.Verification
 
             result.OutputDurationSeconds = output.DurationSeconds;
 
+            // FIX(wave-2 review): the lists have defaults, but a probe deserialised from JSON ("Audio": null) yields null;
+            // a missing list means "no tracks", never an exception.
+            List<ProbedTrack> audio = output.Audio ?? new List<ProbedTrack>();
+            List<ProbedTrack> subtitles = output.Subtitles ?? new List<ProbedTrack>();
+
             if (!VideoCodecFamily.IsCompliant(output.VideoCodec, expected.TargetEncoderShortName))
             {
                 result.Issues.Add(new VerificationIssue
@@ -61,22 +66,22 @@ namespace HandBrake.App.Core.Library.Verification
                 });
             }
 
-            if (output.Audio.Count < expected.ExpectedAudioTracks)
+            if (audio.Count < expected.ExpectedAudioTracks)
             {
-                result.Issues.Add(new VerificationIssue { Message = string.Format("Audio tracks: expected {0}, output has {1}.", expected.ExpectedAudioTracks, output.Audio.Count) });
+                result.Issues.Add(new VerificationIssue { Message = string.Format("Audio tracks: expected {0}, output has {1}.", expected.ExpectedAudioTracks, audio.Count) });
             }
-            else if (output.Audio.Count > expected.ExpectedAudioTracks)
+            else if (audio.Count > expected.ExpectedAudioTracks)
             {
-                result.Issues.Add(new VerificationIssue { IsWarning = true, Message = string.Format("Audio tracks: expected {0}, output has {1} (extra).", expected.ExpectedAudioTracks, output.Audio.Count) });
+                result.Issues.Add(new VerificationIssue { IsWarning = true, Message = string.Format("Audio tracks: expected {0}, output has {1} (extra).", expected.ExpectedAudioTracks, audio.Count) });
             }
 
-            if (output.Subtitles.Count < expected.ExpectedSubtitleTracks)
+            if (subtitles.Count < expected.ExpectedSubtitleTracks)
             {
-                result.Issues.Add(new VerificationIssue { Message = string.Format("Subtitle tracks: expected {0}, output has {1}.", expected.ExpectedSubtitleTracks, output.Subtitles.Count) });
+                result.Issues.Add(new VerificationIssue { Message = string.Format("Subtitle tracks: expected {0}, output has {1}.", expected.ExpectedSubtitleTracks, subtitles.Count) });
             }
-            else if (output.Subtitles.Count > expected.ExpectedSubtitleTracks)
+            else if (subtitles.Count > expected.ExpectedSubtitleTracks)
             {
-                result.Issues.Add(new VerificationIssue { IsWarning = true, Message = string.Format("Subtitle tracks: expected {0}, output has {1} (extra).", expected.ExpectedSubtitleTracks, output.Subtitles.Count) });
+                result.Issues.Add(new VerificationIssue { IsWarning = true, Message = string.Format("Subtitle tracks: expected {0}, output has {1} (extra).", expected.ExpectedSubtitleTracks, subtitles.Count) });
             }
 
             if (expected.ExpectSameResolution && (output.Width != expected.SourceWidth || output.Height != expected.SourceHeight))

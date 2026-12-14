@@ -1,6 +1,7 @@
 namespace HandBrake.Tests.Library
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
 
     using HandBrake.App.Core.Library.Decisions;
@@ -95,6 +96,26 @@ namespace HandBrake.Tests.Library
             VerificationExpectation e = Expectation(7200);
             Assert.True(OutputVerifier.Compare(Media("h264", 7200, 2, 1), Media("hevc", 7200 - 60, 2, 1), e, DateTime.UtcNow).Passed);
             Assert.False(OutputVerifier.Compare(Media("h264", 7200, 2, 1), Media("hevc", 7200 - 120, 2, 1), e, DateTime.UtcNow).Passed);
+        }
+
+        /// <summary>ProbedMedia.Audio / Subtitles have defaults, but JSON (\"Audio\": null) yields null; the verifier must report an issue, not throw.</summary>
+        [Fact]
+        public void Null_Audio_Or_Subtitle_Lists_Are_Treated_As_Empty()
+        {
+            VerificationExpectation e = Expectation(5400);
+            VerificationResult noAudio = OutputVerifier.Compare(Media("h264", 5400, 2, 1), new ProbedMedia { VideoCodec = "hevc", DurationSeconds = 5400, Width = 1920, Height = 1080, Audio = null, Subtitles = new List<ProbedTrack>() }, e, DateTime.UtcNow);
+            Assert.False(noAudio.Passed);
+            Assert.Contains(noAudio.Issues, i => !i.IsWarning && i.Message.Contains("Audio tracks: expected 2, output has 0.", StringComparison.Ordinal));
+
+            VerificationResult noSubtitles = OutputVerifier.Compare(Media("h264", 5400, 2, 1), new ProbedMedia { VideoCodec = "hevc", DurationSeconds = 5400, Width = 1920, Height = 1080, Audio = new List<ProbedTrack>(), Subtitles = null }, e, DateTime.UtcNow);
+            Assert.False(noSubtitles.Passed);
+            Assert.Contains(noSubtitles.Issues, i => !i.IsWarning && i.Message.Contains("Subtitle tracks: expected 1, output has 0.", StringComparison.Ordinal));
+
+            // Nothing expected and nothing probed: a pass, not an exception.
+            VerificationExpectation none = new VerificationExpectation { TargetEncoderShortName = "x265", ExpectedAudioTracks = 0, ExpectedSubtitleTracks = 0, ExpectSameResolution = true, SourceWidth = 1920, SourceHeight = 1080, SourceDurationSeconds = 5400 };
+            VerificationResult empty = OutputVerifier.Compare(Media("h264", 5400, 0, 0), new ProbedMedia { VideoCodec = "hevc", DurationSeconds = 5400, Width = 1920, Height = 1080, Audio = null, Subtitles = null }, none, DateTime.UtcNow);
+            Assert.True(empty.Passed);
+            Assert.Empty(empty.Issues);
         }
     }
 }

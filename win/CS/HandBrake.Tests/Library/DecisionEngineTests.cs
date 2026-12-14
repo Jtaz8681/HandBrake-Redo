@@ -1,6 +1,7 @@
 namespace HandBrake.Tests.Library
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
 
     using HandBrake.App.Core.Library;
@@ -59,6 +60,20 @@ namespace HandBrake.Tests.Library
         {
             ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
             Assert.Equal(DecisionKind.Skip, DecisionEngine.Evaluate(Target("x265", "mkv"), file, Media("hevc", audio: "dts"), "x265", "mkv").Kind);
+        }
+
+        /// <summary>A probe deserialised from JSON with \"Audio\": null must decide, not throw (Enumerable.All on a null source).</summary>
+        [Fact]
+        public void Null_Audio_List_Is_Treated_As_Empty()
+        {
+            ScannedFile file = new ScannedFile(@"Z:\L\M.mkv", "M.mkv", 1, DateTime.UtcNow);
+            ProbedMedia probe = new ProbedMedia { VideoCodec = "hevc", DurationSeconds = 5400, Width = 1920, Height = 1080, TitleCount = 1, Audio = null, Subtitles = new List<ProbedTrack>() };
+
+            Decision audioRule = DecisionEngine.Evaluate(Target("x265", "mkv", "aac"), file, probe, "x265", "mkv");
+            Assert.Equal(DecisionKind.Skip, audioRule.Kind);                           // no tracks, so nothing is non-compliant
+            Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(Target("x265", "mkv", "aac"), file, probe, "x265", "mp4").Kind);
+            Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(Target("x265", "mkv"), file, probe, "x265", "mp4").Kind);   // without an audio rule Audio is never touched
+            Assert.Equal(DecisionKind.Convert, DecisionEngine.Evaluate(Target("x265", "mkv"), file, probe, "x264", "mkv").Kind);   // the reason never enumerates a null list
         }
 
         [Fact]
