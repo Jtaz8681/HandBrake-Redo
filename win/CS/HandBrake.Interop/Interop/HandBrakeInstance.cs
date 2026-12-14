@@ -36,9 +36,9 @@ namespace HandBrake.Interop.Interop
         private bool disposed;
 
         /// <summary>
-        /// Set by <see cref="StopScan"/> before hb_scan_stop: the poll timer's callback may already be running on a pool
-        /// thread (Timer.Stop does not wait for it), and it must not touch the handle again once the instance is being
-        /// stopped and disposed. Reset by <see cref="StartScan"/>.
+        /// Set by <see cref="StopScan"/> before hb_scan_stop and by <see cref="Dispose"/> before hb_close: the poll timer's
+        /// callback may already be running on a pool thread (Timer.Stop does not wait for it), and it must not touch the
+        /// handle again once the instance is being stopped and disposed. Reset by <see cref="StartScan"/>.
         /// </summary>
         private volatile bool stopping;
 
@@ -415,10 +415,18 @@ namespace HandBrake.Interop.Interop
             }
 
             // Free unmanaged objects.
-            IntPtr handlePtr = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(IntPtr)));
-            Marshal.WriteIntPtr(handlePtr, this.Handle);
-            HBFunctions.hb_close(handlePtr);
-            Marshal.FreeHGlobal(handlePtr);
+            // Mutually exclusive with the poll callback: a System.Timers.Timer callback that already passed the lock-free
+            // stopping check can still be inside hb_get_state_json / hb_get_title_set_json, and hb_close on the same handle
+            // concurrently is a use-after-free in native code. Flag first, so a callback that has not entered its locked
+            // section bails, and close under the same lock, so one that is inside finishes before the handle goes.
+            this.stopping = true;
+            lock (this.progressJsonLockObj)
+            {
+                IntPtr handlePtr = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(IntPtr)));
+                Marshal.WriteIntPtr(handlePtr, this.Handle);
+                HBFunctions.hb_close(handlePtr);
+                Marshal.FreeHGlobal(handlePtr);
+            }
 
             this.disposed = true;
         }
@@ -438,6 +446,12 @@ namespace HandBrake.Interop.Interop
             JsonState state = null;
             lock (this.progressJsonLockObj)
             {
+                if (this.stopping)
+                {
+                    // Passed the check above, then waited on this lock while Dispose ran hb_close: the handle is gone.
+                    return;
+                }
+
                 IntPtr json = HBFunctions.hb_get_state_json(this.Handle);
                 string statusJson = Marshal.PtrToStringAnsi(json);
 
@@ -462,8 +476,21 @@ namespace HandBrake.Interop.Interop
             {
                 this.scanPollTimer.Stop();
 
-                var jsonMsg = HBFunctions.hb_get_title_set_json(this.Handle);
-                this.TitlesJson = InteropUtilities.ToStringFromUtf8Ptr(jsonMsg);
+                // The title set is read after the state poll: under the same lock and the same re-check, so Stop/Dispose
+                // cannot close the handle between the two native calls (a large title set makes that window wider).
+                string titlesJson = null;
+                lock (this.progressJsonLockObj)
+                {
+                    if (this.stopping)
+                    {
+                        return;
+                    }
+
+                    var jsonMsg = HBFunctions.hb_get_title_set_json(this.Handle);
+                    titlesJson = InteropUtilities.ToStringFromUtf8Ptr(jsonMsg);
+                }
+
+                this.TitlesJson = titlesJson;
 
                 if (!string.IsNullOrEmpty(this.TitlesJson))
                 {

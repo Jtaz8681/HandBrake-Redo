@@ -468,20 +468,30 @@ namespace HandBrakeWPF.Services.Scan
         {
             bool background = this.isBackgroundScan;
 
+            // Stale completion: the instance that raised the event must be the one this scan is running on. Stop() (cancel,
+            // timeout, a preempting user scan) retires or replaces the instance and completes the scan itself; a completion
+            // from the old instance arriving after that must do nothing. Read as a user scan once RetireBackgroundInstance
+            // has run, it used to raise a spurious GUI 'scan finished' carrying the parked preview's titles. The check
+            // precedes taking the callback, so the callback stays for the Stop() that made this completion stale.
+            IScanInstance current = background ? this.backgroundInstance : this.instance;
+            if (!ReferenceEquals(sender, current))
+            {
+                return;
+            }
+
             // Take the callback atomically: Stop() (cancel, timeout, a preempting user scan) takes it the same way, so a
             // background probe's callback runs exactly once whichever side gets there first.
             Action<bool, Source> postAction = Interlocked.Exchange(ref this.postScanOperation, null);
 
-            // The instance this scan reads; hoisted so the finally block unhooks from the same one.
-            IScanInstance completed = null;
+            // The instance this scan reads: the one that raised the event, so the finally block unhooks from the same one.
+            IScanInstance completed = current;
             try
             {
                 bool cancelled = this.isCancelled;
                 this.isCancelled = false;
 
-                // Process into internal structures. A background scan reads ITS instance: a concurrent Stop may already
-                // have put the GUI's instance back into this.instance.
-                completed = background ? this.backgroundInstance : this.instance;
+                // Process into internal structures from the instance that raised the event (hoisted above: a concurrent
+                // Stop may already have put the GUI's instance back into this.instance).
                 Source sourceData = null;
                 if (completed?.Titles != null)
                 {
@@ -526,12 +536,13 @@ namespace HandBrakeWPF.Services.Scan
             {
                 this.IsScanning = false;
 
-                // Unhook from the instance THIS scan used. For a background probe that is its own instance: a concurrent
-                // Stop() (cancel, timeout, a preempting user scan) may already have put the GUI's preview instance back into
-                // this.instance, and unhooking from that one would leave the probe's handlers attached to a disposed
-                // instance while silently detaching the GUI's own handlers. When Stop() ran first, the probe instance is
-                // gone (null): Stop() already unhooked and disposed it.
-                IScanInstance handBrakeInstance = background ? completed : this.instance;
+                // Unhook from the instance THIS scan used, the one that raised the event, in both branches. For a background
+                // probe that is its own instance: a concurrent Stop() (cancel, timeout, a preempting user scan) may already
+                // have put the GUI's preview instance back into this.instance, and unhooking from that one would leave the
+                // probe's handlers attached to a disposed instance while silently detaching the GUI's own handlers. For a
+                // user scan the same re-read of this.instance happened after IsScanning = false above, i.e. after the GUI
+                // was free to start the next scan: a scan started in that window lost its handlers and never completed.
+                IScanInstance handBrakeInstance = completed;
                 if (handBrakeInstance != null)
                 {
                     handBrakeInstance.ScanProgress -= this.InstanceScanProgress;

@@ -119,7 +119,14 @@ namespace HandBrakeWPF.Services.Library
         public long BackupLimitGb
         {
             get => this.backupLimitGb;
-            set { this.backupLimitGb = Math.Max(0, value); this.backupMeasuredUtc = DateTime.MinValue; this.PersistSettings(); this.NotifyOfBackupState(); }
+            set
+            {
+                this.backupLimitGb = Math.Max(0, value);
+                this.backupMeasuredUtc = DateTime.MinValue;
+                this.PersistSettings();
+                this.NotifyOfBackupState();
+                this.RefreshBackupBudgetCache();   // the usage under the new limit is measured off the UI thread and announced when ready
+            }
         }
 
         public string DefaultBackupRootPath
@@ -128,26 +135,77 @@ namespace HandBrakeWPF.Services.Library
             set { this.defaultBackupRootPath = value ?? string.Empty; this.PersistSettings(); this.NotifyOfBackupState(); }
         }
 
+        /// <summary>
+        /// The backup usage as text. Never measures: walking the backup folders can take seconds on a large or NAS tree, and
+        /// the monitor window reads this on the UI thread on every refresh. The cache is kept fresh by the timer
+        /// (<see cref="RefreshBackupBudgetCache"/>) and by the decisions that enforce the limit (<see cref="CurrentBudget"/>).
+        /// </summary>
         public string BackupUsageText
         {
             get
             {
-                BackupSpaceBudget budget = this.CurrentBudget(0);
+                BackupSpaceBudget budget = new BackupSpaceBudget { UsedBytes = this.cachedBackupUsedBytes, LimitBytes = this.backupLimitGb * 1024L * 1024L * 1024L, IncomingBytes = 0 };
                 return this.backupSpaceBlocked ? budget.DescribeBlocked() : budget.DescribeUsed();
             }
         }
 
         // ---------------------------------------------------------------- backup space budget (invariant 12)
 
+        /// <summary>
+        /// The budget a decision (queue, replace) is made against. Pool threads only: a stale cache (older than 2 minutes)
+        /// is re-measured here, which can take seconds on a slow backup tree.
+        /// </summary>
         private BackupSpaceBudget CurrentBudget(long incomingBytes)
         {
             if (this.backupLimitGb > 0 && (this.backupMeasuredUtc == DateTime.MinValue || this.clock.UtcNow - this.backupMeasuredUtc > TimeSpan.FromMinutes(2)))
             {
-                this.cachedBackupUsedBytes = BackupSpaceMeter.MeasureUsedBytes(this.Libraries.Select(l => l.BackupRootPath));
-                this.backupMeasuredUtc = this.clock.UtcNow;
+                this.MeasureBackupUsage();
             }
 
             return new BackupSpaceBudget { UsedBytes = this.cachedBackupUsedBytes, LimitBytes = this.backupLimitGb * 1024L * 1024L * 1024L, IncomingBytes = incomingBytes };
+        }
+
+        private void MeasureBackupUsage()
+        {
+            this.cachedBackupUsedBytes = BackupSpaceMeter.MeasureUsedBytes(this.Libraries.Select(l => l.BackupRootPath));
+            this.backupMeasuredUtc = this.clock.UtcNow;
+        }
+
+        /// <summary>
+        /// Keeps the budget cache fresh from the timer (a pool thread) whenever a limit is set, so the monitor window's
+        /// <see cref="BackupUsageText"/> is current without the UI thread ever walking the backup folders. The window
+        /// re-reads it on every Changed event, and with a 15-minute scan interval and nothing to queue the UI thread was
+        /// the only measurer. Refreshes at one minute, half the staleness the decisions accept, so they hit the cache too.
+        /// A changed figure is announced.
+        /// </summary>
+        private void RefreshBackupBudgetCache()
+        {
+            if (!this.started || this.backupLimitGb <= 0)
+            {
+                return;
+            }
+
+            if (this.backupMeasuredUtc != DateTime.MinValue && this.clock.UtcNow - this.backupMeasuredUtc <= TimeSpan.FromSeconds(60))
+            {
+                return;   // still fresh
+            }
+
+            long before = Interlocked.Read(ref this.cachedBackupUsedBytes);
+            _ = Task.Run(() =>
+            {
+                try
+                {
+                    this.MeasureBackupUsage();
+                    if (Interlocked.Read(ref this.cachedBackupUsedBytes) != before)
+                    {
+                        this.NotifyOfBackupState();
+                    }
+                }
+                catch (Exception e)
+                {
+                    this.log.LogMessage("Library Monitor: backup usage refresh failed: " + e.Message);
+                }
+            });
         }
 
         private void SetBackupSpaceBlocked(bool blocked, BackupSpaceBudget budget)
@@ -478,6 +536,7 @@ namespace HandBrakeWPF.Services.Library
             try
             {
                 this.RunDueScans();
+                this.RefreshBackupBudgetCache();
             }
             catch (Exception e)
             {
