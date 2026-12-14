@@ -12,6 +12,8 @@ namespace HandBrake.Tests.Library
 
     public class LibraryJournalTests
     {
+        private static readonly DateTime Stamp = new DateTime(2020, 5, 6, 7, 8, 9, DateTimeKind.Utc);
+
         private static string StoreDir() => Path.Combine(Path.GetTempPath(), "hb-tests", Guid.NewGuid().ToString("N"));
 
         [Fact]
@@ -57,6 +59,37 @@ namespace HandBrake.Tests.Library
             LibraryJournal journal = store.Load(lib);
             Assert.Empty(journal.Jobs);
             Assert.Single(Directory.GetFiles(dir, "*.corrupt-*"));
+        }
+
+        [Fact]
+        public void IsProcessed_Own_Output_With_Null_OutputLastWriteUtc_Falls_Back_To_The_Live_Output_Mtime()
+        {
+            using TempLibrary lib = new TempLibrary();
+            string output = Path.Combine(lib.Root, "M.mkv");
+            File.WriteAllText(output, new string('y', 4000));
+            DateTime written = new DateTime(2026, 6, 1, 10, 30, 0, DateTimeKind.Utc);
+            File.SetLastWriteTimeUtc(output, written);
+            LibraryJournal journal = new LibraryJournal(Guid.NewGuid());
+            LibraryJob done = journal.Add(new ScannedFile(Path.Combine(lib.Root, "M.mkv"), "M.mkv", 5000, Stamp), "p", Stamp);
+            done.State = JobState.Completed;
+            done.FinalOutputPath = output;
+            done.OutputSize = 4000;
+            done.OutputLastWriteUtc = null;                                        // recovery could not stat the file / older journal
+            ScannedFile ourOutput = new ScannedFile(output, "M.mkv", 4000, written);
+
+            Assert.True(JournalIndex.IsProcessed(journal, ourOutput));           // recognised by the live mtime: never re-encode our own output
+            Assert.True(JournalIndex.IsProcessed(journal, ourOutput, "other"));
+
+            // The fallback is still an identity check, not a blanket "Completed counts": a changed output is re-evaluated.
+            Assert.False(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", 4001, written)));
+            Assert.False(JournalIndex.IsProcessed(journal, new ScannedFile(output, "M.mkv", 4000, written.AddSeconds(3))));
+
+            // A different path with the same size/mtime is not our output either.
+            Assert.False(JournalIndex.IsProcessed(journal, new ScannedFile(Path.Combine(lib.Root, "N.mkv"), "N.mkv", 4000, written)));
+
+            // When the output file is gone there is no mtime to fall back to: not recognised (falls through to the source rule).
+            File.Delete(output);
+            Assert.False(JournalIndex.IsProcessed(journal, ourOutput));
         }
 
         [Fact]

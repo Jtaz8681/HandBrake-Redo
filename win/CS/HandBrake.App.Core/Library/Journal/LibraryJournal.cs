@@ -79,16 +79,17 @@ namespace HandBrake.App.Core.Library.Journal
         /// different preset (<paramref name="presetName"/>, when given).
         /// FIX(review): a file that IS the monitor's own output (size + mtime of a Completed job's final file) is always
         /// processed: re-evaluating it with DecisionEngine risks re-encoding our own encodes generation after generation.
+        /// FIX(wave-2 review): when the job has no recorded OutputLastWriteUtc (recovery could not stat the file, older
+        /// journal), the output's CURRENT mtime is used, so our own output is recognised instead of re-encoded.
         /// </summary>
         public static bool IsProcessed(LibraryJournal journal, ScannedFile file, string presetName = null)
         {
             bool ourOutput = journal.Jobs.Any(j =>
                 j.State == JobState.Completed
                 && j.OutputSize > 0
-                && j.OutputLastWriteUtc.HasValue
                 && j.OutputSize == file.Size
-                && j.OutputLastWriteUtc.Value == file.LastWriteUtc
-                && SamePath(j.FinalOutputPath, file.Path));
+                && SamePath(j.FinalOutputPath, file.Path)
+                && OutputLastWriteUtcOf(j) == file.LastWriteUtc);
             if (ourOutput)
             {
                 return true;
@@ -100,6 +101,29 @@ namespace HandBrake.App.Core.Library.Journal
                 && j.SourceLastWriteUtc == file.LastWriteUtc
                 && !(j.State == JobState.Skipped
                      && (j.DryRun || (presetName != null && !string.Equals(j.PresetName, presetName, StringComparison.OrdinalIgnoreCase)))));
+        }
+
+        /// <summary>The recorded output mtime; null when it was never recorded and the output is not on disk (any more).</summary>
+        private static DateTime? OutputLastWriteUtcOf(LibraryJob job)
+        {
+            if (job.OutputLastWriteUtc.HasValue)
+            {
+                return job.OutputLastWriteUtc;
+            }
+
+            try
+            {
+                if (string.IsNullOrEmpty(job.FinalOutputPath) || !File.Exists(job.FinalOutputPath))
+                {
+                    return null;
+                }
+
+                return File.GetLastWriteTimeUtc(job.FinalOutputPath);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                return null;
+            }
         }
 
         private static bool SamePath(string a, string b)
