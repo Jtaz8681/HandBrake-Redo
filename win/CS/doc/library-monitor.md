@@ -17,12 +17,12 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
 ## Quick start
 
 1. **Tools → Library Monitor**.
-2. Set the **default backup folder** (for example `E:\Backups\HandBrake`) and a **limit in GB** if the backup drive is small (0 = unlimited). The usage text shows how much the backups currently hold.
+2. Set the **default backup folder** (for example `E:\Backups\HandBrake`) and a **limit in GB** if the backup drive is small (0 = unlimited). With a limit set, the usage text shows how much the backups currently hold.
 3. **Add library**:
    - **Watched folder**: the folder to watch. **Subfolder depth**: *Unlimited*, or a number (0 = root folder only).
    - **Preset**: what every file is converted to (for example *Fast 1080p30* or an NVENC preset).
    - **Backup folder**: pre-filled with the default. It must not be inside the watched folder, and the watched folder must not be inside it.
-   - Leave **Dry run** on for the first scan if you want to see what *would* happen: with dry run on the monitor only lists decisions ("Dry run: would convert …"), it never writes to the library.
+   - Optionally switch **Dry run** on for the first scan if you want to see what *would* happen: with dry run on the monitor only lists decisions ("Dry run: would convert …"), it never writes to the library. It is off by default.
 4. Select the library, click **Scan now**, then **Files / jobs** to see every file and its state.
 5. Switch *Dry run* off when the list looks right. Conversions start at the next scan (or immediately with *Scan now*).
 
@@ -63,7 +63,7 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
 | **Replacing** | The original is being moved to the backup folder and the output renamed into place. Journaled before anything moves. | — |
 | **Completed** | The converted file is in place; the original is in the backup folder until retention removes it. | Show history, Open backup |
 | **Skipped** | Not processed by design: already compliant, dry run, the file changed since it was discovered, or you discarded an output. | — |
-| **Failed** | Processing failed (encode error, the file changed during the encode, a locked file). **Nothing in your library was changed.** | Retry, Discard output, Show history |
+| **Failed** | Processing failed (encode error, the file changed during the encode, a locked file). **Nothing in your library was changed.** | Retry, Discard output (only when an output was kept), Show history |
 | **Needs review** | A human must decide: verification found a difference, the file could not be probed or scanned, or the output could not be verified. | Retry, Replace anyway, Discard output |
 | **Waiting for backup space** | Verified, but moving the original to the backup folder would exceed your backup limit. Held until space is freed. | Discard output |
 
@@ -76,7 +76,7 @@ The monitor's encodes appear in HandBrake's **Queue** tab like any other job, so
    - **Discard output** — delete the temporary output and close the job. The original is untouched.
 3. **Open file location** / **Open backup** show the files in Explorer.
 
-The temporary output of a failed or reviewed job stays on disk (as `*.hbpart`) until you Retry or Discard it, so you can inspect it.
+An output that was kept (a job in *Needs review*, or a replace that failed and left the output in place) stays on disk (as `*.hbpart`) until you Retry or Discard it, so you can inspect it. A failed encode's partial output is deleted; *Show history* says what went wrong.
 
 ---
 
@@ -105,10 +105,10 @@ Every rule below is enforced by the engine, not by the user interface.
 ## Where things live
 
 - **Backups**: the library's backup folder, mirroring the watched folder's structure (`E:\Backups\HandBrake\Movies\Action\Movie.mkv`).
-- **Settings and journals**: `%APPDATA%\HandBrake\library-monitor\` (`libraries.json`, one `*.journal.json` per library, one `*.scan.json` stability snapshot per library). Removing a library from the monitor keeps its journal and its backups on disk.
+- **Settings and journals**: `%APPDATA%\HandBrake\library-monitor\` (nightly builds: `%APPDATA%\HandBrake\Nightly\library-monitor\`) (`libraries.json`, one `*.journal.json` per library, one `*.scan.json` stability snapshot per library). Removing a library from the monitor keeps its journal and its backups on disk.
 - **Temporary outputs**: next to the source file (`*.hbpart`).
 
-The journal is plain JSON and is saved before every side effect; a corrupt journal is set aside as `.corrupt-*` and that library is skipped for the session instead of re-processing every file from an empty journal.
+The journal is plain JSON and is saved before every side effect. A journal that cannot be read (permissions, a sharing violation) makes that library skip the session. A journal with corrupt content is set aside as `.corrupt-*` and the library starts with an empty journal, so its files are evaluated again from scratch.
 
 ---
 
