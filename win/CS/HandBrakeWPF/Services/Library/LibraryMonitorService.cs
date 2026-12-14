@@ -605,26 +605,96 @@ namespace HandBrakeWPF.Services.Library
             }
 
             QueueTask task = new QueueTask(new EncodeTask(built.Task), next.SourcePath, preset, false, title);
+
+            // Journal the intent BEFORE the side effect: everything the next start needs to reconcile this job (temp, final
+            // and backup paths, the queue task id) is on disk before the task exists. A crash between the two leaves a
+            // Queued job whose task is either present (continued) or absent (back to the pool), never a Discovered job
+            // that is handed over again next to a live task.
+            DateTime queuedUtc = this.clock.UtcNow;
             next.TempOutputPath = temp;
             next.FinalOutputPath = LibraryPaths.FinalOutputPath(next.SourcePath, built.ContainerExtension);
-            next.BackupPath = LibraryPaths.UniqueBackupPath(library.BackupRootPath, library.RootPath, next.SourcePath, File.Exists, this.clock.UtcNow);
+            next.BackupPath = LibraryPaths.UniqueBackupPath(library.BackupRootPath, library.RootPath, next.SourcePath, File.Exists, queuedUtc);
             next.QueueTaskId = task.TaskId;
-            next.QueuedUtc = this.clock.UtcNow;
+            next.QueuedUtc = queuedUtc;
             next.PresetTaskJson = Snapshot(built.Task);   // provenance only
             next.ExpectedAudioTracks = built.ExpectedAudioTracks;
             next.ExpectedSubtitleTracks = built.ExpectedSubtitleTracks;
             next.ExpectSameResolution = built.ExpectSameResolution;
-
-            bool queueWasEmptyAndIdle = this.queue.Count == 0 && !this.queue.IsProcessing && !this.queue.IsPaused;
-            this.queue.Add(task);
-            next.Transition(JobState.Queued, "Added to the encode queue.", this.clock.UtcNow);
+            next.Transition(JobState.Queued, "Added to the encode queue.", queuedUtc);
             this.journalStore.Save(journal);
+
+            // The queue is an ObservableCollection the Queue window binds: it may only be mutated on the UI thread (a
+            // CollectionView rejects a cross-thread Add). The started/enabled/dry-run check lives INSIDE the callback so
+            // the Add is serialized with Stop() on the UI thread: nothing is queued after Stop() returned (shutdown).
+            bool added = false;
+            string addError = null;
+            bool queueWasEmptyAndIdle = false;
+            ThreadHelper.OnUIThread(() =>
+            {
+                if (!this.started || !this.IsEnabled || this.IsDryRun)
+                {
+                    addError = "the monitor was stopped";
+                    return;
+                }
+
+                queueWasEmptyAndIdle = this.QueueIsEmpty() && !this.queue.IsProcessing && !this.queue.IsPaused;
+                try
+                {
+                    this.queue.Add(task);
+                    added = true;
+                }
+                catch (Exception e)
+                {
+                    addError = e.Message;
+                }
+            });
+
+            if (!added)
+            {
+                // Roll the journal back so a later cycle hands the job over again (or it stays put while stopped).
+                next.QueueTaskId = null;
+                next.QueuedUtc = null;
+                next.TempOutputPath = null;
+                next.FinalOutputPath = null;
+                next.BackupPath = null;
+                next.Transition(JobState.Discovered, "Could not add to the encode queue: " + (addError ?? "unknown error") + ". Trying again later.", this.clock.UtcNow);
+                this.journalStore.Save(journal);
+                this.log.LogMessage("Library Monitor: could not add " + next.SourcePath + " to the encode queue: " + addError);
+                return;
+            }
+
             this.log.LogMessage("Library Monitor: queued " + next.SourcePath);
 
             // Only start the queue when it was idle and empty: never override a user's pause or run ahead of their jobs.
+            // Started on the UI thread too (ClearCancelledAndErrorJobs removes from the collection), and never after Stop().
             if (queueWasEmptyAndIdle)
             {
-                this.queue.Start();
+                ThreadHelper.OnUIThread(() =>
+                {
+                    if (!this.started || !this.IsEnabled || this.IsDryRun)
+                    {
+                        return;
+                    }
+
+                    this.queue.Start();
+                });
+            }
+        }
+
+        /// <summary>
+        /// Guarded form of <see cref="IQueueService.Count"/> == 0: the Count enumerates the queue collection the UI
+        /// thread mutates, and an enumeration race answers "not empty" (the queue is never started on a guess).
+        /// </summary>
+        private bool QueueIsEmpty()
+        {
+            try
+            {
+                return this.queue.Count == 0;
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is ArgumentException)
+            {
+                this.log.LogMessage("Library Monitor: could not read the encode queue; assuming it is not empty: " + e.Message);
+                return false;
             }
         }
 
@@ -670,11 +740,28 @@ namespace HandBrakeWPF.Services.Library
                 foreach (KeyValuePair<Guid, LibraryJournal> pair in this.journals.ToArray())
                 {
                     LibraryJob job = pair.Value.FindByTempOutputPath(e.FileName);
-                    if (job != null)
+                    if (job == null)
                     {
-                        this.HandleEncodeCompleted(pair.Key, pair.Value, job, e);
+                        continue;
+                    }
+
+                    // The temp path is the primary key. The reported source is a second, log-only key: libhb may report the
+                    // source path in another form than the scanner recorded it, so a legitimate completion is never rejected.
+                    if (!string.IsNullOrEmpty(e.SourceFileName) && !string.Equals(e.SourceFileName, job.SourcePath, StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.log.LogMessage("Library Monitor: encode completion for " + e.FileName + " reports source '" + e.SourceFileName + "'; the job's source is '" + job.SourcePath + "'.");
+                    }
+
+                    if (job.State != JobState.Queued)
+                    {
+                        // A completion for a job that already moved on (duplicate event, completed, reviewed, retried): never
+                        // process it again, that would re-verify a reviewed output or turn a Completed job into a Failed one.
+                        this.log.LogMessage("Library Monitor: ignoring a stale encode completion for " + job.SourcePath + " (job is " + job.State + ").");
                         return;
                     }
+
+                    this.HandleEncodeCompleted(pair.Key, pair.Value, job, e);
+                    return;
                 }
             }
             catch (Exception ex)
