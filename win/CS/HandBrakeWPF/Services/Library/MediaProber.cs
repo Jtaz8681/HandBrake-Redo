@@ -152,7 +152,7 @@ namespace HandBrakeWPF.Services.Library
             {
                 // libhb reports the DECODER's name, not the stream's: with hardware decoding on (the default) the GUI scan
                 // yields "hevc_amf" / "h264_qsv" (libhb/scan.c: title->video_codec_name = vid_info.name). The journal and
-                // the decision text read "hevc" / "h264", as HandBrakeCLI --scan reports them.
+                // the decision text read "hevc" / "h264", as EthosMediaManagerCLI --scan reports them.
                 VideoCodec = VideoCodecFamily.NormalizeSourceCodec(main.VideoCodec),
                 DurationSeconds = main.Duration.TotalSeconds,
                 Width = main.Resolution?.Width ?? 0,

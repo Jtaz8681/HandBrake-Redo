@@ -8,7 +8,7 @@ namespace HandBrake.Tests.Library
     /// <see cref="VideoCodecFamily.NormalizeSourceCodec"/>: the one normaliser behind GetFamilyForSourceCodec,
     /// IsCompliant, MediaProber.Map (the journal's VideoCodec) and the verifier's message. A hardware-decoded scan
     /// (the app default) reports the DECODER's FFmpeg name (hevc_amf, h264_qsv: libhb/scan.c title->video_codec_name =
-    /// vid_info.name); the stream name HandBrakeCLI --scan reports must come out.
+    /// vid_info.name); the stream name EthosMediaManagerCLI --scan reports must come out.
     /// </summary>
     public class VideoCodecFamilyNormalizationTests
     {

@@ -10,7 +10,7 @@ namespace HandBrake.Tests.Library
     /// libhb names a title after the DECODER it used for the preview decode (libhb/scan.c sets
     /// title->video_codec_name = vid_info.name), so with hardware decoding enabled — the app default, with
     /// EnableAmfDecSupport / EnableNvDecSupport on — the source codec arrives as "h264_amf", "hevc_qsv" or
-    /// "h264_cuvid": the decoder's FFmpeg name, not the stream codec. A software scan (HandBrakeCLI --scan) reports
+    /// "h264_cuvid": the decoder's FFmpeg name, not the stream codec. A software scan (EthosMediaManagerCLI --scan) reports
     /// "h264"/"hevc" for the same files. The family of a hardware-decoder name must therefore be the family of the
     /// plain stream codec — otherwise every file is "would convert" and every verification fails with
     /// "Video codec is 'h264_amf' but the preset targets 'x264'" (end-to-end round 2, blocker).
