@@ -931,9 +931,16 @@ class Project( Action ):
     def __init__( self ):
         super( Project, self ).__init__( 'compute', 'project data' )
 
-        self.name          = 'HandBrake'
+        # 'name' is the file-system-safe product name: it names the CLI
+        # executable ($(HB.name)CLI in test/module.defs), the package files and
+        # the JSON "Name". 'display_name' is what people read: hb_title, the
+        # --version banner and the brand written into converted files.
+        self.name          = 'EthosMediaManager'
+        self.display_name  = 'Ethos Media Manager'
         self.acro_lower    = 'hb'
         self.acro_upper    = 'HB'
+        # Upstream HandBrake project links are kept (attribution; url_repo also
+        # drives the official-repo release classification).
         self.url_website   = 'https://handbrake.fr'
         self.url_repo      = 'https://github.com/HandBrake/HandBrake.git'
         self.url_repo_ssh  = 'git@github.com:HandBrake/HandBrake.git'
@@ -984,8 +991,11 @@ class Project( Action ):
 
             url_ctype = '_unstable'
             url_ntype = 'unstable'
-            self.build = time.strftime('%Y%m%d', now) + '01'
-            self.title = '%s %s (%s)' % (self.name,self.version,self.build)
+            # The GUI treats a build whose hb_get_build() ends in 01 as a
+            # nightly and one ending in 00 as a release. --release flips the
+            # suffix for an untagged build; the version string is unchanged.
+            self.build = time.strftime('%Y%m%d', now) + ('00' if options.release else '01')
+            self.title = '%s %s (%s)' % (self.display_name,self.version,self.build)
         else:
             m = re.match(r'^([a-zA-Z]+)\.([0-9]+)$', self.suffix)
             if not m:
@@ -1004,12 +1014,12 @@ class Project( Action ):
                 url_ntype = 'unstable'
 
             self.build = time.strftime('%Y%m%d', now) + '00'
-            self.title = '%s %s (%s)' % (self.name,self.version,self.build)
+            self.title = '%s %s (%s)' % (self.display_name,self.version,self.build)
 
         self.url_appcast = 'https://handbrake.fr/appcast%s%s.xml' % (url_ctype,url_arch)
         self.url_appnote = 'https://handbrake.fr/appcast/%s.html' % (url_ntype)
 
-        self.msg_end = '%s (%s)' % (self.name,repo.type)
+        self.msg_end = '%s (%s)' % (self.display_name,repo.type)
         self.fail = False
 
 ###############################################################################
@@ -1248,7 +1258,10 @@ class ConfigDocument:
         if type == 'make':
             fname = 'GNUmakefile'
         elif type == 'm4':
-            fname = os.path.join( 'project', project.name_lower + '.m4' )
+            # The generated define file keeps its historical name: the build
+            # system includes 'project/handbrake.m4' by that name (libhb and
+            # macosx module.rules, project.h.m4, the appcast templates).
+            fname = os.path.join( 'project', 'handbrake.m4' )
         else:
             raise ValueError('unknown file type: ' + type)
 
@@ -1355,7 +1368,12 @@ def createCLI( cross = None ):
 
     ## add build options
     grp = cli.add_argument_group( 'Build Options' )
-    grp.add_argument( '--snapshot', default=False, action='store_true', help='Force a snapshot build' )
+    mx = grp.add_mutually_exclusive_group()
+    mx.add_argument( '--snapshot', default=False, action='store_true', help='Force a snapshot build' )
+    mx.add_argument( '--release', default=False, action='store_true',
+        help='Mark the build as a release: the build number ends in 00 instead of 01, '
+             'so the GUI does not treat it as a nightly. The version string is unchanged '
+             '(this repository has no release tags)' )
     h = IfHost( 'Build extra contribs for flatpak packaging', '*-*-linux*', none=argparse.SUPPRESS ).value
     grp.add_argument( '--flatpak', default=False, action='store_true', help=h )
     cli.add_argument_group( grp )
@@ -2036,6 +2054,7 @@ int main()
     doc.addBlank()
     doc.add( 'HB.title',       project.title )
     doc.add( 'HB.name',        project.name )
+    doc.add( 'HB.display.name', project.display_name )
     doc.add( 'HB.name.lower',  project.name_lower )
     doc.add( 'HB.name.upper',  project.name_upper )
     doc.add( 'HB.acro.lower',  project.acro_lower )

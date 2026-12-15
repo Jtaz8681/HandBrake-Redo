@@ -263,7 +263,7 @@ static void ShowCommands(void)
 {
     fprintf(stdout, "\nCommands:\n");
     fprintf(stdout, " [h]elp    Show this message\n");
-    fprintf(stdout, " [q]uit    Exit HandBrakeCLI\n");
+    fprintf(stdout, " [q]uit    Exit " HB_PROJECT_NAME "CLI\n");
     fprintf(stdout, " [p]ause   Pause encoding\n");
     fprintf(stdout, " [r]esume  Resume encoding\n");
 }
@@ -717,7 +717,7 @@ cleanup:
     // write a carriage return to stdout
     // avoids overlap / line wrapping when stderr is redirected
     fprintf(stdout, "\n");
-    fprintf(stderr, "HandBrake has exited.\n");
+    fprintf(stderr, "%s has exited.\n", HB_PROJECT_DISPLAY_NAME);
 
     return done_error;
 }
@@ -1722,7 +1722,7 @@ static void ShowHelp(void)
     FILE* const out = stdout;
 
     fprintf( out,
-"Usage: HandBrakeCLI [options] -i <source> -o <destination>\n"
+"Usage: " HB_PROJECT_NAME "CLI [options] -i <source> -o <destination>\n"
 "\n"
 "General Options --------------------------------------------------------------\n"
 "\n"
@@ -1897,7 +1897,7 @@ static void ShowHelp(void)
     fprintf(out, "%i and %i", (clock / clock_max), (clock / clock_min));
     fprintf( out, ").\n"
 "                           Be aware that not specifying a framerate lets\n"
-"                           HandBrake preserve a source's time stamps,\n"
+"                           " HB_PROJECT_DISPLAY_NAME " preserve a source's time stamps,\n"
 "                           potentially creating variable framerate video\n"
 "   --vfr, --cfr, --pfr     Select variable, constant or peak-limited\n"
 "                           frame rate control. VFR preserves the source\n"
@@ -3047,7 +3047,7 @@ static int ParseOptions( int argc, char ** argv )
                 ShowHelp();
                 return 1;
             case VERSION:
-                printf("HandBrake %s\n", hb_get_version(NULL));
+                printf("%s %s\n", HB_PROJECT_DISPLAY_NAME, hb_get_version(NULL));
                 return 1;
             case DESCRIBE:
                 printf("%s\n", hb_get_full_description());

@@ -733,7 +733,7 @@ hb_init_temporary_directory (void)
     if (base[strlen(base)-1] == '/')
         base[strlen(base)-1] = '\0';
 
-    path = hb_strdup_printf("%s/HandBrake-%d", base, (int)getpid());
+    path = hb_strdup_printf("%s/EthosMediaManager-%d", base, (int)getpid());
     hb_mkdir(path);
     free(base);
 #else

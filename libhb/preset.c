@@ -16,7 +16,7 @@
 #if defined(SYS_LINUX)
 #define HB_PRESET_JSON_FILE     "ghb/presets.json"
 #elif defined(SYS_MINGW)
-#define HB_PRESET_JSON_FILE     "HandBrake\\presets.json"
+#define HB_PRESET_JSON_FILE     "EthosMediaManager\\presets.json"
 #elif defined(SYS_DARWIN)
 #define HB_PRESET_JSON_FILE     "HandBrake/UserPresets.json"
 #endif

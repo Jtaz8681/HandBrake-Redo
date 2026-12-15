@@ -3099,7 +3099,7 @@ hb_mixdown_t* hb_mixdown_get_from_mixdown(int mixdown)
      *
      * Disabled elements are meant for mapping of legacy items by name
      * with hb_*_get_from_name() - e.g. someone specifying an old name
-     * using HandBrakeCLI.
+     * using EthosMediaManagerCLI.
      *
      * The full lists should always have a single enabled item
      * for any disabled legacy items also present in said list.
@@ -3230,7 +3230,7 @@ hb_encoder_t * hb_video_encoder_get_from_codec(int codec)
      *
      * Disabled elements are meant for mapping of legacy items by name
      * with hb_*_get_from_name() - e.g. someone specifying an old name
-     * using HandBrakeCLI.
+     * using EthosMediaManagerCLI.
      *
      * The full lists should always have a single enabled item
      * for any disabled legacy items also present in said list.
@@ -3413,7 +3413,7 @@ hb_encoder_t* hb_audio_encoder_get_from_codec(int codec)
      *
      * Disabled elements are meant for mapping of legacy items by name
      * with hb_*_get_from_name() - e.g. someone specifying an old name
-     * using HandBrakeCLI.
+     * using EthosMediaManagerCLI.
      *
      * The full lists should always have a single enabled item
      * for any disabled legacy items also present in said list.
@@ -3739,7 +3739,7 @@ hb_container_t* hb_container_get_from_format(int format)
      *
      * Disabled elements are meant for mapping of legacy items by name
      * with hb_*_get_from_name() - e.g. someone specifying an old name
-     * using HandBrakeCLI.
+     * using EthosMediaManagerCLI.
      *
      * The full lists should always have a single enabled item
      * for any disabled legacy items also present in said list.

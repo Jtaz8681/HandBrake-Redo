@@ -1294,8 +1294,8 @@ static int avformatInit( hb_mux_object_t * m )
     }
 
     char tool_string[80];
-    snprintf(tool_string, sizeof(tool_string), "HandBrake %s %i",
-             HB_PROJECT_VERSION, HB_PROJECT_BUILD);
+    snprintf(tool_string, sizeof(tool_string), "%s %s %i",
+             HB_PROJECT_DISPLAY_NAME, HB_PROJECT_VERSION, HB_PROJECT_BUILD);
     av_dict_set(&m->oc->metadata, "encoding_tool", tool_string, 0);
 
     ret = avformat_write_header(m->oc, &av_opts);

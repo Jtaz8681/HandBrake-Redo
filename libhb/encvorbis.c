@@ -95,7 +95,7 @@ int encvorbisInit(hb_work_object_t *w, hb_job_t *job)
 
     /* add a comment */
     vorbis_comment_init(&pv->vc);
-    vorbis_comment_add_tag(&pv->vc, "Encoder", "HandBrake");
+    vorbis_comment_add_tag(&pv->vc, "Encoder", HB_PROJECT_DISPLAY_NAME);
     vorbis_comment_add_tag(&pv->vc, "LANGUAGE", audio->config.lang.simple);
 
     /* set up the analysis state and auxiliary encoding storage */

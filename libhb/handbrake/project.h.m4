@@ -10,6 +10,7 @@ dnl
 <<#>>define HB_PROJECT_NAME                      "__HB_name"
 <<#>>define HB_PROJECT_NAME_LOWER                "__HB_name_lower"
 <<#>>define HB_PROJECT_NAME_UPPER                "__HB_name_upper"
+<<#>>define HB_PROJECT_DISPLAY_NAME              "__HB_display_name"
 <<#>>define HB_PROJECT_URL_WEBSITE               "__HB_url_website"
 <<#>>define HB_PROJECT_URL_COMMUNITY             "__HB_url_community"
 <<#>>define HB_PROJECT_URL_IRC                   "__HB_url_irc"
