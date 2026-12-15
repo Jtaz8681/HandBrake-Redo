@@ -12,7 +12,7 @@
     msbuild build.xml /t:x64 /p:SignThumbprint=XYZ /p:SignTimestampServer=http://time.certum.pl/
     msbuild build.xml /t:x64 /p:PfxFile=file.pfx /p:PfxPwd=XYZ /p:SignTimestampServer=http://time.certum.pl/
     
-  Requires: the libhb build (hb.dll + EthosMediaManagerCLI.exe) in ..\..\hb-build\out relative to this folder
+  Requires: the libhb build (hb.dll + EthosMediaManagerCLI.exe) in ..\..\..\hb-build\out relative to this folder
   (override with /p:NativeEngineDir=<folder>) and, for the installer, NSIS 3.x (makensis) on PATH.
   
 -->
@@ -38,7 +38,7 @@
   <PropertyGroup>
     <ARM64DependsOn>ARM64Setup;BuildSoftware;BuildInstaller</ARM64DependsOn>
     <X64DependsOn>X64Setup;BuildSoftware;BuildInstaller</X64DependsOn>
-    <NativeEngineDir Condition="'$(NativeEngineDir)'==''">$(MSBuildProjectDirectory)\..\..\hb-build\out</NativeEngineDir>
+    <NativeEngineDir Condition="'$(NativeEngineDir)'==''">$(MSBuildProjectDirectory)\..\..\..\hb-build\out</NativeEngineDir>
   </PropertyGroup>
 
   <Target Name="ARM64Setup">
