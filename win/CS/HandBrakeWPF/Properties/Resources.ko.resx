@@ -1743,7 +1743,7 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>파일(_F)</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_HandBrake 문서 (HTTPS)</value>
+    <value>_Ethos Media Manager 문서 (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>도움말(_H)</value>

@@ -1760,7 +1760,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>_Αρχείο</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_Τεκμηρίωση HandBrake (HTTPS)</value>
+    <value>_Τεκμηρίωση Ethos Media Manager (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Βοήθεια</value>

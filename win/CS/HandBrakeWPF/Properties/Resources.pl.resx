@@ -1745,7 +1745,7 @@ Obsługiwane przez VLC i MPC-HC. Inni gracze również mogą działać, ale nie 
     <value>_Plik</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_Dokumentacja HandBrake (HTTPS)</value>
+    <value>_Dokumentacja Ethos Media Manager (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Pomoc</value>

@@ -1747,7 +1747,7 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
     <value>_Tiedosto</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>Hand_Braken ohjeet (HTTPS)</value>
+    <value>_Ethos Media Managern ohjeet (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Ohje</value>

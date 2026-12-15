@@ -1741,7 +1741,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>_ไฟล์</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_HandBrake เอกสาร (HTTPS)</value>
+    <value>_Ethos Media Manager เอกสาร (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_ตัวช่วย</value>

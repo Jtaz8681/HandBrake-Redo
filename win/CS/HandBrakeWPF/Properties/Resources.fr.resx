@@ -1744,7 +1744,7 @@ VLC et MPC-HC sont pris en charge. D'autres lecteurs peuvent également fonction
     <value>_Fichier</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_Documentation HandBrake (HTTPS)</value>
+    <value>_Documentation Ethos Media Manager (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Aide</value>

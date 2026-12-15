@@ -1744,7 +1744,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>_Arkiv</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>Dokumentation för _HandBrake (HTTPS)</value>
+    <value>Dokumentation för _Ethos Media Manager (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Hjälp</value>

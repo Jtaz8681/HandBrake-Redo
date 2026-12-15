@@ -1744,7 +1744,7 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
     <value>_Archivo</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_Documentación de HandBrake (HTTPS)</value>
+    <value>_Documentación de Ethos Media Manager (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Ayuda</value>

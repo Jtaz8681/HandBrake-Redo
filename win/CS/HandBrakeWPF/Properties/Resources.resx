@@ -1744,7 +1744,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>_File</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>_HandBrake Documentation (HTTPS)</value>
+    <value>_Ethos Media Manager Documentation (HTTPS)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Help</value>
