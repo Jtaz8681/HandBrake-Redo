@@ -23,6 +23,7 @@
                    HorizontalAlignment="Left"
                    VerticalAlignment="Top"
                    SnapsToDevicePixels="True"
+                   RenderOptions.BitmapScalingMode="HighQuality"
                    Source="Images/logo128.png" />
 
             <Grid Grid.Column="1">

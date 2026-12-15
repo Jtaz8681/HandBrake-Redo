@@ -16,7 +16,7 @@
     <AssemblyVersion>1.11.0.0</AssemblyVersion>
     <Platforms>AnyCPU</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
+    <ApplicationIcon>EthosMediaManager.ico</ApplicationIcon>
     <StartupObject />
     <AssemblyName>EthosMediaManager.Worker</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

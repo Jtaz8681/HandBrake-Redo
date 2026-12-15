@@ -19,7 +19,7 @@
     <Version>1.11.0</Version>
     <Platforms>AnyCPU</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
+    <ApplicationIcon>EthosMediaManager.ico</ApplicationIcon>
     <StartupObject />
     <AssemblyName>EthosMediaManager</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="handbrakepineapple.ico" />
+    <None Remove="EthosMediaManager.ico" />
     <None Remove="public.4096.key" />
     <None Remove="Views\Images\close_no_ring.png" />
     <None Remove="Views\Images\Dark\Reorder.png" />
@@ -75,7 +75,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="handbrakepineapple.ico" />
+    <Resource Include="EthosMediaManager.ico" />
     <Resource Include="Views\Images\close64.png" />
     <Resource Include="Views\Images\close64_dark.png" />
     <Resource Include="Views\Images\close_no_ring.png" />
